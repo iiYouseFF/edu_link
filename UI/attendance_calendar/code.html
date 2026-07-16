@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduLink | Attendance Calendar</title>
+<!-- Fonts and Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "outline": "#707881",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#001d31",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#fdfcff",
+                        "secondary-fixed": "#eaddff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary": "#006194",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary-fixed": "#25005a",
+                        "primary-fixed": "#cce5ff",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-tint": "#006398",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#3f4850",
+                        "surface-dim": "#d8dadc",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "tertiary": "#006948"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-geist { font-family: 'Geist', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .active-nav-indicator {
+            position: relative;
+        }
+        .active-nav-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/50 dark:bg-inverse-surface/50 backdrop-blur-md shadow-sm border-b border-outline-variant/30 flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly educator in a clean, modern workspace. The lighting is soft and high-key, matching a bright light-mode aesthetic. The individual has a welcoming expression, dressed in smart casual attire. The background is slightly blurred with soft cosmic blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9U8GbWFqn05OvQr_-PH3bsA5F39XLU38HC6AWElfax2MCLDt5yhAxC_zXbD2sxTV8oWzxQ8iZAa_z8pjpTV2jHm-ZaizAjsKpfk_Gae4osO5i-WPbdWC_Vj0PuUystoHu8Drqg7cGwh9cASI_msVYnvzDWCe8cHb1j89tNRNXetokQTLfT987p4AzhOA2CWxcPUhe6ExHOuQJEHbIPXgjLBf4EpMbvgRjNPIFRngRoa64roDcKezxewXFcSuXZZaNC3t1pP4FNBE"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary">EduLink</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary active:scale-95 transition-transform hover:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="mt-20 px-4 max-w-4xl mx-auto space-y-6">
+<!-- Welcome Section -->
+<section class="flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-outline uppercase mb-1">June 2024</p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Attendance Overview</h1>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 glass-card rounded-lg flex items-center justify-center text-outline active:scale-90 transition-transform">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 glass-card rounded-lg flex items-center justify-center text-outline active:scale-90 transition-transform">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-3 gap-3">
+<div class="glass-card rounded-xl p-4 flex flex-col items-center">
+<span class="font-label-caps text-[10px] text-outline mb-1">COMPLETE</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-tertiary">18</span>
+<div class="w-8 h-1 bg-tertiary/20 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-tertiary w-3/4"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col items-center">
+<span class="font-label-caps text-[10px] text-outline mb-1">PARTIAL</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">4</span>
+<div class="w-8 h-1 bg-secondary/20 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-secondary w-1/4"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col items-center">
+<span class="font-label-caps text-[10px] text-outline mb-1">MISSING</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-error">2</span>
+<div class="w-8 h-1 bg-error/20 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-error w-1/5"></div>
+</div>
+</div>
+</div>
+<!-- Calendar Component -->
+<div class="glass-card rounded-2xl overflow-hidden">
+<div class="calendar-grid bg-surface-container-low/50 border-b border-outline-variant/20">
+<div class="p-3 text-center font-label-caps text-outline text-[10px]">SUN</div>
+<div class="p-3 text-center font-label-caps text-outline text-[10px]">MON</div>
+<div class="p-3 text-center font-label-caps text-outline text-[10px]">TUE</div>
+<div class="p-3 text-center font-label-caps text-outline text-[10px]">WED</div>
+<div class="p-3 text-center font-label-caps text-outline text-[10px]">THU</div>
+<div class="p-3 text-center font-label-caps text-outline text-[10px]">FRI</div>
+<div class="p-3 text-center font-label-caps text-outline text-[10px]">SAT</div>
+</div>
+<div class="calendar-grid">
+<!-- Row 1 (May/June Mix) -->
+<div class="h-24 p-2 text-outline/30 font-body-sm text-body-sm">26</div>
+<div class="h-24 p-2 text-outline/30 font-body-sm text-body-sm">27</div>
+<div class="h-24 p-2 text-outline/30 font-body-sm text-body-sm">28</div>
+<div class="h-24 p-2 text-outline/30 font-body-sm text-body-sm">29</div>
+<div class="h-24 p-2 text-outline/30 font-body-sm text-body-sm">30</div>
+<div class="h-24 p-2 text-outline/30 font-body-sm text-body-sm">31</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors group" onclick="openAttendanceModal('June 1')">
+<span class="font-body-sm text-body-sm">1</span>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="h-24 p-2 border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors" onclick="openAttendanceModal('June 2')">
+<span class="font-body-sm text-body-sm">2</span>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors" onclick="openAttendanceModal('June 3')">
+<span class="font-body-sm text-body-sm">3</span>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors" onclick="openAttendanceModal('June 4')">
+<span class="font-body-sm text-body-sm">4</span>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors" onclick="openAttendanceModal('June 5')">
+<span class="font-body-sm text-body-sm">5</span>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors" onclick="openAttendanceModal('June 6')">
+<span class="font-body-sm text-body-sm">6</span>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+</div>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors" onclick="openAttendanceModal('June 7')">
+<span class="font-body-sm text-body-sm">7</span>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer hover:bg-primary/5 transition-colors" onclick="openAttendanceModal('June 8')">
+<span class="font-body-sm text-body-sm">8</span>
+</div>
+<!-- Active/Today Indicator (example June 12) -->
+<div class="h-24 p-2 border-b border-outline-variant/10 relative">
+<span class="font-body-sm text-body-sm">9</span>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative cursor-pointer bg-primary/10">
+<span class="font-body-sm text-body-sm font-bold text-primary">10</span>
+<p class="text-[9px] text-primary font-bold mt-1">TODAY</p>
+<div class="absolute bottom-2 left-2 flex gap-1">
+<div class="w-2 h-2 rounded-full border border-primary animate-pulse"></div>
+</div>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative">
+<span class="font-body-sm text-body-sm">11</span>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative">
+<span class="font-body-sm text-body-sm">12</span>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative">
+<span class="font-body-sm text-body-sm">13</span>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative">
+<span class="font-body-sm text-body-sm">14</span>
+</div>
+<div class="h-24 p-2 border-l border-b border-outline-variant/10 relative">
+<span class="font-body-sm text-body-sm">15</span>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap gap-4 px-2 py-4 glass-card rounded-xl justify-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-label-caps text-[10px] text-outline">COMPLETE</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-label-caps text-[10px] text-outline">PARTIAL</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-label-caps text-[10px] text-outline">NOT MARKED</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-20 pb-4 px-2">
+<button class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-container/20 rounded-xl px-3 py-1 hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps mt-1">Community</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</button>
+</nav>
+<!-- Modal Flow (Mark Attendance) -->
+<div class="fixed inset-0 z-[100] hidden" id="attendanceModal">
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" onclick="closeAttendanceModal()"></div>
+<div class="absolute bottom-0 left-0 w-full bg-white rounded-t-3xl p-6 shadow-2xl transition-transform transform translate-y-0 max-w-lg mx-auto left-1/2 -translate-x-1/2">
+<div class="w-12 h-1 bg-outline-variant rounded-full mx-auto mb-6"></div>
+<header class="mb-6">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface" id="modalDate">June 10, 2024</h2>
+<p class="font-body-sm text-body-sm text-outline">Mark attendance for today's classes.</p>
+</header>
+<div class="space-y-4 mb-8">
+<!-- Class Item -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-tertiary">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Advanced Physics</h4>
+<p class="font-body-sm text-body-sm text-outline">09:00 AM - 10:30 AM</p>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center active:scale-90">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+</div>
+</div>
+<!-- Class Item -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-error">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Chemistry 101</h4>
+<p class="font-body-sm text-body-sm text-outline">11:00 AM - 12:30 PM</p>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-outline-variant/10 text-outline flex items-center justify-center active:scale-90">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-title-md text-title-md font-bold active:scale-[0.98] transition-transform" onclick="closeAttendanceModal()">
+                Submit Attendance
+            </button>
+</div>
+</div>
+<script>
+        function openAttendanceModal(dateStr) {
+            const modal = document.getElementById('attendanceModal');
+            document.getElementById('modalDate').innerText = dateStr + ", 2024";
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.querySelector('div:last-child').style.transform = 'translateY(0)';
+            }, 10);
+        }
+
+        function closeAttendanceModal() {
+            const modal = document.getElementById('attendanceModal');
+            modal.classList.add('hidden');
+        }
+
+        // Add some dynamic hover effects for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => card.style.transform = 'scale(0.98)');
+            card.addEventListener('mouseup', () => card.style.transform = 'scale(1)');
+            card.addEventListener('mouseleave', () => card.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>

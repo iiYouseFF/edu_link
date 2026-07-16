@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Saved Posts</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Geist & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#3f4850",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#002114",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "primary-container": "#007bb9",
+                        "tertiary-container": "#00855d",
+                        "surface-tint": "#006398",
+                        "surface-container": "#eceef0",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-primary-fixed": "#001d31",
+                        "background": "#f7f9fb",
+                        "secondary": "#712ae2",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-dim": "#d8dadc",
+                        "outline": "#707881",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed": "#cce5ff",
+                        "tertiary": "#006948",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-background": "#191c1e",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#004b73",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "inverse-surface": "#2d3133",
+                        "primary": "#006194",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-container": "#f5fff7",
+                        "secondary-container": "#8a4cfc",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#93ccff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .active-tab {
+            border-bottom: 2px solid #006194;
+        }
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-lg text-body-lg">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between px-md py-sm w-full">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly educator in a bright, modern studio setting. The lighting is soft and high-key, emphasizing a clean and premium aesthetic. The background is a minimalist office with soft blue accents, perfectly aligning with the TeacherHub brand colors and high-performance digital sanctuary feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBne3ScELtsiV_HVZjeJAwECi_EuedE6VeYVbODqm-ugGwZstv5dkVOrnaIUtsnugicF6QlXIxZVP0UMn3gVznfE7EqQHk1yvVm8DwUxLtsYBf6h2IneRiGu27rVT1pUChaeq1FtBvOJIv3_4EsaoOKmXiTnqVMlK8Ilx-yoQBUbU_jgZqwx0mFFlz4PmBIqdlmaXLbp7nmswp-Vfm3gxul6cW-5q16LlDKNTM9WFnQO-YS3Y-ssy57pq0uMZf51E5dStDsbHXZMdQ"/>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg font-bold text-primary">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-base rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-20 px-md max-w-5xl mx-auto">
+<!-- Page Title -->
+<section class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Saved Posts</h2>
+<p class="font-body-sm text-on-surface-variant">Your personal library of curated educational resources and community discussions.</p>
+</section>
+<!-- Category Tabs -->
+<nav class="flex gap-md mb-lg overflow-x-auto no-scrollbar">
+<button class="px-md py-xs font-label-caps text-label-caps text-primary border-b-2 border-primary transition-all" id="tab-lessons" onclick="switchTab('lessons')">LESSONS</button>
+<button class="px-md py-xs font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" id="tab-discussions" onclick="switchTab('discussions')">DISCUSSIONS</button>
+<button class="px-md py-xs font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" id="tab-videos" onclick="switchTab('videos')">VIDEOS</button>
+</nav>
+<!-- Content Grid (Lessons Active) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg" id="content-grid">
+<!-- Card 1: Lesson Plan -->
+<div class="glass-card border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm flex flex-col group transition-all hover:scale-[1.02]">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="A high-quality educational scene showing a diverse classroom setting with advanced digital displays and clean, organized learning materials. The image features soft, natural light streaming through large windows, creating a calm and focused environment. Minimalist UI elements are subtly integrated into the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFxlBpqQBlLvySpIp2h1IBvQvTVEA4PbYijSqTp_Ak6uaISFhgeXRdlKt1-dGKg-8uL4lpcfYS1HYSNgDt1QNZdlwBjpDCTVi6mUAIB9L61asLk1LE0p8jm7GqHzE-5K7yuip7QnLHRABIsDdFFWOQaQK9ncRJfxFUBZ9TIKJBCAKmXogABpF6tU2B5gu8xishnw7y9ueD11plu2KDzzgz67Xt78zjsWjusVujdBEMXTiJWuAnQzkAe4TBpWUFclei-_jM5LCNiuU"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-primary-container/90 backdrop-blur-sm text-on-primary-container font-label-caps text-label-caps px-sm py-1 rounded-full">LESSON</span>
+</div>
+</div>
+<div class="p-md flex-grow">
+<h3 class="font-title-md text-title-md text-on-surface mb-xs leading-tight">Advanced Quantum Physics for High Schoolers</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">A comprehensive module covering wave-particle duality and basic Schrödinger equations with interactive labs.</p>
+</div>
+<div class="px-md pb-md flex justify-between items-center mt-auto">
+<button class="text-error font-label-caps text-label-caps flex items-center gap-1 hover:underline active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">delete</span> REMOVE
+                    </button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors">VIEW CONTENT</button>
+</div>
+</div>
+<!-- Card 2: Interactive Module -->
+<div class="glass-card border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm flex flex-col group transition-all hover:scale-[1.02]">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="A stylized digital workspace for educators featuring clean lines, a pastel-colored tablet with data visualizations, and high-performance graphing tools. The mood is futuristic and organized, utilizing a palette of sky blue, soft greys, and pristine whites with a shallow depth of field for professional focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsgJJm_vDIucMxwNTYR1gYhI9rSGVNvlEiabRG9G35sG-U3RN0ibiLLicWwt6c7uxe9WiFbQ_NkKwkxlNfGyqMkR0Uncv6DIQOmouzNjH37JoXoSCQ-oEBdkhbmNZ6ZDDt2W9y-cMWoFh82SY9s2AiC9x-mIO_DidAl3nd5pdLJxSQ4XY5rROKRNY9mAQBlRcwl82W3VHH_qWJyxs5MgZPSt7c9MMchikO8GmkZrukMxCjTigdxSq_e5EiZc5K9cLalljl6YWR8UI"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-primary-container/90 backdrop-blur-sm text-on-primary-container font-label-caps text-label-caps px-sm py-1 rounded-full">LESSON</span>
+</div>
+</div>
+<div class="p-md flex-grow">
+<h3 class="font-title-md text-title-md text-on-surface mb-xs leading-tight">Civic Responsibility &amp; Digital Ethics</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Exploring the intersection of technology, social media, and modern citizenship in the 21st century.</p>
+</div>
+<div class="px-md pb-md flex justify-between items-center mt-auto">
+<button class="text-error font-label-caps text-label-caps flex items-center gap-1 hover:underline active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">delete</span> REMOVE
+                    </button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors">VIEW CONTENT</button>
+</div>
+</div>
+<!-- Card 3: Discussion Item (Visible but categorized) -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-md shadow-sm flex flex-col group transition-all hover:scale-[1.02]">
+<div class="flex items-center gap-sm mb-md">
+<div class="bg-secondary-fixed text-on-secondary-fixed w-10 h-10 rounded-full flex items-center justify-center font-bold">SM</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface">Sarah Miller</h4>
+<span class="text-[10px] text-on-surface-variant">2 days ago • Discussion</span>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-xs leading-tight">Strategies for Managing Classroom Burnout</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-3 mb-md">How do you stay motivated during the mid-semester slump? I've been finding that short 5-minute mindfulness breaks with students help a lot...</p>
+<div class="flex justify-between items-center mt-auto pt-md border-t border-outline-variant/20">
+<button class="text-error font-label-caps text-label-caps flex items-center gap-1 hover:underline active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">delete</span> REMOVE
+                    </button>
+<div class="flex gap-md text-on-surface-variant">
+<span class="flex items-center gap-1 font-label-caps text-[10px]"><span class="material-symbols-outlined text-[16px]">comment</span> 42</span>
+<span class="flex items-center gap-1 font-label-caps text-[10px]"><span class="material-symbols-outlined text-[16px]">favorite</span> 128</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Video Content -->
+<div class="glass-card border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm flex flex-col group transition-all hover:scale-[1.02]">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="A cinematic capture of a professional educator delivering a lecture in a high-tech studio environment. The lighting is dramatic yet professional with glowing blue accents on the wall behind them. The shot is high-definition, representing a premium masterclass for teachers. The overall feeling is one of digital sanctuary and high-performance education." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNaVfJCsnDmfkzHypivSc5AbgC_ingRqCYNpOf7tgcM4ttWdkF0kem-J2GYij6nsakQZLcfFAJFTwePTLSsyeNqfnMgxxd7xKZt7aWfZmRHWj3CD8v8CavC6g39aBblMHQ2rrBWcMYDzDUiPjlTwWtJp3elB7pGQIbx3TfBmsxE3eOv8f1mTZHB0GHIlC4BqvyjCCc2XmiTq2cT96FHDgSA4TEmkSLSbcg8q0tzg9R37-9UfFAqzdImzh7CJUkaN2bZj5feCceBq0"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-primary/80 backdrop-blur-sm rounded-full flex items-center justify-center text-on-primary shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-sm right-sm">
+<span class="bg-tertiary-container/90 backdrop-blur-sm text-on-tertiary-container font-label-caps text-label-caps px-sm py-1 rounded-full">VIDEO</span>
+</div>
+</div>
+<div class="p-md flex-grow">
+<h3 class="font-title-md text-title-md text-on-surface mb-xs leading-tight">Mastering Remote Engagement Tools</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">A 15-minute walkthrough of the best interactive platforms for hybrid learning environments in 2024.</p>
+</div>
+<div class="px-md pb-md flex justify-between items-center mt-auto">
+<button class="text-error font-label-caps text-label-caps flex items-center gap-1 hover:underline active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">delete</span> REMOVE
+                    </button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors">WATCH NOW</button>
+</div>
+</div>
+<!-- Card 5: Empty Placeholder for "Videos" or "Discussions" filtering simulation -->
+<div class="glass-card border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm flex flex-col group transition-all hover:scale-[1.02]">
+<div class="relative h-48 bg-surface-container-high flex items-center justify-center overflow-hidden">
+
+<span class="material-symbols-outlined text-primary text-4xl">folder_special</span>
+</div>
+<div class="p-md flex-grow">
+<h3 class="font-title-md text-title-md text-on-surface mb-xs leading-tight">Mathematics Curriculum: Grade 10</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Detailed alignment charts for common core standards across algebra and geometry.</p>
+</div>
+<div class="px-md pb-md flex justify-between items-center mt-auto">
+<button class="text-error font-label-caps text-label-caps flex items-center gap-1 hover:underline active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">delete</span> REMOVE
+                    </button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors">VIEW CONTENT</button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB: Add New Folder -->
+<div class="fixed bottom-24 right-lg z-40">
+<button class="bg-primary text-on-primary w-14 h-14 rounded-2xl shadow-lg flex items-center justify-center active:scale-90 transition-transform hover:bg-primary-container">
+<span class="material-symbols-outlined">create_new_folder</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] h-16 px-lg flex justify-around items-center">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        function switchTab(tab) {
+            // Remove active classes
+            const tabs = ['lessons', 'discussions', 'videos'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                el.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                el.classList.add('text-on-surface-variant');
+            });
+
+            // Set active tab
+            const activeEl = document.getElementById(`tab-${tab}`);
+            activeEl.classList.add('text-primary', 'border-b-2', 'border-primary');
+            activeEl.classList.remove('text-on-surface-variant');
+
+            // Visual feedback for content switch
+            const content = document.getElementById('content-grid');
+            content.style.opacity = '0';
+            setTimeout(() => {
+                content.style.opacity = '1';
+                content.style.transition = 'opacity 0.3s ease';
+            }, 50);
+        }
+
+        // Simple remove animation
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText.includes('REMOVE')) {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('.glass-card');
+                    card.style.transform = 'scale(0.9)';
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                });
+            }
+        });
+    </script>
+</body></html>

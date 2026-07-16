@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .code-container {
+            background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 100%);
+            border: 1px dashed #bfc7d2;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005137",
+                        "inverse-primary": "#93ccff",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "on-primary-fixed": "#001d31",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary-fixed-variant": "#004b73",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#8a4cfc",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline": "#707881",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#007bb9",
+                        "on-tertiary-fixed": "#002114",
+                        "background": "#f7f9fb",
+                        "on-surface-variant": "#3f4850",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "secondary": "#712ae2",
+                        "outline-variant": "#bfc7d2",
+                        "tertiary": "#006948",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed": "#85f8c4",
+                        "tertiary-container": "#00855d",
+                        "primary-fixed": "#cce5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#fdfcff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#006398",
+                        "primary": "#006194",
+                        "on-secondary-fixed": "#25005a",
+                        "secondary-fixed": "#eaddff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "base": "4px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "8px",
+                        "sm": "12px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "title-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col">
+<!-- Top Navigation Shell (Contextual Back Button for Transactional View) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md px-md py-sm flex items-center border-b border-outline-variant/30">
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200" onclick="window.history.back()">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="ml-sm font-title-md text-title-md text-primary">Invite Students</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-3xl pb-xl px-md flex items-center justify-center relative overflow-hidden">
+<!-- Abstract Atmospheric Elements -->
+<div class="absolute top-1/4 -right-24 w-96 h-96 bg-primary-fixed/30 rounded-full blur-3xl -z-10 animate-float"></div>
+<div class="absolute -bottom-24 -left-24 w-80 h-80 bg-secondary-fixed/20 rounded-full blur-3xl -z-10 animate-float" style="animation-delay: -3s;"></div>
+<div class="max-w-md w-full glass-card rounded-xl p-lg shadow-sm">
+<!-- Illustration Area -->
+<div class="flex flex-col items-center mb-xl">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mb-md shadow-sm">
+<span class="material-symbols-outlined text-white text-[40px]" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-center mb-xs text-on-surface">Class Invite Code</h2>
+<p class="font-body-sm text-body-sm text-center text-on-surface-variant max-w-[280px]">
+                    Share this code with your students so they can join this group.
+                </p>
+</div>
+<!-- Invite Code Component -->
+<div class="relative group">
+<div class="code-container rounded-lg p-lg mb-lg flex flex-col items-center justify-center transition-all duration-300" id="invite-code-container">
+<span class="font-display-lg text-[32px] md:text-display-lg tracking-widest font-bold text-primary select-all" id="invite-code">
+                        EDUL-2024-X
+                    </span>
+<div class="mt-xs font-label-caps text-label-caps text-outline uppercase">Unique Class ID</div>
+</div>
+<!-- Feedback Toast (Hidden by default) -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-md py-xs rounded-full text-body-sm opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-xs" id="copy-toast">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    Copied to clipboard
+                </div>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary text-on-primary py-md px-lg rounded-lg font-title-md flex items-center justify-center gap-sm active:scale-95 transition-transform shadow-md hover:brightness-110" onclick="copyCode()">
+<span class="material-symbols-outlined">content_copy</span>
+                Copy Code
+            </button>
+<!-- Social Sharing Cluster -->
+<div class="mt-xl">
+<div class="flex items-center gap-md mb-md">
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">OR SHARE VIA</span>
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-4 gap-md">
+<!-- WhatsApp -->
+<button class="flex flex-col items-center gap-xs group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">chat</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">WhatsApp</span>
+</button>
+<!-- Email -->
+<button class="flex flex-col items-center gap-xs group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">mail</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">Email</span>
+</button>
+<!-- Message -->
+<button class="flex flex-col items-center gap-xs group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">sms</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">SMS</span>
+</button>
+<!-- More -->
+<button class="flex flex-col items-center gap-xs group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">share</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">System</span>
+</button>
+</div>
+</div>
+<!-- Secondary Info -->
+<div class="mt-xl p-md rounded-lg bg-tertiary-container/10 border border-tertiary-container/20 flex gap-md">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">
+                    Codes are case-sensitive. This link will expire in 30 days if not used by any students.
+                </p>
+</div>
+</div>
+</main>
+<!-- Navigation suppressed as per The Destination Rule for task-focused sub-pages -->
+<script>
+        function copyCode() {
+            const codeText = document.getElementById('invite-code').innerText;
+            const toast = document.getElementById('copy-toast');
+            const container = document.getElementById('invite-code-container');
+
+            navigator.clipboard.writeText(codeText).then(() => {
+                // Animation visual feedback
+                container.classList.add('ring-2', 'ring-primary', 'bg-primary-fixed/10');
+                
+                // Show Toast
+                toast.style.opacity = '1';
+                toast.style.top = '-50px';
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.top = '-12px';
+                    container.classList.remove('ring-2', 'ring-primary', 'bg-primary-fixed/10');
+                }, 2000);
+            });
+        }
+
+        // Lightweight atmospheric movement on mouse move (Desktop only)
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const moveX = (e.clientX - window.innerWidth / 2) / 50;
+                const moveY = (e.clientY - window.innerHeight / 2) / 50;
+                const card = document.querySelector('.glass-card');
+                card.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        }
+    </script>
+</body></html>

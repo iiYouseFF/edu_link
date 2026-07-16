@@ -1,0 +1,254 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Teacher Profile Setup - Edulink</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Geist and Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#93ccff",
+                        "primary-fixed": "#cce5ff",
+                        "primary": "#006194",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-container": "#fdfcff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "on-surface-variant": "#3f4850",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#8a4cfc",
+                        "error": "#ba1a1a",
+                        "primary-container": "#007bb9",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc7d2",
+                        "outline": "#707881",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-tertiary-container": "#f5fff7",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "inverse-primary": "#93ccff",
+                        "on-primary-fixed": "#001d31",
+                        "tertiary": "#006948",
+                        "surface-tint": "#006398",
+                        "on-background": "#191c1e",
+                        "secondary": "#712ae2",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#002114",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#25005a",
+                        "background": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .edulink-gradient {
+            background: linear-gradient(135deg, #006194 0%, #712ae2 100%);
+        }
+        .input-focus-effect:focus {
+            outline: none;
+            border-color: #006194;
+            box-shadow: 0 0 0 2px rgba(0, 97, 148, 0.1);
+        }
+        body {
+            background-color: #f7f9fb;
+        }
+    </style>
+</head>
+<body class="font-body-lg text-on-surface antialiased overflow-x-hidden">
+<!-- Top AppBar (Suppressed SideNav because this is a task-focused flow) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-container/80 border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<h1 class="font-title-md text-title-md text-on-surface">Teacher Profile</h1>
+</div>
+<div class="font-headline-lg text-headline-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-container">
+                Edulink
+            </div>
+</div>
+</header>
+<main class="pt-3xl pb-2xl px-md max-w-2xl mx-auto min-h-screen">
+<!-- Profile Header Section -->
+<section class="mt-xl text-center">
+<div class="relative inline-block group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-lowest shadow-xl ring-2 ring-outline-variant/20 mx-auto transition-transform duration-300 group-hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a teacher in a bright, modern light-mode setting. The teacher has a friendly expression and is wearing a smart-casual outfit. The background is a soft, blurred educational environment with clean architectural lines and high-key lighting, maintaining a premium and organized aesthetic that aligns with the Edulink brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwqZ-9S_GVjyhk_Neggke-jTVtaSHdLjZgTkJ7rDgK411Cj5ZO8vSrLpTujXDsMesz8r5fb3dgTyFiRhTvjgvVAg286gdQK-X7cTkTcuEsvM19qZIEbBbOzaXO3VcHetlqfOStZWesYPyg_rrOkNgGzNa46_4VCK6bHeRS-9mO0-TqPdihTHO5ORsesO8557xqlEehzUk7q2GuJQUGaAV2S9IYR_f2eJWe9yMzu9BrhedoS9iiPCqdeySh9Ti36-BI7YwZ4Pl-YrE">
+</div>
+<button class="absolute bottom-1 right-1 bg-primary text-on-primary p-xs rounded-full shadow-lg hover:bg-primary-container transition-all active:scale-90 flex items-center justify-center border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+</div>
+<p class="mt-md font-label-caps text-label-caps text-outline uppercase tracking-widest">Profile Photo</p>
+</section>
+<!-- Profile Form Section -->
+<div class="mt-2xl space-y-lg">
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="space-y-xl">
+<!-- Full Name -->
+<div class="group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs ml-base" for="fullName">Full Name</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-transparent rounded-lg px-md py-sm font-body-lg text-on-surface input-focus-effect transition-all placeholder:text-outline/50" id="fullName" placeholder="e.g. Alex Rivers" type="text">
+</div>
+</div>
+<!-- School/Institution -->
+<div class="group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs ml-base" for="school">School / Institution</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline/60">school</span>
+<input class="w-full bg-surface-container-low border-transparent rounded-lg pl-3xl pr-md py-sm font-body-lg text-on-surface input-focus-effect transition-all placeholder:text-outline/50" id="school" placeholder="Horizon International Academy" type="text">
+</div>
+</div>
+<!-- Subject/Specialization -->
+<div class="group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs ml-base" for="subject">Subject / Specialization</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline/60">architecture</span>
+<input class="w-full bg-surface-container-low border-transparent rounded-lg pl-3xl pr-md py-sm font-body-lg text-on-surface input-focus-effect transition-all placeholder:text-outline/50" id="subject" placeholder="Advanced Mathematics &amp; Physics" type="text">
+</div>
+</div>
+<!-- Bio -->
+<div class="group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs ml-base" for="bio">Bio</label>
+<textarea class="w-full bg-surface-container-low border-transparent rounded-lg px-md py-sm font-body-lg text-on-surface input-focus-effect transition-all placeholder:text-outline/50 resize-none" id="bio" placeholder="Share a little about your teaching philosophy and experience..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<!-- Additional Professional Details (Visual hierarchy) -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm space-y-md">
+<h3 class="font-title-md text-title-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined">workspace_premium</span>
+                    Teacher Badges
+                </h3>
+<div class="flex flex-wrap gap-sm">
+<div class="bg-primary/5 text-primary px-md py-xs rounded-full flex items-center gap-xs border border-primary/10">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="text-label-caps font-label-caps">Verified Educator</span>
+</div>
+<div class="bg-secondary/5 text-secondary px-md py-xs rounded-full flex items-center gap-xs border border-secondary/10">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-label-caps font-label-caps">Top Mentor</span>
+</div>
+</div>
+</div>
+<!-- Save Profile Action -->
+<div class="pt-lg flex flex-col gap-md">
+<button class="edulink-gradient w-full py-md rounded-xl text-on-primary font-title-md text-title-md shadow-lg shadow-primary/20 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-md">
+<span>Save Profile</span>
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+<p class="text-center text-body-sm text-outline px-xl">
+                    By saving, your profile information will be visible to students and school administrators within the Edulink network.
+                </p>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Background Gradients -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] -z-10 rounded-full"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-secondary/5 blur-[100px] -z-10 rounded-full"></div>
+<script>
+        // Micro-interaction for input fields
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.querySelector('label').classList.remove('text-primary');
+            });
+        });
+
+        // Basic button feedback
+        const saveBtn = document.querySelector('.edulink-gradient');
+        saveBtn.addEventListener('click', (e) => {
+            const originalContent = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> <span>Processing...</span>';
+            saveBtn.disabled = true;
+            
+            setTimeout(() => {
+                saveBtn.innerHTML = '<span class="material-symbols-outlined">done_all</span> <span>Profile Updated</span>';
+                saveBtn.classList.remove('edulink-gradient');
+                saveBtn.classList.add('bg-tertiary-container');
+                
+                setTimeout(() => {
+                    saveBtn.innerHTML = originalContent;
+                    saveBtn.classList.add('edulink-gradient');
+                    saveBtn.classList.remove('bg-tertiary-container');
+                    saveBtn.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

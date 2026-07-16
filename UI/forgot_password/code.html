@@ -1,0 +1,221 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Edulink | Reset Password</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#93ccff",
+                        "primary-fixed": "#cce5ff",
+                        "primary": "#006194",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-container": "#fdfcff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "on-surface-variant": "#3f4850",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#8a4cfc",
+                        "error": "#ba1a1a",
+                        "primary-container": "#007bb9",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc7d2",
+                        "outline": "#707881",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-tertiary-container": "#f5fff7",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "inverse-primary": "#93ccff",
+                        "on-primary-fixed": "#001d31",
+                        "tertiary": "#006948",
+                        "surface-tint": "#006398",
+                        "on-background": "#191c1e",
+                        "secondary": "#712ae2",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#002114",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#25005a",
+                        "background": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #006194, #8a4cfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-button {
+            background: linear-gradient(135deg, #006194 0%, #8a4cfc 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gradient-button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(138, 76, 252, 0.3);
+        }
+
+        .gradient-button:active {
+            transform: scale(0.98);
+        }
+
+        .floating-field:focus-within label {
+            transform: translateY(-24px) scale(0.85);
+            color: #006194;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main class="flex-grow flex flex-col items-center justify-center p-md lg:p-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full -z-10 opacity-40">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary/10 blur-[120px]"></div>
+</div>
+<div class="w-full max-w-md flex flex-col items-center space-y-xl animate-fade-in">
+<div class="flex flex-col items-center text-center space-y-md mb-md">
+<div class="w-24 h-24 mb-md relative">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-secondary opacity-10 rounded-3xl transform rotate-6"></div>
+<div class="glass-card w-full h-full rounded-3xl flex items-center justify-center shadow-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-5xl gradient-text" style="font-variation-settings: 'wght' 300;">lock_reset</span>
+</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Forgot Password?</h1>
+<p class="text-on-surface-variant max-w-[280px] leading-relaxed">
+                    Enter your email or phone number and we'll send you a link to reset your account.
+                </p>
+</div>
+<div class="w-full glass-card p-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-outline-variant/20 flex flex-col gap-lg">
+<div class="space-y-md">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-md flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary transition-colors">alternate_email</span>
+</div>
+<input class="w-full pl-3xl pr-md py-lg bg-surface-container-low border border-transparent rounded-xl focus:border-primary focus:ring-0 transition-all font-body-lg placeholder:text-outline/60" placeholder="Email or Phone Number" type="text">
+</div>
+</div>
+<button class="gradient-button w-full py-lg rounded-xl text-on-primary-container font-title-md text-center shadow-lg">
+                    Send Reset Link
+                </button>
+<div class="flex items-center gap-md my-sm">
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+<span class="font-label-caps text-label-caps text-outline">OR</span>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<a class="w-full py-md flex items-center justify-center gap-xs text-primary font-title-md hover:bg-primary/5 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    Back to login
+                </a>
+</div>
+<div class="pt-xl text-center">
+<div class="flex items-center justify-center gap-sm opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="w-24 h-12 flex items-center justify-center">
+<div class="font-headline-lg text-headline-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-container">Edulink</div>
+</div>
+</div>
+<p class="font-label-caps text-label-caps text-outline/50 mt-md">SECURE INFRASTRUCTURE • AES-256</p>
+</div>
+</div>
+</main>
+<footer class="w-full py-lg px-md text-center">
+<p class="text-on-surface-variant font-body-sm opacity-60">
+            © 2024 Edulink Global Education. All rights reserved.
+        </p>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.animate-fade-in');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+
+        const resetBtn = document.querySelector('.gradient-button');
+        resetBtn.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            ripple.classList.add('absolute', 'bg-white/20', 'rounded-full', 'pointer-events-none', 'transform', '-translate-x-1/2', '-translate-y-1/2', 'animate-ping');
+            const rect = this.getBoundingClientRect();
+            ripple.style.width = ripple.style.height = '100px';
+            ripple.style.left = `${e.clientX - rect.left}px`;
+            ripple.style.top = `${e.clientY - rect.top}px`;
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    </script>
+</body></html>

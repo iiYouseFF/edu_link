@@ -1,0 +1,363 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mark Attendance - TeacherHub</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f8fafc",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#8a4cfc",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001d31",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#93ccff",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary": "#006948",
+                        "outline": "#707881",
+                        "primary": "#006194",
+                        "surface-dim": "#d8dadc",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#712ae2",
+                        "on-surface-variant": "#3f4850",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#006398",
+                        "primary-fixed": "#cce5ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc7d2",
+                        "tertiary-container": "#00855d",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed-dim": "#68dba9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap');
+        
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .status-btn-active {
+            transform: scale(0.95);
+        }
+
+        .status-btn-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .primary-gradient {
+            background: linear-gradient(135deg, #0284C7 0%, #7C3AED 100%);
+        }
+        
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" data-snapdom="injected-import"></head>
+<body class="bg-background min-h-screen text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm h-16">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a teacher in a modern, brightly lit office environment. The lighting is soft and natural, reflecting a clean light-mode UI aesthetic. The background features blurred educational materials, creating a sense of focus and expertise. High-quality digital photography with crisp details and a warm, inviting tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJUqUPAQrgCYTN-Lhg7MAmGeL0iYqKvz0N4GZsK7CFVT_ftxVixpwYQzkFUEBrj2R2PbJotTnfQ-R0ypmDTpLPo1T8vj2n2MZn2pD5HxsiDYy1LbEPE9kO-FoOoNAk-1PzB8gj41ZhzXZWiPkjOK8W1sZdQe36Z1Gad23H6SFO0GJ1h89aYWi0evQcUrbGjkFWZiqUMfqSLkZGq03HDiAq-0BCxEmlWdLnMRVhuFvkkURXZ77WrHVZtO4SzyZoRVqvDM0yqptoCE8">
+</div>
+<h1 class="font-display-lg text-title-md font-bold text-primary">TeacherHub</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-md max-w-2xl mx-auto">
+<!-- Context Header -->
+<div class="mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant mb-base">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Attendance Recording</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Advanced Physics II</h2>
+<div class="flex items-center gap-md mt-xs text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Oct 24</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">Period 4</span>
+</div>
+</div>
+</div>
+<!-- Student List Container -->
+<div class="space-y-md">
+<!-- Student Row 1 -->
+<div class="glass-card rounded-xl p-md flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A studio portrait of a young Hispanic male student with a focused expression. He is wearing a simple casual sweater against a neutral, high-key light grey background. The image is clean, sharp, and modern, fitting a high-end educational software interface. Soft directional lighting highlights facial features with professional clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCIdO-zqLr_Jx9B4JFFtSuEYkiND9bxtw1-ZMsvGMYyYynKMFJT4oykBEutz3ylX5Zvn1IRuu1w7bb89SMOkvKDW7ZiQlTRp9v66YiBgWnlYCCqhvl8O9YlrnGSFWOwFngiTYkeSm0KP4IZ4kpghxkQJUFvw-gF-5rGlXPjvKgXDdC5OOEbRhNovczK05ISA2-McIETZ822Ck9_Ta6cc6KdOOMbN6w7JJqY1uz0d0-oNpJ-YmrrGNIvbJKL8Xpxt3yn07q3-X4zZM">
+</div>
+<div>
+<p class="font-title-md text-body-lg font-semibold text-on-surface">Alex Rivera</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #PHY-204-01</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-xs">
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#059669] text-[#059669] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'emerald')">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                        PRESENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#E11D48] text-[#E11D48] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'crimson')">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+                        ABSENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#D97706] text-[#D97706] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'amber')">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+                        LATE
+                    </button>
+</div>
+</div>
+<!-- Student Row 2 -->
+<div class="glass-card rounded-xl p-md flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young Caucasian woman with glasses, smiling confidently. She has short blonde hair and is positioned against a bright, minimalist architectural background with large windows. The lighting is bright and even, reinforcing a premium, airy, and clean digital sanctuary mood. The visual style is crisp and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi_GIl0XnTB4JCSYNyzeM5QI0-2L7tTKbGwD0sjYQ1e5O9GBlTaFRhb7MoYUNdLbuQomhFnLZDmL29-ovmSdEJeAMH4WBePzOAO1bexmHORf_7zfrI03j5PibbWQaPWJ7Y2J4wzWNp6_lNJKzKg9VJ918I-XBQlM-mxH8Ur4oSMu86komlHhYHAZTGPRD5QX3Jkj0fkLoHtAtU_shZYPiZ18ChEuKpcNrVOXoW2aEbH9CHwFyE9Ic-0ZF1Rqiw0qVKJhcOVtC97xE">
+</div>
+<div>
+<p class="font-title-md text-body-lg font-semibold text-on-surface">Elena Vance</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #PHY-204-12</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-xs">
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#059669] text-[#059669] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'emerald')">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                        PRESENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#E11D48] text-[#E11D48] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'crimson')">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+                        ABSENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#D97706] text-[#D97706] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'amber')">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+                        LATE
+                    </button>
+</div>
+</div>
+<!-- Student Row 3 -->
+<div class="glass-card rounded-xl p-md flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young Black male student with a calm and intellectual demeanor. He is wearing a clean, modern navy blue shirt. The background is a soft-focus laboratory or classroom setting with hints of technology. The overall lighting is cool-toned and professional, matching an ultra-modern, futuristic school management system interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7mfYwNKSMlVRl7GNbpIEb5hBi1cEOK2YZZwuBMZ_fG24iw9p7HiADf5vBpt0mXpSh5Ud_vzUjuz-b8m8T02Y7HsQwJCBi3tpR56nrDZQNviRsqO_8zp2SVSXWfv0WKcv4y5zBKVFYP_9NKtfaP5HH8coIM2peqXX8qScTpzNhy-7AwXrPmOe0eLypL0naw5SrZQJbYvlaTPiFrjWC_80VMkNcdxv462NdSGQr3ZuTWCaSnakkTNYYHjhBcrYemSBgTs9KmKGt_I8">
+</div>
+<div>
+<p class="font-title-md text-body-lg font-semibold text-on-surface">Jordan Smith</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #PHY-204-05</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-xs">
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#059669] text-[#059669] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'emerald')">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                        PRESENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#E11D48] text-[#E11D48] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'crimson')">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+                        ABSENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#D97706] text-[#D97706] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'amber')">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+                        LATE
+                    </button>
+</div>
+</div>
+<!-- Student Row 4 -->
+<div class="glass-card rounded-xl p-md flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A high-quality headshot of a young South Asian female student with a bright, welcoming smile. She is in a minimalist library setting with bookshelves in soft bokeh. The lighting is bright, clear, and natural, creating a high-performance, distraction-free aesthetic. The image conveys energy, intelligence, and accessibility within a modern digital workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACRdmBUz4eAKifXrgezFvmrsbhQf1ACGZKlDpM8QwqFMC0R5KwuVF1-pUe5qttjPtorNIJZhSwK_WAXCk5MOuNnFWM0OAkOSHPLf3DdpTTfiOdKRMMajtzuq2QAJQ0JE2qz6eqyR86Wt32A60J2JiK-aM3N6mwioP7SjCmgqloyrJ0Mfu3JezU4nkeSMI9RS2JKd94WAVpO1iZo1J4SffBEie3W7f2wJlGPFIShsyWWYj4Lqh5ervp9g7yNJeB3F9r9rUReMHkv-s">
+</div>
+<div>
+<p class="font-title-md text-body-lg font-semibold text-on-surface">Maya Patel</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #PHY-204-09</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-xs">
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#059669] text-[#059669] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'emerald')">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+                        PRESENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#E11D48] text-[#E11D48] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'crimson')">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+                        ABSENT
+                    </button>
+<button class="status-btn-transition flex items-center justify-center gap-xs py-xs rounded-lg border border-[#D97706] text-[#D97706] font-label-caps text-label-caps bg-transparent" onclick="toggleStatus(this, 'amber')">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+                        LATE
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full glass-card border-t border-outline-variant/20 px-lg py-md safe-area-bottom z-50">
+<div class="max-w-2xl mx-auto">
+<button class="w-full primary-gradient text-white h-14 rounded-xl font-title-md text-body-lg font-semibold shadow-lg active:scale-95 transition-all duration-200 flex items-center justify-center gap-md">
+                Save Attendance
+                <span class="material-symbols-outlined" data-icon="save">save</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Shell -->
+<nav class="hidden md:flex fixed bottom-6 left-1/2 -translate-x-1/2 glass-card rounded-full px-lg py-sm items-center gap-xl z-50">
+<button class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-caps text-label-caps mt-1">Community</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        function toggleStatus(btn, color) {
+            // Find sibling buttons in the same row
+            const parent = btn.parentElement;
+            const siblings = parent.querySelectorAll('button');
+            
+            siblings.forEach(s => {
+                const icon = s.querySelector('.material-symbols-outlined');
+                // Reset styling
+                if (s.classList.contains('bg-[#059669]')) {
+                    s.classList.remove('bg-[#059669]', 'text-white');
+                    s.classList.add('bg-transparent', 'text-[#059669]');
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                }
+                if (s.classList.contains('bg-[#E11D48]')) {
+                    s.classList.remove('bg-[#E11D48]', 'text-white');
+                    s.classList.add('bg-transparent', 'text-[#E11D48]');
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                }
+                if (s.classList.contains('bg-[#D97706]')) {
+                    s.classList.remove('bg-[#D97706]', 'text-white');
+                    s.classList.add('bg-transparent', 'text-[#D97706]');
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+
+            // Apply active styling
+            const activeIcon = btn.querySelector('.material-symbols-outlined');
+            if (color === 'emerald') {
+                btn.classList.add('bg-[#059669]', 'text-white');
+                btn.classList.remove('bg-transparent', 'text-[#059669]');
+            } else if (color === 'crimson') {
+                btn.classList.add('bg-[#E11D48]', 'text-white');
+                btn.classList.remove('bg-transparent', 'text-[#E11D48]');
+            } else if (color === 'amber') {
+                btn.classList.add('bg-[#D97706]', 'text-white');
+                btn.classList.remove('bg-transparent', 'text-[#D97706]');
+            }
+            activeIcon.style.fontVariationSettings = "'FILL' 1";
+            
+            // Interaction feedback
+            btn.classList.add('scale-95');
+            setTimeout(() => btn.classList.remove('scale-95'), 100);
+        }
+    </script>
+</body></html>

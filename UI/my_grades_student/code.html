@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edulink - My Grades</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-tint": "#006398",
+                        "primary-container": "#007bb9",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-background": "#191c1e",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#006194",
+                        "outline": "#707881",
+                        "surface": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-container": "#00855d",
+                        "outline-variant": "#bfc7d2",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary-fixed": "#cce5ff",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary": "#006948",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed": "#001d31",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#712ae2",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-highest": "#f5fff7",
+                        "inverse-primary": "#93ccff",
+                        "secondary-fixed": "#eaddff",
+                        "on-surface-variant": "#3f4850"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "4px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="w-full sticky top-0 z-50 bg-white/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm h-20 flex items-center">
+<div class="flex items-center justify-between px-lg py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-display-lg font-bold text-primary">Edulink</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">My Classes</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Assignments</a>
+<a class="text-primary font-bold" href="#">Grades</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="A professional studio portrait of a university student with a friendly expression. The lighting is soft and high-key, emphasizing a clean and bright aesthetic. The background is a minimalist, blurred light gray, fitting a premium ed-tech UI. The student is wearing a light-colored professional sweater, and the overall mood is academic yet modern and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc7lX_72BaTI8S0j0dPlPloo6arQXItu9otfc_2ZjF_wLihn_2-G3SOdqBblk2rahJmxXoDRDNYLcwdsF85Rv-31GxsjnXYzNJz-WDRD5N8eXNNnVUtQUGoRkcBXZKMlVsN4S1z3qnHF5J9FxQ3wVFE6Kxw1J00J0xkPXhjBv0lq4y9ktW_4UGisE7ycBQNU3sVUPyjkXt1_Mt5gna-MBJ2OxJ_v9vsHY7tBlI55_O9DX36e9QGsMGLe0AGeVKItWnRjdpqVy3kTo"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="max-w-7xl mx-auto px-md md:px-lg py-xl flex flex-col md:flex-row gap-lg">
+<!-- Sidebar Desktop -->
+<aside class="hidden md:flex flex-col h-full w-72 sticky top-28 space-y-base">
+<div class="flex flex-col items-start px-md mb-xl">
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Alex Johnson</h3>
+<span class="text-on-surface-variant font-body-sm">Premium Student Plan</span>
+</div>
+<nav class="space-y-base">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low transition-all active:translate-x-1 duration-150 group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-title-md text-title-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low transition-all active:translate-x-1 duration-150 group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="group">group</span>
+<span class="font-title-md text-title-md">My Classes</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low transition-all active:translate-x-1 duration-150 group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="assignment">assignment</span>
+<span class="font-title-md text-title-md">Assignments</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold border-l-4 border-primary bg-primary-container/10 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="grade">grade</span>
+<span class="font-title-md text-title-md">Grades</span>
+</a>
+</nav>
+<div class="mt-2xl px-md">
+<div class="p-lg glass-card rounded-xl border border-outline-variant/30 shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<span class="font-label-caps text-label-caps text-primary uppercase">Current GPA</span>
+<h2 class="font-display-lg text-display-lg text-primary mt-xs">3.85</h2>
+<p class="text-on-surface-variant text-body-sm mt-xs">Deans List eligible</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="school">school</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 space-y-lg">
+<section class="flex flex-col gap-xs">
+<h1 class="font-headline-lg text-headline-lg md:text-headline-lg text-on-surface">My Grades</h1>
+<p class="text-on-surface-variant">Winter Semester 2024 Performance</p>
+</section>
+<!-- Trend Chart Section -->
+<section class="glass-card rounded-xl p-lg border border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md font-bold text-on-surface">Overall Grade Trend</h3>
+<span class="text-on-surface-variant text-body-sm">Tracking weighted average performance monthly</span>
+</div>
+<div class="flex items-center gap-xs">
+<button class="px-md py-xs bg-surface-container-high rounded-full font-label-caps text-label-caps text-on-surface-variant active:scale-95 transition-all">6 Months</button>
+<button class="px-md py-xs bg-primary text-on-primary rounded-full font-label-caps text-label-caps active:scale-95 transition-all">1 Year</button>
+</div>
+</div>
+<div class="w-full h-48 md:h-64 relative mt-md">
+<!-- Simple SVG Chart Representation -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 300">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006194" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#006194" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="50" y2="50"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="150" y2="150"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="1000" y1="250" y2="250"></line>
+<!-- Area Path -->
+<path d="M0,220 C100,200 200,230 300,160 C400,90 500,120 600,100 C700,80 800,110 900,60 L1000,40 L1000,300 L0,300 Z" fill="url(#chartGradient)"></path>
+<!-- Line Path -->
+<path d="M0,220 C100,200 200,230 300,160 C400,90 500,120 600,100 C700,80 800,110 900,60 L1000,40" fill="none" stroke="#006194" stroke-linecap="round" stroke-width="3"></path>
+<!-- Interactive Dots -->
+<circle cx="300" cy="160" fill="#006194" r="5" stroke="white" stroke-width="2"></circle>
+<circle cx="600" cy="100" fill="#006194" r="5" stroke="white" stroke-width="2"></circle>
+<circle cx="1000" cy="40" fill="#006194" r="5" stroke="white" stroke-width="2"></circle>
+</svg>
+<!-- Labels -->
+<div class="flex justify-between mt-sm text-label-caps font-label-caps text-on-surface-variant">
+<span>SEP</span>
+<span>OCT</span>
+<span>NOV</span>
+<span>DEC</span>
+<span>JAN</span>
+<span>FEB</span>
+</div>
+</div>
+</section>
+<!-- Course Grade List -->
+<section class="grid grid-cols-1 gap-md">
+<div class="flex items-center justify-between px-xs py-base">
+<h3 class="font-title-md text-title-md font-bold">Course Performance</h3>
+<button class="flex items-center gap-xs text-primary font-label-caps text-label-caps hover:underline">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                        FILTER BY SUBJECT
+                    </button>
+</div>
+<!-- Course Cards (Asymmetric/Premium Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Course 1 -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm flex items-center justify-between hover:border-primary/40 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-14 h-14 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="biotech">biotech</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-md text-title-md font-bold text-on-surface">Molecular Biology 402</h4>
+<div class="flex items-center gap-sm mt-xs">
+<span class="px-sm py-base bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase tracking-widest">In Progress</span>
+<span class="text-on-surface-variant text-body-sm">3 Credits</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-display-lg text-display-lg text-primary leading-none">A</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-xs">94.8%</span>
+</div>
+</div>
+<!-- Course 2 -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm flex items-center justify-between hover:border-primary/40 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-14 h-14 rounded-lg bg-secondary-container/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="functions">functions</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-md text-title-md font-bold text-on-surface">Advanced Calculus II</h4>
+<div class="flex items-center gap-sm mt-xs">
+<span class="px-sm py-base bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase tracking-widest">In Progress</span>
+<span class="text-on-surface-variant text-body-sm">4 Credits</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">B+</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-xs">88.2%</span>
+</div>
+</div>
+<!-- Course 3 -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm flex items-center justify-between hover:border-primary/40 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-14 h-14 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="psychology">psychology</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-md text-title-md font-bold text-on-surface">Cognitive Psychology</h4>
+<div class="flex items-center gap-sm mt-xs">
+<span class="px-sm py-base bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase tracking-widest">In Progress</span>
+<span class="text-on-surface-variant text-body-sm">3 Credits</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-display-lg text-display-lg text-primary leading-none">A-</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-xs">91.5%</span>
+</div>
+</div>
+<!-- Course 4 -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm flex items-center justify-between hover:border-primary/40 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-14 h-14 rounded-lg bg-error-container/20 flex items-center justify-center text-error group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="code">code</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-md text-title-md font-bold text-on-surface">Software Architecture</h4>
+<div class="flex items-center gap-sm mt-xs">
+<span class="px-sm py-base bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-widest">At Risk</span>
+<span class="text-on-surface-variant text-body-sm">3 Credits</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-display-lg text-display-lg text-error leading-none">C+</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-xs">78.4%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Data Table (Alternative Layout) -->
+<section class="glass-card rounded-xl overflow-hidden border border-outline-variant/30 shadow-sm mt-xl">
+<div class="p-lg border-b border-outline-variant/20">
+<h3 class="font-title-md text-title-md font-bold">Recent Graded Work</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant">COURSE</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant">ASSIGNMENT</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant">DATE</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant">GRADE</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant text-right">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md text-on-surface font-medium">Biology 402</td>
+<td class="px-lg py-md text-on-surface-variant">Final Lab Report</td>
+<td class="px-lg py-md text-on-surface-variant">Feb 14, 2024</td>
+<td class="px-lg py-md text-primary font-bold">98/100</td>
+<td class="px-lg py-md text-right">
+<span class="px-md py-base bg-tertiary/10 text-tertiary text-[11px] font-bold rounded-full">Graded</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md text-on-surface font-medium">Calculus II</td>
+<td class="px-lg py-md text-on-surface-variant">Midterm Exam</td>
+<td class="px-lg py-md text-on-surface-variant">Feb 10, 2024</td>
+<td class="px-lg py-md text-on-surface font-bold">84/100</td>
+<td class="px-lg py-md text-right">
+<span class="px-md py-base bg-tertiary/10 text-tertiary text-[11px] font-bold rounded-full">Graded</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md text-on-surface font-medium">Psychology</td>
+<td class="px-lg py-md text-on-surface-variant">Ethics Essay</td>
+<td class="px-lg py-md text-on-surface-variant">Feb 08, 2024</td>
+<td class="px-lg py-md text-primary font-bold">92/100</td>
+<td class="px-lg py-md text-right">
+<span class="px-md py-base bg-tertiary/10 text-tertiary text-[11px] font-bold rounded-full">Graded</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-50 rounded-t-xl flex justify-around items-center px-md pb-6 pt-xs">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps mt-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps mt-xs">Classes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+<span class="font-label-caps text-label-caps mt-xs">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-sm py-xs active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps mt-xs">Grades</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-md');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-md');
+            });
+        });
+
+        // Simple animation logic if needed in the future
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body></html>

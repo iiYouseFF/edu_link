@@ -1,0 +1,235 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Join Edulink - Student &amp; Parent Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#93ccff",
+                        "primary-fixed": "#cce5ff",
+                        "primary": "#006194",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-container": "#fdfcff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "on-surface-variant": "#3f4850",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#8a4cfc",
+                        "error": "#ba1a1a",
+                        "primary-container": "#007bb9",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc7d2",
+                        "outline": "#707881",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-tertiary-container": "#f5fff7",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "inverse-primary": "#93ccff",
+                        "on-primary-fixed": "#001d31",
+                        "tertiary": "#006948",
+                        "surface-tint": "#006398",
+                        "on-background": "#191c1e",
+                        "secondary": "#712ae2",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#002114",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#25005a",
+                        "background": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .premium-shadow {
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.04);
+        }
+        .input-focus-ring:focus {
+            outline: none;
+            border-color: #006194;
+            box-shadow: 0 0 0 4px rgba(0, 97, 148, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-md">
+<!-- Top Navigation Header (Suppressed as per task-focused rule, but Logo remains central) -->
+<header class="fixed top-0 left-0 w-full px-lg py-md flex justify-center md:justify-start items-center z-50">
+<div class="flex items-center gap-xs">
+<div class="h-10 w-10 flex items-center justify-center overflow-hidden">
+<img class="h-full w-auto object-contain" data-alt="A professional and sleek educational logo featuring two stylized figures representing a teacher and a student merged with book-like shapes. The color palette utilizes a vibrant gradient of sky blue to deep violet, set against a pristine white background to maintain high optical clarity and a premium, modern light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOW7b6UrBHktzoyEemq9GppnD8nJ_7muNmIfN5fv34R7OkcB6rhs6UmSrcjqIafYE1vUxUVtPzIIMdkClkHfdEEv1zC4j4EoTASuKjryR0bL3xYjqxpKIFTVNRcINSyvW89mB_XVEtNiDOcMBcM8fdDQn0YOv63tRLrz9fgpOhhJCHcbl8jmuKYSBCwupL5fylQGxjDZ8JyuYx2T94Vnc0HwjcNqTg8_2tit-Q6rgXnGqdZia7kx_H-7PIlt7rOrUt2JpDydrq1AI">
+</div>
+<span class="font-headline-lg text-headline-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-container">Edulink</span>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="w-full max-w-md mt-2xl">
+<div class="glass-card rounded-xl premium-shadow p-xl flex flex-col gap-lg animate-fade-in transition-all duration-500">
+<!-- Header Section -->
+<div class="text-center">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Join Your Class</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Enter the code provided by your teacher to connect with your group.</p>
+</div>
+<!-- Join Form -->
+<form class="flex flex-col gap-md" id="join-form">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant px-xs" for="group-code">CLASS / GROUP CODE</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">key</span>
+<input class="w-full pl-3xl pr-md py-md bg-surface-container-low border border-outline-variant/30 rounded-lg font-body-lg text-body-lg input-focus-ring transition-all" id="group-code" placeholder="e.g. EDUL-2024" required="" type="text">
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full py-md px-lg bg-primary text-on-primary font-title-md text-title-md rounded-lg flex items-center justify-center gap-xs hover:bg-primary-container active:scale-[0.98] transition-all premium-shadow" type="submit">
+<span class="material-symbols-outlined">login</span>
+                    Continue to Dashboard
+                </button>
+</form>
+<!-- Role Selector (Subtle hint) -->
+<div class="grid grid-cols-2 gap-md py-xs">
+<button class="flex flex-col items-center gap-xs p-md rounded-lg hover:bg-primary/5 transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">STUDENT</span>
+</button>
+<button class="flex flex-col items-center gap-xs p-md rounded-lg hover:bg-secondary/5 transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">family_restroom</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">PARENT</span>
+</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<!-- Registration Call to Action -->
+<div class="text-center space-y-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Don't have an account yet?</p>
+<button class="w-full py-md px-lg border border-primary text-primary font-title-md text-title-md rounded-lg hover:bg-primary/5 active:scale-[0.98] transition-all">
+                    Sign Up for Edulink
+                </button>
+</div>
+</div>
+<!-- Footer / Support -->
+<footer class="mt-xl text-center">
+<div class="flex justify-center gap-md mb-md">
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<p class="font-body-sm text-body-sm text-outline/60">© 2024 Edulink Global. All rights reserved.</p>
+</footer>
+</main>
+<!-- Contextual Decorative Elements (Subtle Blurs) -->
+<div class="fixed top-1/4 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10 animate-pulse"></div>
+<div class="fixed bottom-1/4 -left-24 w-96 h-96 bg-secondary/5 rounded-full blur-3xl -z-10"></div>
+<script>
+        // Micro-interactions for form submission
+        const form = document.getElementById('join-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalContent = btn.innerHTML;
+            
+            // Visual feedback
+            btn.innerHTML = `<span class="animate-spin material-symbols-outlined">progress_activity</span> Validating...`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> Success!`;
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-tertiary-container');
+                
+                // Realistic redirect delay
+                setTimeout(() => {
+                    alert('Routing to your dashboard for group: ' + document.getElementById('group-code').value);
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('bg-tertiary-container', 'opacity-80', 'cursor-not-allowed');
+                    btn.classList.add('bg-primary');
+                }, 1000);
+            }, 1500);
+        });
+
+        // Hover effect for role selection
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.96)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

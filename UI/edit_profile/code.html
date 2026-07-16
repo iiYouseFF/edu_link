@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Edit Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#f7f9fb",
+            "tertiary": "#006948",
+            "primary-fixed": "#cce5ff",
+            "on-primary-container": "#fdfcff",
+            "inverse-surface": "#2d3133",
+            "surface-container-low": "#f2f4f6",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#e0e3e5",
+            "surface-bright": "#f7f9fb",
+            "on-surface": "#191c1e",
+            "on-secondary-fixed": "#25005a",
+            "on-primary-fixed-variant": "#004b73",
+            "outline-variant": "#bfc7d2",
+            "primary-fixed-dim": "#93ccff",
+            "surface-variant": "#e0e3e5",
+            "surface-tint": "#006398",
+            "surface-dim": "#d8dadc",
+            "surface-container-high": "#e6e8ea",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#005137",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#fffbff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed": "#002114",
+            "on-background": "#191c1e",
+            "surface": "#f7f9fb",
+            "primary-container": "#007bb9",
+            "inverse-primary": "#93ccff",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#3f4850",
+            "secondary": "#712ae2",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "secondary-fixed": "#eaddff",
+            "outline": "#707881",
+            "tertiary-fixed-dim": "#68dba9",
+            "secondary-container": "#8a4cfc",
+            "on-primary-fixed": "#001d31",
+            "primary": "#006194",
+            "surface-container": "#eceef0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "2xl": "48px",
+            "sm": "12px",
+            "base": "4px",
+            "lg": "24px",
+            "3xl": "64px",
+            "xl": "32px",
+            "md": "16px",
+            "xs": "8px"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-caps": ["Geist"],
+            "display-lg": ["Geist"],
+            "body-lg": ["Inter"],
+            "title-md": ["Geist"],
+            "headline-lg-mobile": ["Geist"],
+            "headline-lg": ["Geist"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #f7f9fb;
+      color: #191c1e;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .active-nav-indicator::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      width: 4px;
+      height: 4px;
+      background-color: #006194;
+      border-radius: 9999px;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #006194 !important;
+      box-shadow: 0 0 0 2px rgba(0, 97, 148, 0.1);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-on-surface bg-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a friendly female educator in her late 30s with short hair, wearing a clean white shirt, against a soft-focus minimalist modern classroom background. The lighting is bright and natural, reflecting an ultra-modern clean light-mode aesthetic with soft blues and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6-0sh4VOql3oT_6VINrPMheeKlfPZhZfyCOxgqGmUkrEBie5dhXKMU3-XTY2IS0vM0saqZcKb5PC0q7xpBTyOdVtNszkd47WnV1JskaWlYvNUGY93pjRT94Eeq-m3wXSBldtHy_f7-A_bnGdcKSSyKM1V6V3UGeGW0ICDKuT7DieNPEMdkrnLraEcVMeX0CFBi1_ANOo56CZGhgJnZiYMhruPPvdzuonNezj3C8WRlSrW1PzfYdzBGAOeTM1l7CqOiQofQ2uvdwM"/>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">TeacherHub</h1>
+</div>
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-md max-w-2xl mx-auto">
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface mb-xs">Edit Profile</h2>
+<p class="text-on-surface-variant font-body-sm">Manage your public information and educational preferences.</p>
+</div>
+<!-- Edit Profile Form -->
+<div class="space-y-lg">
+<!-- Profile Photo Section -->
+<section class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-center gap-lg">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary-fixed shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A high-quality profile photo of a modern teacher in a bright office environment, with clean lines and soft lighting. The aesthetic is professional yet approachable, following a sky-blue and white color palette that signifies a clean digital sanctuary for education." id="profile-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBII5XiLR_-78hKg1wxcuTd_0jgFnOKhRR29yYgZ9KdJTlxM8Sw8BxFVbkku5b2nwRvOilBBUPi3T6Z3X5h3kmtmjCrbYhelyp7VP_KbkiFXr3zW4rf8Mpk3_RZV1GODVc2rtNJyy-xIKPRTkjT45ZIoSFnpH82EZUMEMrmQZ4fcgxdvcrV9sxup59G4hpEy0kJzMLim7uw4hwgrD_u0WmbAB6m-9wkmVY38G3HFlBRbOxGZKgJvJeOYU_6z7w-FzJmK9zh5Aoi2Gg"/>
+</div>
+<label class="absolute bottom-0 right-0 bg-primary text-white p-base rounded-full cursor-pointer shadow-md hover:scale-105 transition-transform active:scale-95" for="photo-upload">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+<input accept="image/*" class="hidden" id="photo-upload" type="file"/>
+</label>
+</div>
+<div class="text-center md:text-left flex-1">
+<h3 class="font-title-md text-on-surface mb-base">Profile Photo</h3>
+<p class="text-on-surface-variant font-body-sm mb-md">JPG, GIF or PNG. Max size of 2MB.</p>
+<div class="flex gap-sm justify-center md:justify-start">
+<button class="px-md py-xs rounded-lg border border-primary text-primary font-label-caps text-label-caps hover:bg-primary/5 transition-colors">Change Image</button>
+<button class="px-md py-xs rounded-lg text-error font-label-caps text-label-caps hover:bg-error/5 transition-colors">Remove</button>
+</div>
+</div>
+</section>
+<!-- Personal Info Fields -->
+<section class="glass-card p-lg rounded-xl space-y-md">
+<div class="grid grid-cols-1 gap-md">
+<!-- Name -->
+<div class="space-y-base">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-base">Full Name</label>
+<input class="w-full bg-surface-container-low border-transparent rounded-lg px-md py-sm font-body-lg transition-all" placeholder="Enter your full name" type="text" value="Sarah Jenkins"/>
+</div>
+<!-- Email -->
+<div class="space-y-base">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-base">Email Address</label>
+<input class="w-full bg-surface-container-low border-transparent rounded-lg px-md py-sm font-body-lg transition-all" placeholder="Email address" type="email" value="s.jenkins@teacherhub.edu"/>
+</div>
+<!-- Phone -->
+<div class="space-y-base">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-base">Phone Number</label>
+<input class="w-full bg-surface-container-low border-transparent rounded-lg px-md py-sm font-body-lg transition-all" placeholder="Phone number" type="tel" value="+1 (555) 234-5678"/>
+</div>
+<!-- Subject -->
+<div class="space-y-base">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-base">Subject Specialization</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border-transparent rounded-lg px-md py-sm font-body-lg appearance-none cursor-pointer">
+<option selected="" value="mathematics">Mathematics &amp; Applied Sciences</option>
+<option value="literature">English Literature</option>
+<option value="history">World History</option>
+<option value="arts">Visual Arts</option>
+<option value="physics">Physics</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Bio -->
+<div class="space-y-base">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-base">Bio</label>
+<textarea class="w-full bg-surface-container-low border-transparent rounded-lg px-md py-sm font-body-lg transition-all resize-none" placeholder="Tell students about your teaching philosophy..." rows="4">Senior Mathematics Instructor with 8+ years of experience in secondary education. Passionate about making complex calculus accessible through visual storytelling and real-world applications.</textarea>
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-md pt-md">
+<button class="flex-1 bg-primary text-white font-label-caps text-label-caps py-md rounded-lg shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+          Save Changes
+        </button>
+<button class="flex-1 bg-surface-container-highest/30 text-on-surface-variant font-label-caps text-label-caps py-md rounded-lg hover:bg-surface-container-highest/50 active:scale-[0.98] transition-all">
+          Cancel
+        </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] h-16 px-lg pb-safe flex justify-around items-center rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-base">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-base">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps mt-base">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative active-nav-indicator active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-base">Profile</span>
+</a>
+</nav>
+<script>
+    // Micro-interaction for the photo upload preview
+    const photoInput = document.getElementById('photo-upload');
+    const profilePreview = document.getElementById('profile-preview');
+
+    photoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          profilePreview.src = event.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Form submission animation mock
+    const saveBtn = document.querySelector('button.bg-primary');
+    saveBtn.addEventListener('click', () => {
+      saveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Saving...';
+      setTimeout(() => {
+        saveBtn.innerHTML = '<span class="material-symbols-outlined">done</span> Changes Saved';
+        saveBtn.classList.replace('bg-primary', 'bg-tertiary');
+        setTimeout(() => {
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span> Save Changes';
+          saveBtn.classList.replace('bg-tertiary', 'bg-primary');
+        }, 2000);
+      }, 1000);
+    });
+  </script>
+</body></html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Child Assignments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001d31",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#006398",
+                    "inverse-on-surface": "#eff1f3",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#bfc7d2",
+                    "tertiary-fixed": "#85f8c4",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "background": "#f7f9fb",
+                    "on-tertiary-fixed": "#002114",
+                    "secondary-container": "#8a4cfc",
+                    "on-background": "#191c1e",
+                    "surface-dim": "#d8dadc",
+                    "primary-fixed": "#cce5ff",
+                    "secondary-fixed": "#eaddff",
+                    "primary": "#006194",
+                    "on-primary-fixed-variant": "#004b73",
+                    "on-secondary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#006948",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary-container": "#f5fff7",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#00855d",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "surface": "#f7f9fb",
+                    "primary-fixed-dim": "#93ccff",
+                    "outline": "#707881",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary": "#712ae2",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#3f4850",
+                    "on-primary-container": "#fdfcff",
+                    "inverse-primary": "#93ccff",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "primary-container": "#007bb9",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "3xl": "64px",
+                    "xl": "32px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bfc7d2;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-body-lg overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-outline-variant/30 flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution profile portrait of a smiling young boy with curly hair, wearing a clean white polo shirt, set against a soft-focus classroom background with warm sunlight. The image follows a high-key lighting style for a clean, premium light-mode UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWbielomd3ks-ZP_xMp9vaA8lY1-LtMHnck9Dw8CC3_0x89P1smEzdlnmunUAi-GvRDJP9NNoREZZfG50Q0nRCTHdt61_sTgYBYdD7-b_Ux6puu37HtIvzPGV1KURq96ALU-HOr0aE7U9zOOUckizI21ZSOgHiOpznPU97zq6vsOWAve735OGbFdG8BPMaUFlGAMWCR1fp0OWDj78ppvyZhGo95UfiCzyPbEMZe1rXeOTcfRDVKL_9XA_YmfXuquK8qb3LT9-rkhI"/>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</header>
+<main class="mt-20 mb-24 px-md md:px-lg max-w-4xl mx-auto space-y-xl">
+<!-- Header & Search -->
+<section class="space-y-md">
+<div class="flex flex-col gap-xs">
+<p class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Student Portal</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Alex's Assignments</h2>
+</div>
+<!-- Search & Filters -->
+<div class="flex flex-col md:flex-row gap-md">
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-md pl-12 pr-md focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-body-lg" placeholder="Search assignments..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<div class="flex gap-xs overflow-x-auto pb-xs no-scrollbar">
+<button class="whitespace-nowrap px-lg py-md bg-primary text-on-primary rounded-xl font-label-caps text-label-caps hover:opacity-90 transition-opacity">All</button>
+<button class="whitespace-nowrap px-lg py-md glass-card text-on-surface-variant rounded-xl font-label-caps text-label-caps hover:bg-white transition-all">Math</button>
+<button class="whitespace-nowrap px-lg py-md glass-card text-on-surface-variant rounded-xl font-label-caps text-label-caps hover:bg-white transition-all">Science</button>
+<button class="whitespace-nowrap px-lg py-md glass-card text-on-surface-variant rounded-xl font-label-caps text-label-caps hover:bg-white transition-all">History</button>
+</div>
+</div>
+</section>
+<!-- Overdue Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+                    Overdue
+                </h3>
+<span class="px-sm py-1 bg-error/10 text-error rounded-full font-label-caps text-label-caps">2 Tasks</span>
+</div>
+<div class="space-y-sm">
+<!-- Overdue Card 1 -->
+<div class="glass-card rounded-xl p-lg flex items-center justify-between group hover:border-error/30 transition-all cursor-pointer">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">calculate</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg font-bold">Calculus Quiz Refraction</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mathematics • Due Oct 24</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<span class="text-error font-label-caps text-label-caps">LATE</span>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- Overdue Card 2 -->
+<div class="glass-card rounded-xl p-lg flex items-center justify-between group hover:border-error/30 transition-all cursor-pointer">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">menu_book</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg font-bold">Literature Essay Draft</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">English • Due Oct 26</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<span class="text-error font-label-caps text-label-caps">LATE</span>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">event_upcoming</span>
+                    Upcoming
+                </h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Upcoming Card 1 -->
+<div class="glass-card rounded-xl p-lg space-y-md hover:bg-white transition-all cursor-pointer border-l-4 border-l-secondary shadow-sm">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">science</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant bg-surface-container px-sm py-1 rounded-full">3 Days Left</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg font-bold">Solar System Project</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Science • Oct 31, 11:59 PM</p>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-2/3"></div>
+</div>
+</div>
+<!-- Upcoming Card 2 -->
+<div class="glass-card rounded-xl p-lg space-y-md hover:bg-white transition-all cursor-pointer border-l-4 border-l-tertiary shadow-sm">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">history_edu</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant bg-surface-container px-sm py-1 rounded-full">Next Week</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg font-bold">Civil War Timeline</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">History • Nov 05, 3:00 PM</p>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-1/4"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Submitted Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Submitted
+                </h3>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-low/30">
+<th class="px-lg py-md font-label-caps text-label-caps text-outline">Subject</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-outline">Assignment</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-outline hidden md:table-cell">Date</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-outline">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-white transition-colors">
+<td class="px-lg py-md">
+<span class="material-symbols-outlined text-primary">palette</span>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-lg font-medium">Color Theory Study</p>
+</td>
+<td class="px-lg py-md hidden md:table-cell text-on-surface-variant">Oct 22</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 bg-tertiary/10 text-tertiary rounded-full font-label-caps text-label-caps">Graded • A</span>
+</td>
+</tr>
+<tr class="hover:bg-white transition-colors">
+<td class="px-lg py-md">
+<span class="material-symbols-outlined text-secondary">functions</span>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-lg font-medium">Algebra Chapter 4</p>
+</td>
+<td class="px-lg py-md hidden md:table-cell text-on-surface-variant">Oct 20</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 bg-primary/10 text-primary rounded-full font-label-caps text-label-caps">Submitted</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="bg-surface/90 backdrop-blur-md fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-caps text-label-caps mt-1">Assignments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<!-- Floating Background Elements for Atmosphere -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-40">
+<div class="absolute top-[10%] right-[5%] w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-[20%] left-[10%] w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+</div>
+<script>
+        // Simple Interaction logic for search focus
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+
+        // Horizontal filter scroll handling (optional visual enhancement)
+        const filters = document.querySelector('.no-scrollbar');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        filters.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - filters.offsetLeft;
+            scrollLeft = filters.scrollLeft;
+        });</script></body></html>

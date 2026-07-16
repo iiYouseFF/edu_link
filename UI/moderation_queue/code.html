@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub Moderation | Content Queue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .active-indicator {
+            position: relative;
+        }
+        .active-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            width: 4px;
+            height: 4px;
+            background-color: #006194;
+            border-radius: 9999px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#3f4850",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#002114",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "primary-container": "#007bb9",
+                        "tertiary-container": "#00855d",
+                        "surface-tint": "#006398",
+                        "surface-container": "#eceef0",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-primary-fixed": "#001d31",
+                        "background": "#f7f9fb",
+                        "secondary": "#712ae2",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-dim": "#d8dadc",
+                        "outline": "#707881",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed": "#cce5ff",
+                        "tertiary": "#006948",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-container": "#f5fff7",
+                        "secondary-container": "#8a4cfc",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#93ccff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar Section -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm h-16">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-lg-mobile font-bold text-primary">TeacherHub</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center gap-lg mr-xl">
+<nav class="flex gap-lg">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Queue</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Banned Users</a>
+</nav>
+</div>
+<div class="p-base rounded-full hover:bg-surface-container-high/50 transition-colors cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a mature academic administrator in a brightly lit, modern office environment. The lighting is crisp and natural, highlighting a clean, high-contrast aesthetic with soft glass-textured backgrounds. The subject wears professional attire and projects an aura of calm authority and digital proficiency, perfectly aligned with a high-end educational software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdAU-vxfUq2LNmcdITovAsT7lLhlLyJng5Xg3_MW55HKJRtQtkAGgzCRs9lhqTOSdeodqXKjG2X7f8QfPT2tfC0NFHAwzReBhyYsHC2gcimj1RLwL11qcwGPqZGiM_9TcgRHJ3H4uM3ZG_eOxCV8Pd7QfnlcTHjJDFR6cdafGQT_P1HPJ-VwHRz5UZ0TjowXRmLre9YrjBjRmyjgbUT7ES2FOguwq6nCdphlzkf6MTBhFWQ9Gub49JeS8_61FaLsfnQYm6W4jDMSs"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-20 px-md md:px-xl max-w-7xl mx-auto">
+<!-- Header & Stats Section -->
+<section class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Content Moderation</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Reviewing flagged community contributions.</p>
+</div>
+<div class="flex gap-md overflow-x-auto pb-xs md:pb-0">
+<div class="glass-card border border-outline-variant/30 rounded-xl px-lg py-md min-w-[140px] flex flex-col gap-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Pending Flags</span>
+<span class="font-display-lg text-title-md text-primary font-bold">24</span>
+</div>
+<div class="glass-card border border-outline-variant/30 rounded-xl px-lg py-md min-w-[140px] flex flex-col gap-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Critical</span>
+<span class="font-display-lg text-title-md text-error font-bold">03</span>
+</div>
+<div class="glass-card border border-outline-variant/30 rounded-xl px-lg py-md min-w-[140px] flex flex-col gap-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Avg Time</span>
+<span class="font-display-lg text-title-md text-tertiary font-bold">14m</span>
+</div>
+</div>
+</section>
+<!-- Filters & Tools -->
+<div class="mb-lg flex flex-wrap gap-md items-center justify-between">
+<div class="flex gap-xs bg-surface-container-low p-base rounded-lg border border-outline-variant/20">
+<button class="px-md py-xs bg-primary text-on-primary rounded-md font-label-caps text-label-caps transition-all">All Items</button>
+<button class="px-md py-xs text-on-surface-variant hover:bg-surface-container-high/50 rounded-md font-label-caps text-label-caps transition-all">Posts</button>
+<button class="px-md py-xs text-on-surface-variant hover:bg-surface-container-high/50 rounded-md font-label-caps text-label-caps transition-all">Comments</button>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-10 pr-md py-xs bg-surface-container-lowest border border-outline-variant/30 rounded-lg font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary w-64" placeholder="Search content..." type="text"/>
+</div>
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Moderation Queue (Asymmetric / Bento) -->
+<div class="grid grid-cols-1 gap-lg">
+<!-- Flagged Item 1: Harassment (High Priority) -->
+<article class="glass-card border-l-4 border-l-error border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-md transition-all duration-300">
+<div class="p-lg flex flex-col md:flex-row gap-lg">
+<!-- Metadata Sidebar -->
+<div class="md:w-64 flex-shrink-0 flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[18px]">report</span>
+</div>
+<span class="font-label-caps text-label-caps text-error font-bold">HARASSMENT</span>
+</div>
+<div class="space-y-base">
+<p class="font-label-caps text-label-caps text-on-surface-variant">REPORTED BY</p>
+<p class="font-body-sm text-body-sm font-medium">@ScienceLover88</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 hours ago</p>
+</div>
+<div class="pt-md border-t border-outline-variant/20">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Author History</p>
+<div class="flex gap-base mt-xs">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-xs">1 Previous Warning</p>
+</div>
+</div>
+<!-- Content & Actions -->
+<div class="flex-grow flex flex-col justify-between gap-lg">
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/10">
+<div class="flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">chat_bubble</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">IN COMMENT THREAD: "Physics Lab Prep"</span>
+</div>
+<p class="font-body-lg text-body-lg leading-relaxed italic text-on-surface">
+                                "This is honestly the most incompetent way to explain kinematics. If you can't teach it properly, maybe you should just resign from the department already."
+                            </p>
+</div>
+<div class="flex flex-wrap items-center justify-end gap-md">
+<button class="flex items-center gap-xs px-md py-xs border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps active:scale-95">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                KEEP CONTENT
+                            </button>
+<button class="flex items-center gap-xs px-md py-xs border border-secondary text-secondary hover:bg-secondary/10 transition-all rounded-lg font-label-caps text-label-caps active:scale-95">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+                                WARN USER
+                            </button>
+<button class="flex items-center gap-xs px-md py-xs bg-error text-on-error hover:opacity-90 transition-all rounded-lg font-label-caps text-label-caps shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                                DELETE POST
+                            </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Flagged Item 2: Spam -->
+<article class="glass-card border-l-4 border-l-secondary border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-md transition-all duration-300">
+<div class="p-lg flex flex-col md:flex-row gap-lg">
+<div class="md:w-64 flex-shrink-0 flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[18px]">mail</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary font-bold">POTENTIAL SPAM</span>
+</div>
+<div class="space-y-base">
+<p class="font-label-caps text-label-caps text-on-surface-variant">AI DETECTION</p>
+<p class="font-body-sm text-body-sm font-medium">Auto-Flagged (92% Conf)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">5 hours ago</p>
+</div>
+</div>
+<div class="flex-grow flex flex-col justify-between gap-lg">
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/10">
+<div class="flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">article</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">NEW POST: "Community Market"</span>
+</div>
+<p class="font-body-lg text-body-lg leading-relaxed text-on-surface">
+                                "Check out these new standardized testing prep kits! Best prices guaranteed at bit.ly/test-prep-2024. Limited time offer for all educators! Guaranteed score boosts!"
+                            </p>
+</div>
+<div class="flex flex-wrap items-center justify-end gap-md">
+<button class="flex items-center gap-xs px-md py-xs border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps active:scale-95">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                                IGNORE
+                            </button>
+<button class="flex items-center gap-xs px-md py-xs bg-primary text-on-primary hover:opacity-90 transition-all rounded-lg font-label-caps text-label-caps shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                                MARK SAFE
+                            </button>
+<button class="flex items-center gap-xs px-md py-xs bg-error text-on-error hover:opacity-90 transition-all rounded-lg font-label-caps text-label-caps shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]">block</span>
+                                BAN USER
+                            </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Flagged Item 3: Off-Topic / Media -->
+<article class="glass-card border-l-4 border-l-outline-variant border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-md transition-all duration-300">
+<div class="p-lg flex flex-col md:flex-row gap-lg">
+<div class="md:w-64 flex-shrink-0 flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-outline-variant/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">image</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant font-bold">OFF-TOPIC</span>
+</div>
+<div class="space-y-base">
+<p class="font-label-caps text-label-caps text-on-surface-variant">REPORTED BY</p>
+<p class="font-body-sm text-body-sm font-medium">@Principal_Smith</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">8 hours ago</p>
+</div>
+</div>
+<div class="flex-grow flex flex-col justify-between gap-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/10">
+<div class="flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">description</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">POST TEXT</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+                                    "Wanted to share some photos from the faculty retreat last weekend. Great times!"
+                                </p>
+</div>
+<div class="h-40 rounded-lg overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A candid, warm photo of a group of diverse teachers laughing and sharing a meal at an outdoor terrace during a sunset. The lighting is golden and soft, with a clean bokeh effect in the background. The style is naturalistic and high-fidelity, echoing the premium and sanctuary-like feel of the TeacherHub platform's community elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACgGvFuv-XalaCOKu-E7D6w5K193Zi-H9eav4-y_tfIGhEkVKvplRHBqwj57FF3JKR2Kl369it3HBM3z11ciHo5DM-JShXlPKQvUgk6mL4DEdEUrRUYYG8ZMo5WhiL4YWwFi7xNUFSvoXIKvOJYGmg4EGdK9QFIeSywETAY0SUPcXkqKnnisZ4jTHRi1ZTi_HRVU6zDC0mMtPfleoye1sE2qnDLzBAGribIci8JiEKNA4kZxPl_3lej_BlMzKk55gS7Aod6SVsISk"/>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-end gap-md">
+<button class="flex items-center gap-xs px-md py-xs border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps active:scale-95">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                KEEP CONTENT
+                            </button>
+<button class="flex items-center gap-xs px-md py-xs border border-primary text-primary hover:bg-primary/5 transition-all rounded-lg font-label-caps text-label-caps active:scale-95">
+<span class="material-symbols-outlined text-[18px]">move_to_inbox</span>
+                                MOVE TO SOCIAL
+                            </button>
+<button class="flex items-center gap-xs px-md py-xs bg-error text-on-error hover:opacity-90 transition-all rounded-lg font-label-caps text-label-caps shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                                REMOVE
+                            </button>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex items-center justify-center gap-md">
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-xs">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-caps text-label-caps">1</span>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-low">2</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-low">3</button>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] h-16 flex justify-around items-center px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple interaction handling
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                if(this.innerText.includes('DELETE') || this.innerText.includes('BAN')) {
+                    const article = this.closest('article');
+                    article.style.opacity = '0.5';
+                    article.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        article.style.transition = 'all 0.5s ease-out';
+                        article.style.opacity = '0';
+                        article.style.maxHeight = '0';
+                        article.style.margin = '0';
+                        article.style.padding = '0';
+                        article.style.overflow = 'hidden';
+                        setTimeout(() => article.remove(), 500);
+                    }, 300);
+                } else if (this.innerText.includes('KEEP') || this.innerText.includes('SAFE')) {
+                    const article = this.closest('article');
+                    article.classList.add('bg-tertiary-container/10');
+                    article.style.borderColor = 'transparent';
+                    this.innerHTML = '<span class="material-symbols-outlined">done</span> RESOLVED';
+                    this.disabled = true;
+                    this.classList.remove('hover:bg-surface-container-high');
+                    this.classList.add('bg-tertiary-container/20', 'text-tertiary');
+                }
+            });
+        });
+    </script>
+</body></html>

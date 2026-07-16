@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Reminder Settings | EduLink</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "outline": "#707881",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#001d31",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#fdfcff",
+                        "secondary-fixed": "#eaddff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary": "#006194",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary-fixed": "#25005a",
+                        "primary-fixed": "#cce5ff",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-tint": "#006398",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#3f4850",
+                        "surface-dim": "#d8dadc",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "tertiary": "#006948"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+            color: #191c1e;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .custom-switch:checked {
+            background-color: #006194;
+        }
+        .custom-switch {
+            appearance: none;
+            width: 44px;
+            height: 24px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .custom-switch::before {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s ease;
+        }
+        .custom-switch:checked::before {
+            transform: translateX(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/50 dark:bg-inverse-surface/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center px-4 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a female university professor with a friendly expression, set against a blurred academic background. The lighting is soft and natural, emphasizing a high-performance educational environment. The style is clean and modern, consistent with a premium edtech application's visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABzrZ-kat0QQItwVt25QyJafEERPYhJcHLF6lPj7Crl1pVtK4blqUeCIn7WRaBgt6dGmkeJ3lI3Qq2JcbgY75iuig29kqFclGKt8zJbVK54xR9LoU40z9QITejqYv03hpyBzHNyc0bys2hf549syWbjuSGBPI6Qe0BDNmnGUBiY8n2iCRi2OfVhLwIbaCHc0pxfM2j9-bOR98l5ATLXKEjEKzWl-gYycb2qmXcAd7EXprrSY1W5XmY1cA-kY0bI8BSiB24qa-_kWo"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary">EduLink</span>
+</div>
+<button class="text-primary active:scale-95 transition-transform hover:opacity-80">
+<span class="material-symbols-outlined text-[28px]">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-4 max-w-3xl mx-auto">
+<!-- Header Section -->
+<section class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Payment Reminders</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Configure how and when your students receive notifications about upcoming or overdue tuition payments.</p>
+</section>
+<!-- Main Settings Bento -->
+<div class="grid grid-cols-1 gap-lg">
+<!-- Global Automation Toggle -->
+<div class="glass-card rounded-xl p-lg flex items-center justify-between">
+<div class="flex items-start gap-md">
+<div class="p-sm bg-primary-fixed text-primary rounded-lg">
+<span class="material-symbols-outlined">auto_mode</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Automatic Reminders</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enable AI-driven scheduling for all billing cycles.</p>
+</div>
+</div>
+<input checked="" class="custom-switch" type="checkbox"/>
+</div>
+<!-- Schedule Configuration -->
+<div class="glass-card rounded-xl p-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                    Reminder Schedule
+                </h3>
+<div class="space-y-md">
+<!-- Schedule Item 1 -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Before Due Date</span>
+<span class="font-body-lg text-body-lg">2 Days Prior</span>
+</div>
+<button class="text-primary font-label-caps text-label-caps hover:underline">EDIT</button>
+</div>
+<!-- Schedule Item 2 -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">On Due Date</span>
+<span class="font-body-lg text-body-lg">8:00 AM Prompt</span>
+</div>
+<button class="text-primary font-label-caps text-label-caps hover:underline">EDIT</button>
+</div>
+<!-- Schedule Item 3 (Overdue) -->
+<div class="flex items-center justify-between p-md border-2 border-dashed border-outline-variant/30 rounded-lg group cursor-pointer hover:bg-surface-container-highest transition-colors">
+<span class="font-body-sm text-on-surface-variant italic">Add another trigger...</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Message Templates -->
+<div class="glass-card rounded-xl p-lg">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">mail</span>
+                        Custom Templates
+                    </h3>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg font-label-caps text-label-caps active:scale-95 transition-transform">
+                        NEW TEMPLATE
+                    </button>
+</div>
+<!-- Template Card -->
+<div class="border border-outline-variant/50 rounded-xl overflow-hidden mb-md">
+<div class="bg-surface-container-high px-md py-xs flex justify-between items-center border-b border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-on-surface-variant">OVERDUE REMINDER (LEVEL 1)</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer hover:text-primary">edit</span>
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer hover:text-error">delete</span>
+</div>
+</div>
+<div class="p-md bg-white">
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+                            "Dear <span class="bg-primary-fixed text-on-primary-fixed px-1 rounded">[[Student_Name]]</span>, our records show that your tuition payment for <span class="bg-primary-fixed text-on-primary-fixed px-1 rounded">[[Term]]</span> is now overdue. Please settle this via the portal as soon as possible to avoid late fees."
+                        </p>
+</div>
+</div>
+<!-- Template Card 2 -->
+<div class="border border-outline-variant/50 rounded-xl overflow-hidden">
+<div class="bg-surface-container-high px-md py-xs flex justify-between items-center border-b border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-on-surface-variant">UPCOMING DUE DATE</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer hover:text-primary">edit</span>
+<span class="material-symbols-outlined text-[18px] text-outline cursor-pointer hover:text-error">delete</span>
+</div>
+</div>
+<div class="p-md bg-white">
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+                            "Hello! Just a friendly reminder that your next payment of <span class="bg-primary-fixed text-on-primary-fixed px-1 rounded">[[Amount]]</span> is due in 2 days. Click here to pay: <span class="text-primary underline">[[Link]]</span>"
+                        </p>
+</div>
+</div>
+</div>
+<!-- Delivery Method -->
+<div class="glass-card rounded-xl p-lg">
+<h3 class="font-title-md text-title-md text-on-surface mb-lg">Delivery Channels</h3>
+<div class="space-y-md">
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline group-hover:bg-primary-fixed group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">email</span>
+</div>
+<span class="font-body-lg text-on-surface">Email Notifications</span>
+</div>
+<input checked="" class="custom-switch" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline group-hover:bg-primary-fixed group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">sms</span>
+</div>
+<span class="font-body-lg text-on-surface">SMS Reminders</span>
+</div>
+<input class="custom-switch" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline group-hover:bg-primary-fixed group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<span class="font-body-lg text-on-surface">App Push Notifications</span>
+</div>
+<input checked="" class="custom-switch" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex justify-around items-center h-20 pb-4 px-2 max-w-7xl mx-auto">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors px-3 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors px-3 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors px-3 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-container/20 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interaction: Update text when toggles are clicked
+        document.querySelectorAll('.custom-switch').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const parent = e.target.closest('.glass-card');
+                if (parent) {
+                    parent.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                    if (!e.target.checked) {
+                        parent.style.opacity = '0.7';
+                    } else {
+                        parent.style.opacity = '1';
+                    }
+                }
+            });
+        });
+
+        // Soft ripple-like effect on templates
+        document.querySelectorAll('.border.rounded-xl.overflow-hidden').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.2s ease';
+                card.style.borderColor = '#006194';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.borderColor = 'rgba(191, 199, 210, 0.5)';
+            });
+        });
+    </script>
+</body></html>

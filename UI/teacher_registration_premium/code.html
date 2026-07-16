@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edulink | Teacher Registration</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed-variant": "#004b73",
+                        "surface-tint": "#006398",
+                        "primary-fixed-dim": "#93ccff",
+                        "outline": "#707881",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#f5fff7",
+                        "surface-container": "#eceef0",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-container": "#fdfcff",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#cce5ff",
+                        "secondary": "#712ae2",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#93ccff",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "tertiary-fixed": "#85f8c4",
+                        "tertiary-container": "#00855d",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-surface-variant": "#3f4850",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-dim": "#d8dadc",
+                        "primary": "#006194",
+                        "on-primary-fixed": "#001d31",
+                        "secondary-fixed": "#eaddff",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary": "#006948",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#007bb9",
+                        "secondary-container": "#8a4cfc",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "xs": "8px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .gradient-primary {
+            background: linear-gradient(135deg, #006194 0%, #712ae2 100%);
+        }
+
+        .floating-orb {
+            position: absolute;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-lg text-on-surface selection:bg-primary/20 overflow-x-hidden min-h-screen">
+<!-- Atmospheric Background Elements -->
+<div class="floating-orb w-[500px] h-[500px] bg-primary top-[-100px] left-[-100px] rounded-full"></div>
+<div class="floating-orb w-[600px] h-[600px] bg-secondary bottom-[-200px] right-[-100px] rounded-full"></div>
+<!-- Navigation Shell (Suppressed as per Transactional Rule, but using TopAppBar logic for Brand consistency) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-xs">
+<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-high/50 transition-colors rounded-full active:scale-95 transition-transform" data-icon="arrow_back">arrow_back</button>
+<span class="font-display-lg text-title-md text-primary tracking-tight">Edulink</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant p-xs hover:bg-surface-container-high/50 transition-colors rounded-full active:scale-95 transition-transform" data-icon="help_outline">help_outline</button>
+</header>
+<main class="flex flex-col md:flex-row min-h-screen pt-[72px]">
+<!-- Left Side: Navigation Drawer (Active State: Registration) -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-72px)] sticky top-[72px] w-72 bg-surface/50 backdrop-blur-xl border-r border-outline-variant/20 shadow-xl z-40">
+<div class="p-lg">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-md uppercase tracking-widest">Onboarding Progress</p>
+<nav class="flex flex-col">
+<div class="flex items-center gap-md border-l-4 border-primary bg-primary/10 text-primary font-semibold py-md px-lg transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-body-lg text-body-lg">Registration</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant py-md px-lg hover:bg-surface-container-high/40 transition-all duration-300 ease-in-out cursor-not-allowed opacity-50">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-body-lg text-body-lg">Verification</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant py-md px-lg hover:bg-surface-container-high/40 transition-all duration-300 ease-in-out cursor-not-allowed opacity-50">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-lg text-body-lg">Specialization</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant py-md px-lg hover:bg-surface-container-high/40 transition-all duration-300 ease-in-out cursor-not-allowed opacity-50">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-body-lg text-body-lg">Review</span>
+</div>
+</nav>
+</div>
+<div class="mt-auto p-lg border-t border-outline-variant/20">
+<div class="glass-card p-md rounded-xl border border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mb-xs">"Education is the most powerful weapon which you can use to change the world."</p>
+<p class="font-label-caps text-[10px] text-primary">— Nelson Mandela</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 flex items-center justify-center p-md md:p-xl">
+<div class="w-full max-w-xl">
+<!-- Brand & Header -->
+<div class="flex flex-col items-center mb-xl text-center">
+<img alt="Edulink Logo" class="h-16 mb-lg object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoPSHsfMHHOo87UFl2fiyQXiVq4erzJQgxhQowAOsARBcxpddp2UzFXKAC_-377Z3oGGGvrdjdY8Se1rXa9H2COmotnQhO9K-Sl4ZsjBrlraTPj6HFVxvVmQgM3mWaG6Ik8SmWE3mNkUNbcsZDb8GwHkKq52lH72k66djAiOUek4cT0leD46s8-4PSffouB5c96c9LYI2jhD_kadugRLCHenupFahQns3jF-yQDFXPNffWepwD8x8UlhJbaXsPMjo0vLSoc7sajsY"/>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Create your teacher account</h1>
+<p class="font-body-lg text-on-surface-variant">Join thousands of educators shaping the future of learning.</p>
+</div>
+<!-- Registration Card -->
+<div class="glass-card rounded-xl border border-outline-variant/30 shadow-xl overflow-hidden p-lg md:p-xl">
+<form class="space-y-lg" onsubmit="return false">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Full Name -->
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="name">Full Name</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors" data-icon="person">person</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg pl-3xl pr-md py-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="name" placeholder="Prof. Jane Doe" type="text"/>
+</div>
+</div>
+<!-- Institution -->
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="school">Institution/School</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors" data-icon="school">school</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg pl-3xl pr-md py-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="school" placeholder="International Academy" type="text"/>
+</div>
+</div>
+</div>
+<!-- Work Email -->
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="email">Work Email</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors" data-icon="mail">mail</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg pl-3xl pr-md py-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="email" placeholder="jane.doe@university.edu" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="password">Password</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors" data-icon="lock">lock</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg pl-3xl pr-md py-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="password" placeholder="••••••••" type="password"/>
+<button class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface-variant transition-colors" data-icon="visibility" type="button">visibility</button>
+</div>
+<p class="text-[10px] text-on-surface-variant/70 mt-base">Must be at least 8 characters with a mix of symbols.</p>
+</div>
+<!-- Submit Button -->
+<button class="gradient-primary w-full text-white font-headline-lg-mobile py-md rounded-lg shadow-lg hover:shadow-primary/30 active:scale-[0.98] transition-all flex items-center justify-center gap-sm" type="submit">
+                            Next
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Divider -->
+<div class="relative flex items-center py-sm">
+<div class="flex-grow border-t border-outline-variant/20"></div>
+<span class="flex-shrink mx-md font-label-caps text-[10px] text-on-surface-variant/60 uppercase">Or continue with</span>
+<div class="flex-grow border-t border-outline-variant/20"></div>
+</div>
+<!-- Social Sign-up -->
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-xs border border-outline-variant/30 bg-surface-container-lowest py-sm rounded-lg hover:bg-surface-container-high/40 transition-colors active:scale-95" type="button">
+<svg class="w-5 h-5" viewbox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path></svg>
+<span class="font-body-sm font-medium">Google</span>
+</button>
+<button class="flex items-center justify-center gap-xs border border-outline-variant/30 bg-surface-container-lowest py-sm rounded-lg hover:bg-surface-container-high/40 transition-colors active:scale-95" type="button">
+<svg class="w-5 h-5" viewbox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.06.77.77 0 1.94-.85 3.39-.73 1.83.15 3.23.83 4.02 1.98-3.7 2.22-3.12 7.15.53 8.65-.63 1.55-1.44 3.05-2.95 4.3zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" fill="currentColor"></path></svg>
+<span class="font-body-sm font-medium">Apple</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Footer Link -->
+<p class="text-center mt-xl font-body-lg text-on-surface-variant">
+                    Already have a teacher account? 
+                    <a class="text-primary font-semibold hover:underline decoration-2 underline-offset-4" href="#">Log in</a>
+</p>
+<!-- Help Link (Mobile Only) -->
+<div class="flex justify-center md:hidden mt-lg">
+<button class="flex items-center gap-xs text-on-surface-variant/60 font-label-caps text-label-caps hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="help">help</span>
+                        Need help getting started?
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Success Feedback Overlay (Hidden by default) -->
+<div class="fixed inset-0 bg-surface/90 backdrop-blur-xl z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-500" id="success-overlay">
+<div class="text-center max-w-sm p-xl glass-card rounded-2xl border border-primary/20 shadow-2xl">
+<div class="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-lg">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-display-lg text-headline-lg text-on-surface mb-md">Account Created!</h2>
+<p class="font-body-lg text-on-surface-variant mb-xl">Redirecting you to complete your verification...</p>
+<div class="flex justify-center">
+<div class="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+</div>
+</div>
+</div>
+<script>
+        // Micro-interaction for the "Next" button
+        const form = document.querySelector('form');
+        const overlay = document.getElementById('success-overlay');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simple visual transition
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+            }, 10);
+            
+            // Mock redirect
+            setTimeout(() => {
+                console.log('Redirecting to Verification step...');
+            }, 3000);
+        });
+
+        // Toggle password visibility
+        const togglePass = document.querySelector('[data-icon="visibility"]');
+        const passInput = document.getElementById('password');
+        
+        togglePass.addEventListener('click', () => {
+            const isPass = passInput.type === 'password';
+            passInput.type = isPass ? 'text' : 'password';
+            togglePass.textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+
+        // Interaction effect for input icons
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                const icon = input.parentElement.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            });
+            input.addEventListener('blur', () => {
+                const icon = input.parentElement.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+            });
+        });
+    </script>
+</body></html>

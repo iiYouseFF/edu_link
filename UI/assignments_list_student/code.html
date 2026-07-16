@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assignments | Edulink</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-tint": "#006398",
+                        "primary-container": "#007bb9",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-background": "#191c1e",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#006194",
+                        "outline": "#707881",
+                        "surface": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-container": "#00855d",
+                        "outline-variant": "#bfc7d2",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary-fixed": "#cce5ff",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary": "#006948",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed": "#001d31",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#712ae2",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#f5fff7",
+                        "inverse-primary": "#93ccff",
+                        "secondary-fixed": "#eaddff",
+                        "on-surface-variant": "#3f4850"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "4px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+            color: #191c1e;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #006194;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-white/50 dark:bg-on-surface/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between px-lg py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young adult student in a brightly lit, modern educational setting. The student has a friendly expression, wearing a minimalist white shirt against a soft-focus background of a clean, futuristic glass-walled study area. The lighting is crisp and natural, following a premium high-key light mode aesthetic with soft blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCloXvLHfoOyxQsW9f1f7cMHdVY6ItHMhwFYisSkw8EDbopZEKcV7Oc7S24yrBoUpy6JpSQw7QjvcUNo8CMYmzO3WV3zHoYqkmmki6mWT-rUgYx8OMxTMOSJ1ABRk2syfuGTsymf5VzcyNtbII1eVtyu1-iG0NTGl9sYxhiPUztL2TI9j8jKiLbYXxLtW1jL1rzW4SDa27nmKNJU_AnoutgOdrYo8QKPeXIEwtQZfDGL7YcRzZdaQio8-T4lcLPFFYp2MIYY2aH9Ic"/>
+</div>
+<h1 class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed-dim">Edulink</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-xs rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200" data-icon="notifications">notifications</button>
+</div>
+</div>
+</header>
+<div class="flex max-w-7xl mx-auto min-h-[calc(100vh-80px)]">
+<!-- NavigationDrawer (Desktop) -->
+<aside class="hidden md:flex flex-col w-72 py-xl px-md space-y-base bg-surface border-r border-outline-variant/20 sticky top-20 h-[calc(100vh-80px)]">
+<div class="flex flex-col mb-xl px-sm">
+<span class="font-title-md text-title-md text-on-surface font-bold">Alex Johnson</span>
+<span class="text-on-surface-variant font-body-sm">Premium Student Plan</span>
+</div>
+<nav class="space-y-base">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-title-md text-title-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-title-md text-title-md">My Classes</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold border-l-4 border-primary bg-primary-container/10 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-title-md text-title-md">Assignments</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-low transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="font-title-md text-title-md">Grades</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-lg md:p-xl pb-32 md:pb-xl">
+<!-- Header Section -->
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Assignments</h2>
+<p class="text-on-surface-variant font-body-lg">Manage your academic workload and track progress.</p>
+</div>
+<!-- Tabs Section -->
+<div class="flex items-center border-b border-outline-variant/30 mb-lg overflow-x-auto no-scrollbar">
+<button class="px-xl py-md font-label-caps text-label-caps text-primary relative tab-active transition-colors" id="tab-pending" onclick="switchTab('pending')">
+                    PENDING
+                </button>
+<button class="px-xl py-md font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface relative transition-colors" id="tab-submitted" onclick="switchTab('submitted')">
+                    SUBMITTED
+                </button>
+<button class="px-xl py-md font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface relative transition-colors" id="tab-graded" onclick="switchTab('graded')">
+                    GRADED
+                </button>
+</div>
+<!-- Assignment List Container (Asymmetric Bento/List Hybrid) -->
+<div class="grid grid-cols-1 gap-md" id="assignment-container">
+<!-- Assignment Item 1: High Priority -->
+<div class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-md group hover:translate-y-[-2px] transition-all duration-300">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Advanced Algorithm Design</h3>
+<div class="flex flex-wrap gap-sm mt-base items-center">
+<span class="bg-surface-container-low text-on-surface-variant text-[12px] px-xs py-[2px] rounded-full font-label-caps">GROUP: COMPUTER SCIENCE A</span>
+<span class="flex items-center gap-xs text-error font-body-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+                                    Due: Oct 24, 2023
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full md:w-auto md:gap-xl border-t md:border-t-0 pt-md md:pt-0 border-outline-variant/10">
+<div class="text-right">
+<span class="block font-label-caps text-label-caps text-on-surface-variant">POINT VALUE</span>
+<span class="font-title-md text-title-md text-on-surface">100 pts</span>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-caps text-label-caps active:scale-95 transition-all shadow-sm">
+                            SUBMIT NOW
+                        </button>
+</div>
+</div>
+<!-- Assignment Item 2 -->
+<div class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-md group hover:translate-y-[-2px] transition-all duration-300">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-secondary transition-colors">Modern History Essay: Post-War Era</h3>
+<div class="flex flex-wrap gap-sm mt-base items-center">
+<span class="bg-surface-container-low text-on-surface-variant text-[12px] px-xs py-[2px] rounded-full font-label-caps">GROUP: HUMANITIES B</span>
+<span class="flex items-center gap-xs text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+                                    Due: Oct 28, 2023
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full md:w-auto md:gap-xl border-t md:border-t-0 pt-md md:pt-0 border-outline-variant/10">
+<div class="text-right">
+<span class="block font-label-caps text-label-caps text-on-surface-variant">POINT VALUE</span>
+<span class="font-title-md text-title-md text-on-surface">50 pts</span>
+</div>
+<button class="border border-primary text-primary px-lg py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary/5 active:scale-95 transition-all">
+                            OPEN ASSIGNMENT
+                        </button>
+</div>
+</div>
+<!-- Assignment Item 3: Multimedia-rich card -->
+<div class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-md group hover:translate-y-[-2px] transition-all duration-300">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-tertiary transition-colors">Cellular Biology Lab Report</h3>
+<div class="flex flex-wrap gap-sm mt-base items-center">
+<span class="bg-surface-container-low text-on-surface-variant text-[12px] px-xs py-[2px] rounded-full font-label-caps">GROUP: BIOLOGY 101</span>
+<span class="flex items-center gap-xs text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+                                    Due: Nov 02, 2023
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full md:w-auto md:gap-xl border-t md:border-t-0 pt-md md:pt-0 border-outline-variant/10">
+<div class="text-right">
+<span class="block font-label-caps text-label-caps text-on-surface-variant">POINT VALUE</span>
+<span class="font-title-md text-title-md text-on-surface">75 pts</span>
+</div>
+<button class="border border-primary text-primary px-lg py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary/5 active:scale-95 transition-all">
+                            OPEN ASSIGNMENT
+                        </button>
+</div>
+</div>
+<!-- Empty State Placeholder (will show if no items) -->
+<div class="hidden flex-col items-center justify-center py-2xl text-center" id="empty-state">
+<span class="material-symbols-outlined text-[64px] text-outline-variant mb-md" data-icon="task_alt">task_alt</span>
+<p class="font-title-md text-title-md text-on-surface">Nothing here yet!</p>
+<p class="text-on-surface-variant font-body-lg">Great job staying on top of your tasks.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-md pb-6 pt-xs bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps">Classes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-sm py-xs transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+<span class="font-label-caps text-label-caps">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps">Grades</span>
+</a>
+</nav>
+<script>
+        function switchTab(tab) {
+            const tabs = ['pending', 'submitted', 'graded'];
+            const container = document.getElementById('assignment-container');
+            const emptyState = document.getElementById('empty-state');
+            
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    el.classList.add('text-primary', 'tab-active');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('text-primary', 'tab-active');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+
+            // Mocking Content Switch
+            if (tab === 'pending') {
+                container.innerHTML = `
+                <div class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-md group hover:translate-y-[-2px] transition-all duration-300">
+                    <div class="flex gap-md items-center">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined" data-icon="description">description</span>
+                        </div>
+                        <div>
+                            <h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Advanced Algorithm Design</h3>
+                            <div class="flex flex-wrap gap-sm mt-base items-center">
+                                <span class="bg-surface-container-low text-on-surface-variant text-[12px] px-xs py-[2px] rounded-full font-label-caps">GROUP: COMPUTER SCIENCE A</span>
+                                <span class="flex items-center gap-xs text-error font-body-sm">
+                                    <span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+                                    Due: Oct 24, 2023
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto md:gap-xl border-t md:border-t-0 pt-md md:pt-0 border-outline-variant/10">
+                        <div class="text-right">
+                            <span class="block font-label-caps text-label-caps text-on-surface-variant">POINT VALUE</span>
+                            <span class="font-title-md text-title-md text-on-surface">100 pts</span>
+                        </div>
+                        <button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-caps text-label-caps active:scale-95 transition-all shadow-sm">SUBMIT NOW</button>
+                    </div>
+                </div>
+                <div class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-md group hover:translate-y-[-2px] transition-all duration-300">
+                    <div class="flex gap-md items-center">
+                        <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+                            <span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+                        </div>
+                        <div>
+                            <h3 class="font-title-md text-title-md text-on-surface group-hover:text-secondary transition-colors">Modern History Essay</h3>
+                            <div class="flex flex-wrap gap-sm mt-base items-center">
+                                <span class="bg-surface-container-low text-on-surface-variant text-[12px] px-xs py-[2px] rounded-full font-label-caps">GROUP: HUMANITIES B</span>
+                                <span class="flex items-center gap-xs text-on-surface-variant font-body-sm">
+                                    <span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+                                    Due: Oct 28, 2023
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto md:gap-xl border-t md:border-t-0 pt-md md:pt-0 border-outline-variant/10">
+                        <div class="text-right">
+                            <span class="block font-label-caps text-label-caps text-on-surface-variant">POINT VALUE</span>
+                            <span class="font-title-md text-title-md text-on-surface">50 pts</span>
+                        </div>
+                        <button class="border border-primary text-primary px-lg py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary/5 active:scale-95 transition-all">OPEN ASSIGNMENT</button>
+                    </div>
+                </div>`;
+            } else if (tab === 'submitted') {
+                container.innerHTML = `
+                <div class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-md group opacity-80">
+                    <div class="flex gap-md items-center">
+                        <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+                            <span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                        </div>
+                        <div>
+                            <h3 class="font-title-md text-title-md text-on-surface">Microeconomics Final Paper</h3>
+                            <div class="flex flex-wrap gap-sm mt-base items-center">
+                                <span class="bg-surface-container-low text-on-surface-variant text-[12px] px-xs py-[2px] rounded-full font-label-caps">GROUP: ECONOMICS 1</span>
+                                <span class="flex items-center gap-xs text-on-tertiary-fixed-variant font-body-sm">
+                                    <span class="material-symbols-outlined text-[16px]" data-icon="done_all">done_all</span>
+                                    Submitted: Oct 18, 2023
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto md:gap-xl border-t md:border-t-0 pt-md md:pt-0 border-outline-variant/10">
+                        <div class="text-right">
+                            <span class="block font-label-caps text-label-caps text-on-surface-variant">POINT VALUE</span>
+                            <span class="font-title-md text-title-md text-on-surface">150 pts</span>
+                        </div>
+                        <span class="text-on-surface-variant font-label-caps text-label-caps bg-surface-container-high px-md py-sm rounded-lg">AWAITING REVIEW</span>
+                    </div>
+                </div>`;
+            } else if (tab === 'graded') {
+                container.innerHTML = `
+                <div class="glass-card p-lg rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-md group border-primary/20">
+                    <div class="flex gap-md items-center">
+                        <div class="w-12 h-12 rounded-lg bg-tertiary/20 flex items-center justify-center text-tertiary">
+                            <span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+                        </div>
+                        <div>
+                            <h3 class="font-title-md text-title-md text-on-surface">Organic Chemistry Midterm</h3>
+                            <div class="flex flex-wrap gap-sm mt-base items-center">
+                                <span class="bg-surface-container-low text-on-surface-variant text-[12px] px-xs py-[2px] rounded-full font-label-caps">GROUP: CHEMISTRY C</span>
+                                <span class="flex items-center gap-xs text-tertiary font-body-sm">
+                                    <span class="material-symbols-outlined text-[16px]" data-icon="grade">grade</span>
+                                    Graded: Oct 15, 2023
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto md:gap-xl border-t md:border-t-0 pt-md md:pt-0 border-outline-variant/10">
+                        <div class="text-right flex flex-col items-end">
+                            <span class="block font-label-caps text-label-caps text-on-surface-variant">SCORE</span>
+                            <span class="font-headline-lg text-headline-lg text-tertiary">94<span class="text-title-md text-on-surface-variant">/100</span></span>
+                        </div>
+                        <button class="bg-surface-container-highest text-on-surface px-lg py-sm rounded-lg font-label-caps text-label-caps hover:bg-surface-container-high active:scale-95 transition-all">VIEW FEEDBACK</button>
+                    </div>
+                </div>`;
+            }
+        }
+    </script>
+</body></html>

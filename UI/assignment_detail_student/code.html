@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assignment Detail - Edulink</title>
+<!-- Tailwind and Fonts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        body {
+            background-color: #f7f9fb;
+            background-image: radial-gradient(at 0% 0%, rgba(0, 97, 148, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(113, 42, 226, 0.03) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#191c1e",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-tint": "#006398",
+                      "primary-container": "#007bb9",
+                      "on-tertiary-fixed-variant": "#005137",
+                      "on-background": "#191c1e",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#006194",
+                      "outline": "#707881",
+                      "surface": "#f7f9fb",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#85f8c4",
+                      "on-primary-container": "#fdfcff",
+                      "tertiary-container": "#00855d",
+                      "outline-variant": "#bfc7d2",
+                      "primary-fixed-dim": "#93ccff",
+                      "surface-dim": "#d8dadc",
+                      "on-primary-fixed-variant": "#004b73",
+                      "primary-fixed": "#cce5ff",
+                      "background": "#f7f9fb",
+                      "inverse-surface": "#2d3133",
+                      "tertiary-fixed-dim": "#68dba9",
+                      "on-tertiary-fixed": "#002114",
+                      "tertiary": "#006948",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "on-primary-fixed": "#001d31",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#25005a",
+                      "surface-container-high": "#e6e8ea",
+                      "secondary": "#712ae2",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#8a4cfc",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#eceef0",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-tertiary-container": "#f5fff7",
+                      "inverse-primary": "#93ccff",
+                      "secondary-fixed": "#eaddff",
+                      "on-surface-variant": "#3f4850"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "base": "4px",
+                      "3xl": "64px",
+                      "2xl": "48px",
+                      "lg": "24px",
+                      "xs": "8px",
+                      "xl": "32px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "label-caps": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "body-sm": ["Inter"],
+                      "title-md": ["Geist"],
+                      "headline-lg": ["Geist"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-white/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between px-lg py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-xs active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+<h1 class="font-display-lg text-headline-lg font-bold text-primary">Edulink</h1>
+</div>
+<div class="hidden md:flex items-center space-x-xl">
+<nav class="flex items-center space-x-lg">
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">My Classes</a>
+<a class="font-label-caps text-primary border-b-2 border-primary pb-1" href="#">Assignments</a>
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Grades</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young adult student with a friendly expression. The lighting is soft and natural, coming from the side to create gentle depth. The background is a clean, slightly out-of-focus modern library setting with soft blue and white tones, matching the premium educational app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjWYaZlqIxa3oeoGzJT3CoJLbchs7WOMZl8hH9_mBEMY5-4kfxuPbpwzKI1In2hA3h59d4C7kpWBobDcEpYl03830zwGZJ_MBZoi3aw_jh8LDZsRmCNGoLrYEiPVySBsrbvY7hHiPrtjf2Avd4u5rVUlc6VKeTW3osZZQ7iAEQiR4MxFiCW0oRvWnue_zu_VxRRhKN55YPOCU6-1u-JDe9bRarVxviimr8RNCqp0iRDeXVKNcpIODhoRkDDN8tm2juMeldYEvdSh8"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-md md:px-lg py-xl pb-32">
+<!-- Breadcrumb & Header -->
+<div class="mb-xl">
+<nav class="flex items-center gap-xs text-on-surface-variant mb-xs">
+<span class="font-label-caps">Advanced Physics 101</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-label-caps text-primary">Unit 4: Thermodynamics</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Quantum Entropy Case Study</h2>
+<p class="text-on-surface-variant max-w-2xl">Due Date: <span class="font-bold text-primary">October 24, 2023 • 11:59 PM</span></p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="px-md py-xs bg-tertiary/10 text-tertiary rounded-full font-label-caps">100 Points</span>
+<span class="px-md py-xs bg-primary/10 text-primary rounded-full font-label-caps">Individual Task</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Left Column: Details & Content -->
+<div class="lg:col-span-2 space-y-xl">
+<!-- Description Card -->
+<section class="glass-card rounded-xl p-lg shadow-sm">
+<h3 class="font-title-md text-title-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">description</span>
+                        Assignment Overview
+                    </h3>
+<div class="space-y-md text-on-surface-variant leading-relaxed">
+<p>This assignment requires you to analyze the relationship between quantum mechanical states and macroscopic entropy. You will be provided with a dataset representing three distinct molecular configurations at varying temperature gradients.</p>
+<p>Your report should include:</p>
+<ul class="list-disc ml-lg space-y-xs">
+<li>Mathematical derivation of the partition function.</li>
+<li>Graphical representation of entropy vs. energy density.</li>
+<li>A comparative summary of the Heisenberg uncertainty implications on your findings.</li>
+</ul>
+</div>
+</section>
+<!-- Resources Card -->
+<section class="glass-card rounded-xl p-lg shadow-sm">
+<h3 class="font-title-md text-title-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">attach_file</span>
+                        Reference Materials
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Attachment Item -->
+<div class="flex items-center p-md bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-all group cursor-pointer">
+<div class="w-10 h-10 bg-primary/10 text-primary flex items-center justify-center rounded-lg mr-md">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1">
+<p class="font-body-lg font-medium text-on-surface">Unit_4_Lab_Manual.pdf</p>
+<p class="text-body-sm text-on-surface-variant">2.4 MB • PDF Document</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">download</span>
+</div>
+<!-- Link Item -->
+<div class="flex items-center p-md bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-all group cursor-pointer">
+<div class="w-10 h-10 bg-secondary/10 text-secondary flex items-center justify-center rounded-lg mr-md">
+<span class="material-symbols-outlined">link</span>
+</div>
+<div class="flex-1">
+<p class="font-body-lg font-medium text-on-surface">Dataset 09-C</p>
+<p class="text-body-sm text-on-surface-variant">External Lab Resource</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary">open_in_new</span>
+</div>
+</div>
+</section>
+<!-- Rubric Detail -->
+<section class="glass-card rounded-xl p-lg shadow-sm overflow-hidden">
+<h3 class="font-title-md text-title-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">rule</span>
+                        Grading Rubric
+                    </h3>
+<div class="overflow-x-auto -mx-lg px-lg">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant/30">
+<th class="py-md font-label-caps text-on-surface-variant">Criteria</th>
+<th class="py-md font-label-caps text-on-surface-variant">Excellent (40)</th>
+<th class="py-md font-label-caps text-on-surface-variant">Good (25)</th>
+<th class="py-md font-label-caps text-on-surface-variant">Fair (10)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr>
+<td class="py-md pr-md">
+<p class="font-medium">Data Analysis</p>
+<p class="text-body-sm text-on-surface-variant">Accuracy of calculations</p>
+</td>
+<td class="py-md pr-md text-body-sm text-on-surface-variant">No errors in derivation.</td>
+<td class="py-md pr-md text-body-sm text-on-surface-variant">Minor notation errors.</td>
+<td class="py-md pr-md text-body-sm text-on-surface-variant">Significant calculation gaps.</td>
+</tr>
+<tr>
+<td class="py-md pr-md">
+<p class="font-medium">Visualization</p>
+<p class="text-body-sm text-on-surface-variant">Clarity of plots/graphs</p>
+</td>
+<td class="py-md pr-md text-body-sm text-on-surface-variant">High-res vector plots.</td>
+<td class="py-md pr-md text-body-sm text-on-surface-variant">Readable hand plots.</td>
+<td class="py-md pr-md text-body-sm text-on-surface-variant">Missing critical labels.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column: Submission Status & Action -->
+<div class="space-y-xl">
+<!-- Status Card -->
+<div class="glass-card rounded-xl p-lg shadow-sm border-l-4 border-primary">
+<p class="font-label-caps text-primary mb-xs">Status</p>
+<div class="flex items-center justify-between">
+<h4 class="font-headline-lg text-title-md text-on-surface">Not Started</h4>
+<span class="material-symbols-outlined text-primary text-3xl">pending_actions</span>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/30">
+<div class="flex justify-between items-center mb-xs">
+<span class="text-body-sm text-on-surface-variant">Time Remaining:</span>
+<span class="text-body-sm font-bold text-error">4 Days 2 Hours</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary w-2/3 h-full rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Instructor Info Card -->
+<div class="glass-card rounded-xl p-lg shadow-sm">
+<h3 class="font-label-caps text-on-surface-variant mb-md">Course Instructor</h3>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A portrait of a mature academic professor with gray hair and glasses, wearing a smart casual blazer. The setting is a bright, modern office with bookshelves and a large window in the background. The lighting is warm and inviting, conveying authority and approachability in a premium digital education environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA--vitVTDrZN0U7R57kXuOpTVX3TJ_ZbbLjCAVdxy7DTRlcmh1TFMwjAV2pBJIBF8Rs2tMBUIQHJyH3AegMnLJpIfcnUJoVBW_gWWCXEnA_PmG_OocGKFDUD5nSNEbrEd_pIg_TMldtIepphBq4fJ9UDSJtA0-hznJmXKk4PODmp4uzFpfdZBhknSQdSSct8Jot2VL4zBd3Bxtpp_ZQrENIXiIK_cUGauq55La7oVU2sUNCasgw08tug3BmYKLKKXLn4ZctJmP1XQ"/>
+</div>
+<div>
+<p class="font-title-md text-body-lg font-bold text-on-surface">Dr. Sarah Chen</p>
+<p class="text-body-sm text-on-surface-variant">Theoretical Physics Dept.</p>
+</div>
+</div>
+<button class="w-full mt-lg py-xs border border-primary text-primary font-label-caps rounded-lg hover:bg-primary/5 transition-colors">
+                        Ask a Question
+                    </button>
+</div>
+<!-- Ad/Announcement (Visual Interest) -->
+<div class="relative rounded-xl overflow-hidden aspect-video group cursor-pointer shadow-sm">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A cinematic, high-quality photograph of a futuristic laboratory with holographic interfaces showing complex molecular structures and energy grids. The room is filled with soft blue and teal light, with a clean and clinical feel. This image represents the high-tech, futuristic aesthetic of the educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeR_tGkGoY78c6noRradRJrn03ZHrVrZzR4nF3Ak-MH_w8lUVZOzjsNyvRKFxPNAouVZQUD0z_EnWE_Y9nwbeuHEMZNL94iq9qh9ixwerGwjpr5NnlC-JmjTjPMnydzf5_c-BDwJMhhHkwQ-w-3_O2BoC5XVxognEd2JB8BSIo0C69prTVi9wMKzJTQ5KTUiEkfNenKGBzW0fUFcLD8CxsB-LVcU1Hm6wnLSBIZbNSHQ4O3NHYJ6LA99NS3Ss-wkDppNBoLY-4Sdc"/>
+<div class="absolute bottom-0 left-0 p-lg z-20">
+<p class="text-white/70 font-label-caps">Next Class</p>
+<p class="text-white font-title-md">Lab Session: Particle Decay</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed on Scroll) -->
+<div class="fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-xl border-t border-outline-variant/30 z-[60] py-md px-lg">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="hidden md:block">
+<p class="text-body-sm text-on-surface-variant">Last saved 12 mins ago</p>
+</div>
+<div class="flex items-center gap-md w-full md:w-auto">
+<button class="flex-1 md:flex-none px-xl py-md text-on-surface-variant font-label-caps hover:bg-surface-container-high rounded-xl transition-all active:scale-95">
+                    Save Draft
+                </button>
+<button class="flex-[2] md:flex-none px-2xl py-md bg-primary text-white font-label-caps rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-xs">
+                    Start Submission
+                    <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-lg border-t border-outline-variant/30 flex justify-around items-center px-md pb-6 pt-xs z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-caps text-[10px] mt-1">Classes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-sm py-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="font-label-caps text-[10px] mt-1">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-sm py-xs">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-[10px] mt-1">Grades</span>
+</div>
+</nav>
+<script>
+        // Subtle micro-interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Mock interaction for primary action
+        const submitBtn = document.querySelector('button.bg-primary');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                const originalContent = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Loading Editor...';
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalContent;
+                    alert('Submission environment is preparing. This would transition to an editor or file upload interface in the full app.');
+                }, 1500);
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub | Professional Verification</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface-variant": "#3f4850",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#002114",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "primary-container": "#007bb9",
+                    "tertiary-container": "#00855d",
+                    "surface-tint": "#006398",
+                    "surface-container": "#eceef0",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#93ccff",
+                    "on-primary-fixed": "#001d31",
+                    "background": "#f7f9fb",
+                    "secondary": "#712ae2",
+                    "on-primary-container": "#fdfcff",
+                    "tertiary-fixed": "#85f8c4",
+                    "surface-dim": "#d8dadc",
+                    "outline": "#707881",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed": "#cce5ff",
+                    "tertiary": "#006948",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#eaddff",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary-fixed-variant": "#004b73",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#bfc7d2",
+                    "inverse-surface": "#2d3133",
+                    "primary": "#006194",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-container": "#f5fff7",
+                    "secondary-container": "#8a4cfc",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-primary": "#93ccff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "base": "4px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "3xl": "64px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "title-md": ["Geist"],
+                    "label-caps": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .step-active {
+            @apply border-primary text-primary;
+        }
+        .step-inactive {
+            @apply border-outline-variant text-outline;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-display-lg-mobile font-bold text-primary">TeacherHub</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-base rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly female educator with a warm smile, wearing a modern blue blazer. The background is a soft-focus minimalist classroom with high-key lighting. The overall style is clean and premium, consistent with a high-end educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb451sJbW3jXCuPq1K8Qzzrv4wV_xzDLmPpOOs5eGYmp8rA-SZLTZu-tio1qdvLQa39tcget7c2m2QrYrV3zC6UmjiIC4Y0cwxkJ59up_LDPL0lLzn4lEpN8WxWla7as8Mo83tHNOZgtCZMhXchPn1eENGY8Gao75q-sLEZTARtmHnpDTvtcB5eSHDTWUPDWt_6-IBDMHln3uxFGDbmQdlYkcato76zSoLurLaJiLONUmSHFkUMY5oiaUCGHc-bHSrtHkzfvEt1rA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-3xl pb-2xl px-md md:px-xl max-w-5xl mx-auto w-full">
+<!-- Header Section -->
+<section class="mb-xl text-center md:text-left">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Teacher Verification</h1>
+<p class="text-on-surface-variant font-body-lg max-w-2xl">Confirm your professional credentials to unlock all platform features, including student communication and gradebooks.</p>
+</section>
+<!-- Stepper -->
+<div class="mb-xl flex items-center justify-between max-w-3xl mx-auto relative px-base">
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-outline-variant/30 -z-10 -translate-y-1/2"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full glass-card border-2 border-primary bg-surface flex items-center justify-center text-primary font-bold" id="step-node-1">1</div>
+<span class="font-label-caps text-label-caps text-primary">Identity</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full glass-card border-2 border-outline-variant bg-surface flex items-center justify-center text-outline font-bold" id="step-node-2">2</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Employment</span>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full glass-card border-2 border-outline-variant bg-surface flex items-center justify-center text-outline font-bold" id="step-node-3">3</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Review</span>
+</div>
+</div>
+<!-- Verification Steps Form -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Form Sections -->
+<div class="lg:col-span-8 space-y-lg">
+<!-- Step 1: Identity -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg shadow-sm" id="step-content-1">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Professional Identification</h3>
+<p class="text-body-sm text-on-surface-variant">Upload a valid teacher's license or government ID.</p>
+</div>
+</div>
+<div class="space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">License Number</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg p-md focus:ring-2 focus:ring-primary/20 transition-all font-body-lg text-on-surface" placeholder="e.g. TX-12345678" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Issuing State/Region</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg p-md focus:ring-2 focus:ring-primary/20 transition-all font-body-lg text-on-surface">
+<option>Select Region</option>
+<option>California, USA</option>
+<option>Texas, USA</option>
+<option>New York, USA</option>
+<option>Ontario, Canada</option>
+</select>
+</div>
+</div>
+<!-- File Upload Zone -->
+<div class="mt-lg">
+<div class="border-2 border-dashed border-outline-variant/50 rounded-xl p-3xl flex flex-col items-center justify-center gap-md hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 32px;">cloud_upload</span>
+</div>
+<div class="text-center">
+<p class="font-title-md text-on-surface">Drop your document here</p>
+<p class="text-body-sm text-on-surface-variant mt-1">PDF, JPG, or PNG. Max size 10MB.</p>
+</div>
+<button class="mt-base bg-primary text-on-primary px-lg py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-all active:scale-95">Browse Files</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2: School (Disabled State until Step 1) -->
+<div class="glass-card border border-outline-variant/10 opacity-60 grayscale-[0.5] rounded-xl p-lg shadow-sm pointer-events-none transition-all" id="step-content-2">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Employment Verification</h3>
+<p class="text-body-sm text-on-surface-variant">Which institution do you currently serve?</p>
+</div>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Search Institution</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-lg p-md pl-xl focus:ring-2 focus:ring-primary/20 transition-all font-body-lg" placeholder="Enter school name or ZIP code" type="text"/>
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Navigation -->
+<div class="flex items-center justify-between pt-md">
+<button class="px-lg py-sm rounded-lg text-primary border border-primary font-label-caps text-label-caps hover:bg-primary/5 transition-all">Save Progress</button>
+<button class="bg-primary text-on-primary px-3xl py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-all shadow-md active:scale-95" onclick="nextStep()">Next: Employment</button>
+</div>
+</div>
+<!-- Right Column: Sidebar Info & Status -->
+<div class="lg:col-span-4 space-y-lg">
+<!-- Status Preview Card -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg shadow-sm">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-md">Current Status</h4>
+<div class="flex items-center gap-md mb-lg">
+<div class="flex items-center justify-center w-3 h-3 rounded-full bg-error animate-pulse"></div>
+<span class="font-title-md text-error">Unverified</span>
+</div>
+<ul class="space-y-md">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-outline-variant text-body-lg">cancel</span>
+<span class="text-body-sm text-on-surface-variant">Limited student messaging</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-outline-variant text-body-lg">cancel</span>
+<span class="text-body-sm text-on-surface-variant">Basic analytics only</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-outline-variant text-body-lg">cancel</span>
+<span class="text-body-sm text-on-surface-variant">No professional community access</span>
+</li>
+</ul>
+</div>
+<!-- Trust Factor Card -->
+<div class="bg-surface-container-highest rounded-xl p-lg border border-outline-variant/20">
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary">security</span>
+<h4 class="font-title-md text-on-surface">Data Security</h4>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+                        We use 256-bit encryption for all sensitive documents. Once verified, your uploaded documents are permanently deleted from our servers within 30 days.
+                    </p>
+</div>
+<!-- Assistance -->
+<div class="p-lg">
+<p class="text-body-sm text-on-surface-variant">Need help? <a class="text-primary font-bold hover:underline" href="#">Contact Support</a></p>
+</div>
+</div>
+</div>
+</main>
+<!-- Success/Pending Overlay (Hidden by Default) -->
+<div class="fixed inset-0 z-[100] bg-surface/90 backdrop-blur-xl flex items-center justify-center p-md hidden" id="pending-overlay">
+<div class="max-w-md w-full glass-card border border-outline-variant/30 rounded-3xl p-3xl shadow-2xl text-center space-y-lg">
+<div class="relative w-24 h-24 mx-auto">
+
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-size: 48px;">hourglass_empty</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface">Verification Pending</h2>
+<p class="text-body-lg text-on-surface-variant mt-sm">We've received your credentials! Our team usually reviews applications within 24–48 hours.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-md flex items-center gap-md text-left">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="text-body-sm font-bold text-on-surface">Check your email</p>
+<p class="text-label-caps text-on-surface-variant">We'll notify you once approved.</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-md rounded-xl font-label-caps text-label-caps hover:bg-primary-container transition-all active:scale-95" onclick="window.location.reload()">Back to Dashboard</button>
+</div>
+</div>
+<!-- BottomNavBar (Visible on Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-[10px] mt-1">Calendar</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-[10px] mt-1">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</div>
+</nav>
+<script>
+        let currentStep = 1;
+
+        function nextStep() {
+            if (currentStep === 1) {
+                // Transition to Step 2
+                document.getElementById('step-content-1').classList.add('opacity-60', 'pointer-events-none', 'grayscale-[0.5]');
+                document.getElementById('step-content-2').classList.remove('opacity-60', 'pointer-events-none', 'grayscale-[0.5]');
+                document.getElementById('step-node-2').classList.replace('border-outline-variant', 'border-primary');
+                document.getElementById('step-node-2').classList.replace('text-outline', 'text-primary');
+                document.querySelector('button[onclick="nextStep()"]').innerText = "Submit for Review";
+                currentStep = 2;
+            } else if (currentStep === 2) {
+                // Show Pending State
+                document.getElementById('pending-overlay').classList.remove('hidden');
+            }
+        }
+
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.96)');
+            btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+            btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>

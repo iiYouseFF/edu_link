@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Submission Confirmed | Edulink</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-tint": "#006398",
+                        "primary-container": "#007bb9",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-background": "#191c1e",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#006194",
+                        "outline": "#707881",
+                        "surface": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-container": "#00855d",
+                        "outline-variant": "#bfc7d2",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary-fixed": "#cce5ff",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary": "#006948",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed": "#001d31",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#712ae2",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#f5fff7",
+                        "inverse-primary": "#93ccff",
+                        "secondary-fixed": "#eaddff",
+                        "on-surface-variant": "#3f4850"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "4px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        @keyframes success-pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .animate-success-pop {
+            animation: success-pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col items-center justify-center overflow-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Anchor (Suppressed standard nav but kept Brand identity) -->
+<header class="w-full sticky top-0 z-50 bg-white/50 dark:bg-on-surface/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between px-lg py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-sm">
+<span class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed-dim">Edulink</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="h-10 w-10 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up professional headshot of a student named Alex Johnson with a warm smile, wearing a casual sweater in a brightly lit modern library environment. The background features blurred books and minimalist architecture with soft blue and white lighting reflecting the Edulink premium brand style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBQKFEnnu0iYdMiJMIIBVDKkgslQFd3l6SXzy15kRd-tPNKBKOwUSp7dSgQvJoxMRTepBL4e4qkpkrD1SFyB2GLHQUKldTHZt3DopY3WUEZGWkHMDxn9yEKysENDU6iR3oejil1qoKsu1A9pLmimMxCAoTf-d_3r4zd0gQXyNvuYA5ZVCqCbAgOXzBc080vgkNxuvdPePaew2oQBEQCjPr7mnZXQhHkuJQYCJLdBZefa3cp_rsNGaMk2rIAVNpXVJucmEegehCSAA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center w-full px-md py-3xl relative">
+<!-- Subtle Ambient Background Element -->
+<div class="absolute inset-0 pointer-events-none -z-10">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+<!-- Success Container -->
+<div class="glass-card rounded-xl p-xl md:p-3xl max-w-2xl w-full text-center relative overflow-hidden animate-success-pop">
+<!-- Success Icon Graphic -->
+<div class="relative w-24 h-24 mx-auto mb-xl">
+<div class="absolute inset-0 bg-primary/10 rounded-full animate-ping opacity-20"></div>
+<div class="relative w-full h-full bg-primary rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</div>
+<!-- Header Content -->
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Assignment Submitted Successfully!</h1>
+<p class="text-on-surface-variant font-body-lg mb-xl max-w-md mx-auto">Great job! Your work for <span class="font-semibold text-primary">Advanced Data structures &amp; Algorithms</span> has been recorded.</p>
+<!-- Metadata Bento-style Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md text-left mb-2xl">
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/10">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-xs">SUBMISSION TIME</span>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-body-lg">schedule</span>
+<span class="font-title-md text-title-md text-on-surface" id="timestamp-display">Oct 24, 2023 • 02:45 PM</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/10">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-xs">REFERENCE ID</span>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-body-lg">tag</span>
+<span class="font-title-md text-title-md text-on-surface">EDU-9942-88B</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-md">
+<a class="w-full sm:w-auto px-xl py-md bg-primary text-white rounded-lg font-title-md shadow-md hover:bg-primary-container active:scale-95 transition-all flex items-center justify-center gap-sm group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">home</span>
+                    Back to Home
+                </a>
+<button class="w-full sm:w-auto px-xl py-md border border-primary text-primary rounded-lg font-title-md hover:bg-primary/5 active:scale-95 transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">receipt_long</span>
+                    Download Receipt
+                </button>
+</div>
+<!-- Shimmer Highlight Effect Overlay -->
+<div class="absolute top-0 left-0 w-full h-2 shimmer opacity-30"></div>
+</div>
+<!-- Confetti-like atmospheric details -->
+<div class="mt-2xl flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-label-caps text-label-caps">PORTAL SYNCED</span>
+</div>
+<div class="w-px h-4 bg-outline-variant/30"></div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps">ENCRYPTED</span>
+</div>
+</div>
+</main>
+<!-- Footer Identity -->
+<footer class="w-full py-xl text-center">
+<p class="text-on-surface-variant font-body-sm opacity-60">© 2023 Edulink Learning Systems. All academic records are securely stored.</p>
+</footer>
+<script>
+        // Update timestamp to current time for realism
+        function updateTimestamp() {
+            const now = new Date();
+            const options = { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            };
+            const formatted = now.toLocaleDateString('en-US', options).replace(',', ' •');
+            document.getElementById('timestamp-display').textContent = formatted;
+        }
+
+        // Run once on load
+        updateTimestamp();
+
+        // Micro-interaction for the "Back to Home" button
+        document.querySelector('a').addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Navigating back to dashboard...');
+            // In a real app, this would route the user
+        });
+    </script>
+</body></html>

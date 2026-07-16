@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Group Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005137",
+                        "inverse-primary": "#93ccff",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "on-primary-fixed": "#001d31",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary-fixed-variant": "#004b73",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#8a4cfc",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline": "#707881",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#007bb9",
+                        "on-tertiary-fixed": "#002114",
+                        "background": "#f7f9fb",
+                        "on-surface-variant": "#3f4850",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "secondary": "#712ae2",
+                        "outline-variant": "#bfc7d2",
+                        "tertiary": "#006948",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed": "#85f8c4",
+                        "tertiary-container": "#00855d",
+                        "primary-fixed": "#cce5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#fdfcff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#006398",
+                        "primary": "#006194",
+                        "on-secondary-fixed": "#25005a",
+                        "secondary-fixed": "#eaddff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "base": "4px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "8px",
+                        "sm": "12px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "title-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-present { background-color: rgba(16, 185, 129, 0.1); color: #006948; }
+        .status-absent { background-color: rgba(239, 68, 68, 0.1); color: #ba1a1a; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e0e3e5; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 fixed top-0 w-full z-50 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm w-full">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant active:scale-95 duration-200 transition-colors p-xs rounded-full hover:bg-surface-container-high/50">arrow_back</button>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high/50 transition-colors p-xs rounded-full active:scale-95 duration-200">notifications</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a friendly teacher in a bright, modern office setting. The lighting is soft and airy, fitting a premium light-mode UI aesthetic. The background features blurred educational materials and clean white walls with a touch of sky blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVM9n916t5zE__mNcde8AoqujqFsmAfDbP8obKR38K_8XJjP-zNTXMCP__qV3fTOmjcYcC0K__MYudUNe6czuYWJPTTUuGTMsC6jXnVdEnn2BxVfTV4MPRpDsRVUqGFiawy0xgjfajjQjP9vqjc1QpUJr-ylag23cTH67uYE06cKrSY7fcp-_LYuyI2KxXQDYnWFuq5ar81Z1n7DBadgyM9JtiMjP3O5EnpVyH5OjEjz6C_zPPqa3ZCRL89FeoKHjdkiD7-AKXSBk"/>
+</div>
+</div>
+</header>
+<main class="pt-24 px-md max-w-5xl mx-auto">
+<!-- Group Header Section -->
+<section class="mb-xl">
+<div class="flex flex-col gap-xs mb-lg">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Advanced Biology</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Period 4 • Section B</h2>
+<div class="flex items-center gap-md text-on-surface-variant text-body-sm mt-xs">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">group</span> 24 Students</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">calendar_today</span> MWF 10:30 AM</span>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-md mb-lg">
+<div class="flex-1 min-w-[280px] relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-[48px] pr-md py-sm bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary transition-all text-body-lg" placeholder="Search students by name or ID..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-sm border border-primary text-primary font-title-md text-body-sm rounded-lg hover:bg-primary-fixed/30 active:scale-95 transition-all">
+<span class="material-symbols-outlined">mail</span>
+                        Message All
+                    </button>
+<button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary font-title-md text-body-sm rounded-lg shadow-sm hover:shadow-md active:scale-95 transition-all">
+<span class="material-symbols-outlined">person_add</span>
+                        Add Student
+                    </button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant/30 gap-xl mb-lg">
+<button class="pb-sm border-b-2 border-primary text-primary font-label-caps text-label-caps">STUDENTS</button>
+<button class="pb-sm border-b-2 border-transparent text-on-surface-variant font-label-caps text-label-caps hover:text-on-surface transition-colors">ATTENDANCE</button>
+<button class="pb-sm border-b-2 border-transparent text-on-surface-variant font-label-caps text-label-caps hover:text-on-surface transition-colors">GRADES</button>
+<button class="pb-sm border-b-2 border-transparent text-on-surface-variant font-label-caps text-label-caps hover:text-on-surface transition-colors">RESOURCES</button>
+</div>
+</section>
+<!-- Student Grid/List (Bento Style Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Student Card 1 -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg flex flex-col gap-md hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed-dim overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young male student with a bright, curious expression, wearing a neutral-toned hoodie. The image is captured in soft, high-key natural light against a minimalist background, fitting the ultra-modern clean light-mode aesthetic of the dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAZImhRWAtvV4Z9qvwI9jVLs15r6negSBnMeosEp6sVl0FtV0fTw72JF9-fFFUIHwWzVSYg9Po3Q4k90yOGOVZeUI_ZathwNR4uzyCGl3LaTdmr-FUQxF2wPIxr4OF99wlwzzbx9Hb3_4Ye6TGE0RkLOBaKtezK69Ja2d8nye8DJtCj5skKZ_6rdJhThbDzSL9C0oj1SgmXnwAllH-hLhl4Pdv522hYVxOaARRTde-xI8uJoqbUbg2Wg-JH34U3VcgwvHkBUgOw1I"/>
+</div>
+<div>
+<p class="font-title-md text-on-surface">Alex Rivera</p>
+<p class="text-body-sm text-on-surface-variant">ID: 4492-B</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex flex-col">
+<span class="text-outline text-[10px] font-label-caps uppercase">Last Grade</span>
+<span class="font-semibold text-on-surface">94% (A)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline text-[10px] font-label-caps uppercase">Attendance</span>
+<span class="px-xs py-1 status-present rounded text-[11px] font-semibold">PRESENT</span>
+</div>
+</div>
+</div>
+<!-- Student Card 2 -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg flex flex-col gap-md hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed-dim overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a teenage female student with glasses, smiling warmly. She is in a bright, modern learning environment with soft pastel accents. The visual style is crisp and professional, using high-key lighting that emphasizes a distraction-free digital sanctuary atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAOxfrL18nLgqfbOTGm42GDNZNiVXIdUgmOcj1MibRODnrwAQqFq9aTGPnoMmsscbKrZwYSPVAeQZEmcvNLGpB715WDOShI80lBumiPJvqb96s5ysQEwljnhelCs5uFaErMxTLWpOxjoVlgHAL0yleRDU_uPcGozvnwd73c9fi4c6N72WW3QnL_jBxXwDu9X43r-kYZxZUkD0lgflACFrctmlOucH8Zk5OB6Hb6EQIPAYm8-pZSCY-7kiWkHkYSpDNaBuxsgnSsiQ"/>
+</div>
+<div>
+<p class="font-title-md text-on-surface">Sophia Chen</p>
+<p class="text-body-sm text-on-surface-variant">ID: 4501-A</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex flex-col">
+<span class="text-outline text-[10px] font-label-caps uppercase">Last Grade</span>
+<span class="font-semibold text-on-surface">88% (B+)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline text-[10px] font-label-caps uppercase">Attendance</span>
+<span class="px-xs py-1 status-absent rounded text-[11px] font-semibold">ABSENT</span>
+</div>
+</div>
+</div>
+<!-- Student Card 3 -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg flex flex-col gap-md hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed-dim overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male student looking focused, wearing a simple polo shirt. The lighting is clean and balanced, creating a sense of calm and organization. The style is consistent with a high-end educational software interface, featuring pristine whites and subtle cosmic blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8lX057GsQn0fvwUn_NA9HF9I1ks4y-7-pvdRbxmP_whTms-rhZalm5erE_7A5eKXsbROmZ9HchXfMHr3L58dmTTeNuLtYddi5jZ3G19vwOvs3vbe91y1aS85rsDYuWyTMN5m-uamE4_AGg4f1P7Oog16tXDPHm3ov_Ufzz_HR84KOBbRQw6lcaFsXmF9UT4p4rbMhkmXZd2JBtTEau_nZk0yh2hnq33TQkPJ_DwcL_HQOR_wOiAMYNvPFuZWCr9r5DF0j9_UgFXc"/>
+</div>
+<div>
+<p class="font-title-md text-on-surface">Jordan Smith</p>
+<p class="text-body-sm text-on-surface-variant">ID: 4322-C</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex flex-col">
+<span class="text-outline text-[10px] font-label-caps uppercase">Last Grade</span>
+<span class="font-semibold text-on-surface">76% (C)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline text-[10px] font-label-caps uppercase">Attendance</span>
+<span class="px-xs py-1 status-present rounded text-[11px] font-semibold">PRESENT</span>
+</div>
+</div>
+</div>
+<!-- Student Card 4 -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg flex flex-col gap-md hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a female student with a confident look, wearing a light-colored sweater. The photo is taken against a clean, off-white background with professional studio lighting, perfect for an ultra-modern digital dashboard designed for educators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB06l5eW3wQKEopT9nKg8gBZKY8TZlEl0RSeI1hNEBpnnjmWiu6Gp0AbHw4CPIcjFw9yrtjuyi0fKNxtQnkivxYqfg5wJ5KKHQrIzZEtP49YDd8VDKowKuKYEPxQYJnbeQ6Eqse-MVbuLIauFG3CziMZnay3mYWhym3a9MmxQKcooJDnt3cS_P0Q7G7d9_h_EkoHL2fwwt9Yyo4bd9YGIvINZ-Vy12FMrCEOlKEw584H-mOlXm5Aj3YUmuuP6pef2qpWxic7AVqTqU"/>
+</div>
+<div>
+<p class="font-title-md text-on-surface">Maya Johnson</p>
+<p class="text-body-sm text-on-surface-variant">ID: 4611-D</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex flex-col">
+<span class="text-outline text-[10px] font-label-caps uppercase">Last Grade</span>
+<span class="font-semibold text-on-surface">91% (A-)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline text-[10px] font-label-caps uppercase">Attendance</span>
+<span class="px-xs py-1 status-present rounded text-[11px] font-semibold">PRESENT</span>
+</div>
+</div>
+</div>
+<!-- Student Card 5 -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg flex flex-col gap-md hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a diverse male student in a modern classroom setting. He is looking at the camera with a friendly smile. The image quality is high-contrast and clear, with a palette dominated by whites, light grays, and soft blues, aligning with the premium glassmorphism theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA7eGD8CojO1LpPIfUoZiIH8TSoM7YGBw_VBdgIMbxKK5YYoJWIyNEz2ZXWq-mX_zFZj-zkKnVqDMbJm91qfMnSPR0ifB5zpRfIkc5Pcp52YiPOPN-SjwFzmclp-z3d0mIeAyckDTMymbUqP4smhprGduDDdkvUL5dMSEJ8jvQyCW-SjHnVezaLs7MqKoBnFaI9XkDq4zBwCYa5OlGRYtuEG6Ntp2uOZfNzT7Hw2mgS7ATL0dHQi1p-IciPqvt_XTO7DWRqr5hg68"/>
+</div>
+<div>
+<p class="font-title-md text-on-surface">Liam O'Connor</p>
+<p class="text-body-sm text-on-surface-variant">ID: 4288-E</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex flex-col">
+<span class="text-outline text-[10px] font-label-caps uppercase">Last Grade</span>
+<span class="font-semibold text-on-surface">82% (B)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline text-[10px] font-label-caps uppercase">Attendance</span>
+<span class="px-xs py-1 status-present rounded text-[11px] font-semibold">PRESENT</span>
+</div>
+</div>
+</div>
+<!-- Student Card 6 -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg flex flex-col gap-md hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A young female student looking thoughtful in a bright, airy library. Soft bokeh in the background shows shelves of books. The color tone is neutral and sophisticated, using the design system's sky blue and emerald green accents sparingly for a clean, modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXetxLBAhoFSR7m4dqfMoYwYnSqZgC63AF71VcBz5udAiigSV80fGFu6deFAwt3Fz-XnfzfIhs5c_-yU7LcbIyVtZf__w9h35o9QgRm4V-qoa6G2TUXMNcj3DHlhez_-o-WPyrl7JqOaem3ZZKk9LyGhSUIQrghbHg5-SUAHaFVK6N-R7WEAf5vdroKXbsGuWUwJvD-cLwyiteSLpzV6uxJdWT_FchzEoputOSJnjIZudCbz-P42FIFzuBZZXWIwnRn14D3LEfWtw"/>
+</div>
+<div>
+<p class="font-title-md text-on-surface">Isabella Rossi</p>
+<p class="text-body-sm text-on-surface-variant">ID: 4105-F</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex flex-col">
+<span class="text-outline text-[10px] font-label-caps uppercase">Last Grade</span>
+<span class="font-semibold text-on-surface">95% (A)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-outline text-[10px] font-label-caps uppercase">Attendance</span>
+<span class="px-xs py-1 status-present rounded text-[11px] font-semibold">PRESENT</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface/90 backdrop-blur-md dark:bg-surface-dim/90 fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 w-full px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-[10px] mt-1">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-[10px] mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search highlight mock
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            document.querySelectorAll('.glass-card').forEach(card => {
+                const name = card.querySelector('.font-title-md').innerText.toLowerCase();
+                if (name.includes(term)) {
+                    card.style.display = 'flex';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                }
+            });
+        });
+    </script>
+</body></html>

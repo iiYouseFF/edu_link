@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Attendance History - EduLink</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "outline": "#707881",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#001d31",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#fdfcff",
+                        "secondary-fixed": "#eaddff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary": "#006194",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary-fixed": "#25005a",
+                        "primary-fixed": "#cce5ff",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-tint": "#006398",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#3f4850",
+                        "surface-dim": "#d8dadc",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "tertiary": "#006948"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-lg text-on-surface custom-scrollbar">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/50 dark:bg-inverse-surface/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a teacher in a brightly lit modern office setting. The teacher has a friendly, knowledgeable expression. The lighting is soft and high-key, emphasizing a clean and professional academic atmosphere. The background features blurred educational bookshelves and a minimalist white wall, consistent with a clean and futuristic educator-focused UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKuuk-sqwO9ijRYlZpqR8dYi6KiuGiDF79h5dWBZITJpU65t3l6D7g1MgAaxUjKcM8_RcWSxE4JEcvOIUtiQ9MiT6GVSUrxJbu2IwQ2ePIkkr6jApoMhHRRqdYXiqn9OrUeKvAS0kfUvMqQapN9DtAQEhVc2phdv7fTku1Qg1hYg-olMjc1oYXm2g8Am4DS4kLUsMWhqFounPYz-lmDzfSgrY9UV5JVvSKu3xyvHbobRQlbsOHpllXGEcA2smYJf9zvDVNaVF7WNg"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary">EduLink</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-4 max-w-7xl mx-auto">
+<!-- Dashboard Header & Stats -->
+<section class="mb-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Attendance History</h1>
+<p class="text-on-surface-variant font-body-lg">Comprehensive tracking across all active sessions.</p>
+</div>
+<div class="flex gap-xs">
+<button class="flex items-center gap-xs px-md py-xs bg-surface-container-high rounded-lg text-on-surface font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                        This Month
+                    </button>
+<button class="flex items-center gap-xs px-md py-xs bg-primary text-white rounded-lg font-label-caps text-label-caps active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+</div>
+</div>
+<!-- Top Level High-Fidelity Stats (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-outline uppercase">Average Attendance</span>
+<span class="material-symbols-outlined text-primary" data-icon="query_stats">query_stats</span>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface">94.2%</div>
+<div class="text-tertiary font-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                            +2.4% from last month
+                        </div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-outline uppercase">Total Sessions</span>
+<span class="material-symbols-outlined text-secondary" data-icon="groups">groups</span>
+</div>
+<div>
+<div class="text-headline-lg font-headline-lg text-on-surface">128</div>
+<div class="text-on-surface-variant font-body-sm">Across 12 different modules</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between h-40 relative overflow-hidden">
+<div class="flex justify-between items-start z-10">
+<span class="font-label-caps text-label-caps text-outline uppercase">Critical Alerts</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="z-10">
+<div class="text-headline-lg font-headline-lg text-error">3</div>
+<div class="text-on-surface-variant font-body-sm">Students below 75% threshold</div>
+</div>
+<!-- Abstract Background Graphic -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-error/5 rounded-full blur-2xl"></div>
+</div>
+</div>
+</section>
+<!-- Main History List / Bento Grid View -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Filters Sidebar (Visible on Desktop) -->
+<aside class="hidden lg:block lg:col-span-3 space-y-lg">
+<div class="glass-card rounded-xl p-md">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-md uppercase tracking-wider">Quick Filters</h3>
+<div class="space-y-xs">
+<label class="flex items-center gap-sm p-xs hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface">Computer Science 101</span>
+</label>
+<label class="flex items-center gap-sm p-xs hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface">Advanced Mathematics</span>
+</label>
+<label class="flex items-center gap-sm p-xs hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface">World History II</span>
+</label>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-md uppercase tracking-wider">Attendance Ranges</h3>
+<div class="space-y-3">
+<div class="flex justify-between text-label-caps">
+<span class="text-on-surface-variant">Min: 0%</span>
+<span class="text-on-surface-variant">Max: 100%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<p class="text-[10px] text-outline italic">Only showing sessions above 80%</p>
+</div>
+</div>
+</aside>
+<!-- List Content -->
+<div class="lg:col-span-9 space-y-md">
+<!-- History Entry -->
+<div class="glass-card rounded-xl p-md md:p-lg flex flex-col md:flex-row items-center gap-md hover:border-primary/30 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-primary/10 flex flex-col items-center justify-center shrink-0">
+<span class="font-label-caps text-[10px] text-primary">OCT</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">24</span>
+</div>
+<div class="flex-grow w-full">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-md text-title-md text-on-surface">Algorithm Design &amp; Analysis</h4>
+<span class="px-xs py-1 rounded bg-tertiary/10 text-tertiary font-label-caps text-[10px] uppercase">Lecture</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant font-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 09:00 AM - 10:30 AM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Hall A-12</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 w-full md:w-auto">
+<div class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">98%</div>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-tertiary" style="width: 98%;"></div>
+</div>
+</div>
+</div>
+<!-- History Entry -->
+<div class="glass-card rounded-xl p-md md:p-lg flex flex-col md:flex-row items-center gap-md hover:border-primary/30 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-secondary/10 flex flex-col items-center justify-center shrink-0">
+<span class="font-label-caps text-[10px] text-secondary">OCT</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">22</span>
+</div>
+<div class="flex-grow w-full">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-md text-title-md text-on-surface">Database Management Systems</h4>
+<span class="px-xs py-1 rounded bg-secondary/10 text-secondary font-label-caps text-[10px] uppercase">Lab</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant font-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 02:00 PM - 04:00 PM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> CS Lab 4</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 w-full md:w-auto">
+<div class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">86%</div>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-secondary" style="width: 86%;"></div>
+</div>
+</div>
+</div>
+<!-- History Entry (Alert State) -->
+<div class="glass-card rounded-xl p-md md:p-lg flex flex-col md:flex-row items-center gap-md hover:border-error/30 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-error/10 flex flex-col items-center justify-center shrink-0">
+<span class="font-label-caps text-[10px] text-error">OCT</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-error">19</span>
+</div>
+<div class="flex-grow w-full">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-md text-title-md text-on-surface">Ethics in Engineering</h4>
+<span class="px-xs py-1 rounded bg-error/10 text-error font-label-caps text-[10px] uppercase">Seminar</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant font-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 11:00 AM - 12:00 PM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Room 302</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 w-full md:w-auto">
+<div class="text-headline-lg-mobile font-headline-lg-mobile text-error">64%</div>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-error" style="width: 64%;"></div>
+</div>
+</div>
+</div>
+<!-- History Entry -->
+<div class="glass-card rounded-xl p-md md:p-lg flex flex-col md:flex-row items-center gap-md hover:border-primary/30 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-primary/10 flex flex-col items-center justify-center shrink-0">
+<span class="font-label-caps text-[10px] text-primary">OCT</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">15</span>
+</div>
+<div class="flex-grow w-full">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-md text-title-md text-on-surface">Data Structures &amp; Algorithms</h4>
+<span class="px-xs py-1 rounded bg-tertiary/10 text-tertiary font-label-caps text-[10px] uppercase">Lecture</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant font-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 10:00 AM - 11:30 AM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Hall B-03</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 w-full md:w-auto">
+<div class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">92%</div>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-tertiary" style="width: 92%;"></div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="pt-lg flex justify-center">
+<button class="px-xl py-xs bg-white border border-outline-variant rounded-full text-on-surface font-label-caps text-label-caps hover:bg-surface-container-low transition-colors active:scale-95">
+                        Load Older Sessions
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-20 pb-4 px-2">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-container/20 rounded-xl px-3 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-caps text-label-caps">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simple filter toggle behavior for mobile (if needed, currently logic is static)
+        const filterBtn = document.querySelector('button.bg-primary');
+        filterBtn.addEventListener('click', () => {
+            console.log('Open Filter Modal');
+            // Mock interaction feedback
+            filterBtn.classList.add('animate-pulse');
+            setTimeout(() => filterBtn.classList.remove('animate-pulse'), 500);
+        });
+    </script>
+</body></html>

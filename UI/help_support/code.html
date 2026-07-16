@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Help & Support</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "tertiary": "#006948",
+                        "primary-fixed": "#cce5ff",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-fixed-variant": "#004b73",
+                        "outline-variant": "#bfc7d2",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#006398",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed": "#002114",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#f5fff7",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#85f8c4",
+                        "tertiary-container": "#00855d",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3f4850",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "secondary-fixed": "#eaddff",
+                        "outline": "#707881",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "secondary-container": "#8a4cfc",
+                        "on-primary-fixed": "#001d31",
+                        "primary": "#006194",
+                        "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "2xl": "48px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-indicator::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #006194;
+        }
+        /* Custom scrollbar for clean aesthetic */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<h1 class="font-display-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary">EduLink</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly educator in a bright, modern studio setting with soft lighting and a minimalist background of books and digital devices, reflecting the clean light-mode aesthetic of TeacherHub." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxm4hL4LzamDkEoAFHdmAlHi1zXsnLD3RqR7zIW8Gk87m_yeBBEF5keaAroniMaR_II-5m7YwJ48lVkIuEbW_i-H2bx6d89LobMYp1bK4TRpm12aQ4F3OvDk-DkUiPEwh-PpyYmIsMMkAxgHDvHKY37DBE4FWoKKyN7-6jleId36PIa0WashWGHxazq7Kt5OFxylDRJu_QRuR40eUP9v1kSoPO5pC8D1kLpRNCe1nzEtUP402TOdY6dppHH3MLxkFUiptFntR0-6E"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 px-md md:px-lg max-w-6xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-2xl text-center">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-sm">How can we help you today?</h2>
+<p class="text-on-surface-variant font-body-lg mb-lg">Search our knowledge base or get in touch with our support team.</p>
+<div class="max-w-2xl mx-auto relative">
+<input class="w-full h-14 bg-surface-container-lowest border-outline-variant rounded-xl px-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm font-body-lg" placeholder="Search for help articles, FAQs..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+</section>
+<!-- Quick Actions Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-2xl">
+<!-- Contact Card -->
+<div class="glass-card p-lg rounded-xl flex flex-col items-start gap-md group hover:border-primary transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface mb-xs">Contact Support</h3>
+<p class="text-body-sm text-on-surface-variant">Email or call our expert team for technical assistance.</p>
+</div>
+<button class="mt-auto px-md py-xs bg-primary text-on-primary rounded-lg font-label-caps active:scale-95 duration-150">Open Ticket</button>
+</div>
+<!-- Live Chat Card -->
+<div class="glass-card p-lg rounded-xl flex flex-col items-start gap-md group border-secondary/20 hover:border-secondary transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface mb-xs">Live Chat</h3>
+<p class="text-body-sm text-on-surface-variant">Real-time assistance with a 5-minute average response time.</p>
+</div>
+<button class="mt-auto px-md py-xs border border-secondary text-secondary rounded-lg font-label-caps active:scale-95 duration-150">Start Chat</button>
+</div>
+<!-- Community Card -->
+<div class="glass-card p-lg rounded-xl flex flex-col items-start gap-md group hover:border-tertiary transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface mb-xs">Teacher Community</h3>
+<p class="text-body-sm text-on-surface-variant">Join thousands of educators sharing tips and resources.</p>
+</div>
+<button class="mt-auto px-md py-xs border border-tertiary text-tertiary rounded-lg font-label-caps active:scale-95 duration-150">Visit Forum</button>
+</div>
+</section>
+<!-- FAQ Sections -->
+<section class="mb-2xl">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xl">Frequently Asked Questions</h3>
+<div class="space-y-md">
+<!-- FAQ Item 1 -->
+<details class="glass-card rounded-xl group overflow-hidden transition-all duration-300">
+<summary class="flex items-center justify-between p-lg cursor-pointer list-none">
+<span class="font-title-md text-on-surface">How do I synchronize my class schedule with Google Calendar?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-lg pt-0 text-on-surface-variant border-t border-outline-variant/10">
+                        To sync with Google Calendar, go to <b>Settings > Integrations > Google Calendar</b>. Click 'Authorize' and follow the prompts to grant EduLink access to your calendar. Once connected, all your scheduled classes and office hours will automatically sync in real-time.
+                    </div>
+</details>
+<!-- FAQ Item 2 -->
+<details class="glass-card rounded-xl group overflow-hidden transition-all duration-300">
+<summary class="flex items-center justify-between p-lg cursor-pointer list-none">
+<span class="font-title-md text-on-surface">Can I export grade reports to CSV or PDF?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-lg pt-0 text-on-surface-variant border-t border-outline-variant/10">
+                        Yes! Navigate to the <b>Gradebook</b> section of any class. Look for the 'Export' button in the top-right corner. You can choose between .csv for spreadsheet use or a beautifully formatted .pdf for formal reports.
+                    </div>
+</details>
+<!-- FAQ Item 3 -->
+<details class="glass-card rounded-xl group overflow-hidden transition-all duration-300">
+<summary class="flex items-center justify-between p-lg cursor-pointer list-none">
+<span class="font-title-md text-on-surface">How do I reset my password?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-lg pt-0 text-on-surface-variant border-t border-outline-variant/10">
+                        If you're logged in, go to <b>Profile > Security</b>. If you're locked out, click 'Forgot Password' on the login screen. We'll send a secure reset link to your registered educator email address immediately.
+                    </div>
+</details>
+<!-- FAQ Item 4 -->
+<details class="glass-card rounded-xl group overflow-hidden transition-all duration-300">
+<summary class="flex items-center justify-between p-lg cursor-pointer list-none">
+<span class="font-title-md text-on-surface">What is the "Community Point" system?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-lg pt-0 text-on-surface-variant border-t border-outline-variant/10">
+                        Community Points are earned by sharing resources, answering questions in the forum, and participating in workshops. These points can be redeemed for premium course templates, professional development certificates, and platform badges.
+                    </div>
+</details>
+</div>
+</section>
+<!-- Help Documentation Grid -->
+<section>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xl">Browse by Topic</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="glass-card p-md rounded-xl text-center hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-xs group-hover:scale-110 transition-transform">school</span>
+<p class="font-label-caps text-on-surface">Class Management</p>
+</div>
+<div class="glass-card p-md rounded-xl text-center hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary mb-xs group-hover:scale-110 transition-transform">payments</span>
+<p class="font-label-caps text-on-surface">Billing & Plans</p>
+</div>
+<div class="glass-card p-md rounded-xl text-center hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-tertiary mb-xs group-hover:scale-110 transition-transform">security</span>
+<p class="font-label-caps text-on-surface">Privacy & Security</p>
+</div>
+<div class="glass-card p-md rounded-xl text-center hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-error mb-xs group-hover:scale-110 transition-transform">api</span>
+<p class="font-label-caps text-on-surface">Integrations</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md dark:bg-surface-dim/90 border-t border-outline-variant/20 rounded-t-xl shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-[10px]">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-[10px]">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-[10px]">Support</span>
+</a>
+</nav>
+<!-- Floating Live Chat (Desktop Contextual) -->
+<div class="hidden md:flex fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all z-40 group" id="chat-fab">
+<span class="material-symbols-outlined">chat</span>
+<span class="absolute right-full mr-4 bg-on-surface text-surface text-xs py-1 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Chat with an Expert</span>
+</div>
+<!-- Live Chat Modal (Hidden by default) -->
+<div class="hidden fixed bottom-24 right-8 w-80 h-96 glass-card rounded-2xl z-50 flex flex-col overflow-hidden shadow-xl border border-primary/20" id="chat-modal">
+<div class="bg-primary p-md flex items-center justify-between text-on-primary">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+<span class="font-title-md">Live Support</span>
+</div>
+<button class="material-symbols-outlined" onclick="toggleChat()">close</button>
+</div>
+<div class="flex-1 p-md overflow-y-auto space-y-md">
+<div class="bg-surface-container-high p-sm rounded-lg rounded-tl-none self-start text-body-sm max-w-[80%]">
+                Hello! 👋 How can I help you today?
+            </div>
+</div>
+<div class="p-sm bg-surface-container-lowest border-t border-outline-variant/30 flex items-center gap-xs">
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body-sm" placeholder="Type a message..." type="text"/>
+<button class="material-symbols-outlined text-primary">send</button>
+</div>
+</div>
+<script>
+        const chatFab = document.getElementById('chat-fab');
+        const chatModal = document.getElementById('chat-modal');
+        
+        function toggleChat() {
+            chatModal.classList.toggle('hidden');
+        }
+
+        chatFab.addEventListener('click', toggleChat);
+
+        // Simple accordion logic for details if needed (HTML5 <details> handles most of it)
+        // But we can add smooth opening if desired via JS.
+    </script>
+</body></html>

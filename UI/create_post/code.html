@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Create Post</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#3f4850",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#002114",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "primary-container": "#007bb9",
+                        "tertiary-container": "#00855d",
+                        "surface-tint": "#006398",
+                        "surface-container": "#eceef0",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-primary-fixed": "#001d31",
+                        "background": "#f7f9fb",
+                        "secondary": "#712ae2",
+                        "on-primary-container": "#fdfcff",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-dim": "#d8dadc",
+                        "outline": "#707881",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed": "#cce5ff",
+                        "tertiary": "#006948",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-background": "#191c1e",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#004b73",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "inverse-surface": "#2d3133",
+                        "primary": "#006194",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-container": "#f5fff7",
+                        "secondary-container": "#8a4cfc",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#93ccff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .gradient-button {
+            background: linear-gradient(135deg, #006194 0%, #712ae2 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gradient-button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(113, 42, 226, 0.3);
+        }
+        .gradient-button:active {
+            transform: scale(0.97);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e0e3e5;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex items-center justify-between px-md py-sm shadow-sm h-16">
+<div class="flex items-center gap-md">
+<button class="p-base active:scale-95 duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">New Post</h1>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly educator in their late 30s, wearing a clean, modern navy blazer against a minimalist white studio background. The lighting is soft and high-key, emphasizing a warm and trustworthy expression suitable for a premium educational platform. The overall aesthetic is ultra-modern and high-definition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7h4a1VzMr_TaqX1vwiFWxSZnYvOc8ENh7uAHFkFZoT2Ek-3vUXO8Tft3pZsL8ZATkKpLNSCOjsQYBcx53HohX8m_OSKhWJ2RQkwjtO5n2m-HDAjpeTPK9DNkG0R72A6GYZdJw8VvzdrdwKXZJ-j938DGu5qeaby2tdknKtNtFXtO4vueY9rFOQR1v_tgeyv6r-_SBrNnr9p7zpKdxPcwIghN1PaBy04Tv85lald4luhRneOd-JIhtVftG6mKfkskHk0HEoRHCzyE"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-32 px-md md:px-xl max-w-3xl mx-auto">
+<!-- Post Composition Canvas -->
+<div class="glass-card border border-outline-variant/30 rounded-xl p-lg shadow-sm">
+<!-- Context Selectors -->
+<div class="flex flex-wrap gap-sm mb-lg">
+<button class="flex items-center gap-xs px-md py-base bg-surface-container-low border border-outline-variant/20 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span class="font-label-caps text-label-caps">Public</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center gap-xs px-md py-base bg-surface-container-low border border-outline-variant/20 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">sell</span>
+<span class="font-label-caps text-label-caps">Tag Group</span>
+</button>
+</div>
+<!-- Content Area -->
+<div class="mb-xl">
+<textarea class="w-full bg-transparent border-none focus:ring-0 font-body-lg text-on-surface placeholder:text-on-surface-variant/50 min-h-[200px] resize-none custom-scrollbar" placeholder="What's on your mind?"></textarea>
+</div>
+<!-- Image/Media Preview (Empty State) -->
+<div class="relative group mb-xl">
+<div class="w-full h-48 border-2 border-dashed border-outline-variant/40 rounded-xl flex flex-col items-center justify-center gap-sm bg-surface-container-lowest/40 hover:bg-surface-container-lowest transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-display-lg-mobile">add_photo_alternate</span>
+</div>
+<div class="text-center">
+<p class="font-title-md text-title-md text-on-surface">Add Photos</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Drag and drop or click to upload</p>
+</div>
+</div>
+</div>
+<!-- Toolbar & Actions -->
+<div class="flex items-center justify-between pt-lg border-t border-outline-variant/20">
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high active:scale-90 transition-all" title="Attach Image">
+<span class="material-symbols-outlined">image</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high active:scale-90 transition-all" title="Add Link">
+<span class="material-symbols-outlined">link</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high active:scale-90 transition-all" title="Poll">
+<span class="material-symbols-outlined">poll</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high active:scale-90 transition-all" title="Emoji">
+<span class="material-symbols-outlined">mood</span>
+</button>
+</div>
+<button class="gradient-button px-xl py-sm rounded-lg text-on-primary font-title-md flex items-center gap-sm shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+                    Post
+                </button>
+</div>
+</div>
+<!-- Community Guidelines Hint -->
+<div class="mt-xl flex gap-md p-lg bg-tertiary-container/10 border border-tertiary/10 rounded-xl">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<div>
+<p class="font-title-md text-label-caps text-tertiary uppercase tracking-wider mb-base">Community Guidelines</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Help keep TeacherHub a positive place for growth. Shared resources should be accessible and respectful to all educators.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Hub (Filtered Presence) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 h-16 px-lg flex justify-around items-center rounded-t-xl shadow-[0_-4px_20px_rgba(0,0,0,0.04)] md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<!-- Atmospheric Effect (Subtle Background Glow) -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+<script>
+        // Simple Interaction: Character Count (Optional addition)
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Visibility Toggle Sim
+        const visibilityBtn = document.querySelector('button:has(span:contains("Public"))');
+        if (visibilityBtn) {
+            visibilityBtn.addEventListener('click', () => {
+                const label = visibilityBtn.querySelector('.font-label-caps');
+                const icon = visibilityBtn.querySelector('.material-symbols-outlined:first-child');
+                
+                if (label.textContent === 'Public') {
+                    label.textContent = 'Group Only';
+                    icon.textContent = 'group';
+                } else {
+                    label.textContent = 'Public';
+                    icon.textContent = 'public';
+                }
+            });
+        }
+
+        // Tag Group Sim
+        const tagBtn = document.querySelector('button:has(span:contains("Tag Group"))');
+        if (tagBtn) {
+            tagBtn.addEventListener('click', () => {
+                const groupName = prompt('Enter group tag (e.g. Science-Grade-9):');
+                if (groupName) {
+                    const chip = document.createElement('div');
+                    chip.className = 'flex items-center gap-xs px-md py-base bg-secondary/10 border border-secondary/20 rounded-full text-secondary';
+                    chip.innerHTML = `
+                        <span class="material-symbols-outlined text-[18px]">sell</span>
+                        <span class="font-label-caps text-label-caps">${groupName}</span>
+                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error" onclick="this.parentElement.remove()">close</span>
+                    `;
+                    tagBtn.parentElement.appendChild(chip);
+                }
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mark Attendance - EduLink</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "outline": "#707881",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#001d31",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#fdfcff",
+                        "secondary-fixed": "#eaddff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary": "#006194",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary-fixed": "#25005a",
+                        "primary-fixed": "#cce5ff",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-tint": "#006398",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#3f4850",
+                        "surface-dim": "#d8dadc",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "tertiary": "#006948"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-present { background-color: rgba(16, 185, 129, 0.1); color: #006948; border-color: #68dba9; }
+        .active-absent { background-color: rgba(220, 38, 38, 0.1); color: #ba1a1a; border-color: #ffdad6; }
+        .active-late { background-color: rgba(245, 158, 11, 0.1); color: #712ae2; border-color: #eaddff; }
+        
+        /* Hide scrollbar but keep functionality */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/50 dark:bg-inverse-surface/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly female teacher in her late 30s, wearing a modern blazer, set against a blurred academic background. The lighting is soft and natural, reflecting a clean, light-mode educational UI aesthetic with subtle cool blue tones and high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyDWfCZjpG8NPGt0f_OUF4EVCJaZq5JN8Z-O3rWy1YTFxcmWhvWlBRypsddyK7txeghuEf4KhkPTnhMWNB5VKITKERVg6CMvpuuLJNNqsWF_yvjrPPmITaG69-Yb_f0gMxoXSlYM7R2EFqkAOaNWzfrTE3Akai800tJffXhcgL0U3fdirEO02qzmcEVjWe5s867_qW56wSK_CMbMjJHM1zGn1IJFbCmXAd52jgoLEIMxDM66lirWnIN9FQ1sj0ViDnonZ54WdKjxY"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary">EduLink</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-grow pt-20 pb-32 px-4 md:px-8 max-w-5xl mx-auto w-full">
+<!-- Dashboard Header / Title Section -->
+<div class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-1">Advanced Physics - Section B</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                Monday, Oct 24 • 09:00 AM - 10:30 AM
+            </p>
+</div>
+<!-- Summary Counter Bento Section -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md mb-xl">
+<div class="glass-card p-lg rounded-xl flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-label-caps text-outline mb-1 uppercase">Total</span>
+<span class="font-headline-lg text-headline-lg text-primary" id="count-total">32</span>
+</div>
+<div class="glass-card p-lg rounded-xl flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-label-caps text-tertiary mb-1 uppercase">Present</span>
+<span class="font-headline-lg text-headline-lg text-tertiary" id="count-present">0</span>
+</div>
+<div class="glass-card p-lg rounded-xl flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-label-caps text-error mb-1 uppercase">Absent</span>
+<span class="font-headline-lg text-headline-lg text-error" id="count-absent">0</span>
+</div>
+<div class="glass-card p-lg rounded-xl flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-label-caps text-secondary mb-1 uppercase">Late</span>
+<span class="font-headline-lg text-headline-lg text-secondary" id="count-late">0</span>
+</div>
+</div>
+<!-- Student Roster Search & Filter -->
+<div class="mb-md flex gap-md">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 py-3 focus:ring-2 focus:ring-primary/20 font-body-lg text-body-lg" placeholder="Search student name..." type="text"/>
+</div>
+<button class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span class="hidden md:inline font-label-caps text-label-caps">Filters</span>
+</button>
+</div>
+<!-- Scrollable Student Roster -->
+<div class="space-y-sm">
+<!-- Student Row Template -->
+<div class="student-row glass-card p-md rounded-xl flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">JD</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">John Doe</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #882910</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-tertiary/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'present')">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-label-caps text-label-caps">P</span>
+</button>
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-error/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'absent')">
+<span class="material-symbols-outlined text-sm" data-icon="cancel">cancel</span>
+<span class="font-label-caps text-label-caps">A</span>
+</button>
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-secondary/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'late')">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-caps text-label-caps">L</span>
+</button>
+</div>
+</div>
+<!-- More Students -->
+<div class="student-row glass-card p-md rounded-xl flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-secondary">AM</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Alice Moore</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #882911</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-tertiary/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'present')">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-label-caps text-label-caps">P</span>
+</button>
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-error/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'absent')">
+<span class="material-symbols-outlined text-sm" data-icon="cancel">cancel</span>
+<span class="font-label-caps text-label-caps">A</span>
+</button>
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-secondary/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'late')">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-caps text-label-caps">L</span>
+</button>
+</div>
+</div>
+<div class="student-row glass-card p-md rounded-xl flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-tertiary">RS</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Robert Smith</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #882912</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-tertiary/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'present')">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-label-caps text-label-caps">P</span>
+</button>
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-error/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'absent')">
+<span class="material-symbols-outlined text-sm" data-icon="cancel">cancel</span>
+<span class="font-label-caps text-label-caps">A</span>
+</button>
+<button class="toggle-btn px-4 py-2 rounded-lg border border-outline-variant/30 text-outline-variant hover:border-secondary/50 transition-all active:scale-95 flex items-center gap-1" onclick="setStatus(this, 'late')">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-caps text-label-caps">L</span>
+</button>
+</div>
+</div>
+<!-- Empty space for layout balance -->
+<div class="py-xl"></div>
+</div>
+</main>
+<!-- Footer Submit Action -->
+<div class="fixed bottom-20 md:bottom-0 left-0 w-full p-4 bg-white/80 backdrop-blur-xl border-t border-outline-variant/20 z-40">
+<div class="max-w-5xl mx-auto flex justify-between items-center">
+<div class="hidden md:block">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Confirming attendance for <strong>32 students</strong></p>
+</div>
+<button class="w-full md:w-auto px-10 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-headline-lg-mobile text-headline-lg-mobile shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all active:scale-95 flex items-center justify-center gap-3">
+                Submit Attendance
+                <span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-20 pb-4 px-2 md:hidden">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-container/20 rounded-xl px-3 py-1 hover:bg-surface-container-high transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-caps text-label-caps">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        let stats = { present: 0, absent: 0, late: 0 };
+
+        function setStatus(btn, status) {
+            const row = btn.closest('.flex.gap-2');
+            const btns = row.querySelectorAll('.toggle-btn');
+            
+            // Revert previous active if any
+            btns.forEach(b => {
+                b.classList.remove('active-present', 'active-absent', 'active-late');
+                // We'd need to track which status was active to decrement properly
+            });
+
+            // Apply new state
+            btn.classList.add('active-' + status);
+            
+            // Recalculate totals (mock logic)
+            updateCounters();
+        }
+
+        function updateCounters() {
+            const p = document.querySelectorAll('.active-present').length;
+            const a = document.querySelectorAll('.active-absent').length;
+            const l = document.querySelectorAll('.active-late').length;
+            
+            document.getElementById('count-present').innerText = p;
+            document.getElementById('count-absent').innerText = a;
+            document.getElementById('count-late').innerText = l;
+        }
+    </script>
+</body></html>

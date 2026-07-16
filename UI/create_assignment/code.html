@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Assignment - TeacherHub</title>
+<!-- Google Fonts: Geist & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#bfc7d2",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "surface": "#f7f9fb",
+                    "inverse-primary": "#93ccff",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-fixed": "#85f8c4",
+                    "surface-bright": "#f7f9fb",
+                    "primary": "#006194",
+                    "outline": "#707881",
+                    "on-tertiary-fixed": "#002114",
+                    "inverse-surface": "#2d3133",
+                    "surface-variant": "#e0e3e5",
+                    "on-surface-variant": "#3f4850",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#007bb9",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#006948",
+                    "primary-fixed-dim": "#93ccff",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "on-primary-fixed": "#001d31",
+                    "background": "#f7f9fb",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary-container": "#f5fff7",
+                    "on-background": "#191c1e",
+                    "secondary-fixed": "#eaddff",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fdfcff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#cce5ff",
+                    "on-secondary-fixed": "#25005a",
+                    "on-error": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "secondary": "#712ae2",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#006398",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#004b73",
+                    "on-secondary-container": "#fffbff",
+                    "secondary-container": "#8a4cfc",
+                    "tertiary-container": "#00855d",
+                    "surface-dim": "#d8dadc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "3xl": "64px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "title-md": ["Geist"],
+                    "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #006194 !important;
+            box-shadow: 0 0 0 2px rgba(0, 97, 148, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen pb-20 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-xs text-on-surface-variant hover:bg-surface-container-high/50 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary dark:text-primary-fixed-dim tracking-tight">TeacherHub</h1>
+</div>
+<div class="hidden md:flex items-center gap-xl mx-auto">
+<nav class="flex gap-lg">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-primary relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary" href="#">Assignments</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Calendar</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high/50 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly female educator with a warm smile, set against a minimalist light blue studio background. The lighting is soft and high-key, creating a clean, modern aesthetic that fits perfectly into a premium digital sanctuary UI. The image uses a professional shallow depth of field for clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3quNkXV6UtGGDgBDWjOlroQwf7jEngwGwIwtjIkZ_RqIT1N5lOyyP8zGz9hXPRSgOv0khzv6fkY5ZHWfAfayKj8rtEkGKL1Y_EFV_NrXWPPspRHqpIB2fXOSM5BZ-RMOqp7YOskMsSyjxumY-TTrCezPVO2T7ChCmT_O1OhWXvxTVsCOFEzr1g3KY_VYlIwl1Z05tpEq8R_XHD5laYvlPY0vdRHtKzsvny7F7nXEDOb13B03YJdsW7PKcJQcnkIwTjskJX10_XUM"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-3xl px-md md:px-xl max-w-5xl mx-auto mb-2xl">
+<!-- Header Section -->
+<section class="py-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant mb-xs">
+<span class="font-label-caps text-label-caps">Assignments</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-caps text-label-caps text-primary">New Assignment</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Create Assignment</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Draft a new task for your students. All changes are saved automatically.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-lg py-sm rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high/50 transition-all active:scale-95 duration-200 font-label-caps text-label-caps">
+                        Save Draft
+                    </button>
+<button class="px-lg py-sm rounded-lg bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95 duration-200 font-label-caps text-label-caps">
+                        Publish Now
+                    </button>
+</div>
+</div>
+</section>
+<!-- Form Bento Grid -->
+<form class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Left Column: Primary Details -->
+<div class="md:col-span-8 space-y-lg">
+<!-- Title Card -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-sm" for="title">Assignment Title</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-md font-title-md text-title-md placeholder:text-outline-variant/60 transition-all" id="title" placeholder="e.g. Introduction to Quantum Mechanics" type="text"/>
+</div>
+<!-- Description Card -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between mb-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="description">Detailed Description</label>
+<div class="flex gap-xs text-on-surface-variant">
+<button class="material-symbols-outlined hover:text-primary transition-colors" type="button">format_bold</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors" type="button">format_italic</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors" type="button">format_list_bulleted</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors" type="button">link</button>
+</div>
+</div>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-md font-body-lg text-body-lg placeholder:text-outline-variant/60 transition-all resize-none" id="description" placeholder="Explain the assignment objectives, required materials, and submission guidelines..." rows="12"></textarea>
+</div>
+<!-- Resources Card -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-md">Attach Resources</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<!-- Upload Trigger -->
+<div class="border-2 border-dashed border-outline-variant/40 rounded-xl p-xl flex flex-col items-center justify-center text-on-surface-variant hover:border-primary/50 hover:bg-primary/5 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-3xl mb-sm group-hover:scale-110 transition-transform">cloud_upload</span>
+<span class="font-label-caps text-label-caps">Upload Files</span>
+<span class="text-[10px] text-outline-variant mt-base">PDF, DOCX, ZIP (Max 50MB)</span>
+</div>
+<!-- Drive Trigger -->
+<div class="border border-outline-variant/30 rounded-xl p-xl flex flex-col items-center justify-center text-on-surface-variant hover:border-secondary/50 hover:bg-secondary/5 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-3xl mb-sm text-secondary group-hover:scale-110 transition-transform">add_to_drive</span>
+<span class="font-label-caps text-label-caps">Google Drive</span>
+<span class="text-[10px] text-outline-variant mt-base">Link cloud documents</span>
+</div>
+</div>
+<!-- File Previews (Mock) -->
+<div class="mt-lg space-y-sm">
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-outline-variant/20">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">description</span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">quantum_basics_reading.pdf</p>
+<p class="text-[10px] text-on-surface-variant">1.2 MB • PDF Document</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors" type="button">close</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Settings & Meta -->
+<div class="md:col-span-4 space-y-lg">
+<!-- Logistics Card -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-lg pb-sm border-b border-outline-variant/20">Assignment Logistics</h3>
+<div class="space-y-md">
+<!-- Group Selection -->
+<div>
+<label class="block font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider mb-base" for="group">Assign To</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-md font-body-sm text-on-surface appearance-none pr-10" id="group">
+<option>Grade 11 - Physics A</option>
+<option>Grade 11 - Physics B</option>
+<option>Advanced Electives</option>
+<option>All Students</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Due Date -->
+<div>
+<label class="block font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider mb-base" for="due-date">Due Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-md font-body-sm text-on-surface" id="due-date" type="date"/>
+</div>
+</div>
+<!-- Points -->
+<div>
+<label class="block font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider mb-base" for="points">Points / Weight</label>
+<div class="flex items-center gap-md">
+<input class="w-24 bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-md font-body-sm text-on-surface text-center" id="points" type="number" value="100"/>
+<span class="font-body-sm text-on-surface-variant">Total Score</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Grading Rubric Card (Bonus UI Element) -->
+<div class="glass-card p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">Grading Rubric</h3>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:rotate-90 transition-transform">settings</span>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant/20 flex items-center justify-center text-center">
+<div>
+<span class="material-symbols-outlined text-on-surface-variant mb-xs">rule</span>
+<p class="text-[11px] text-on-surface-variant">No rubric attached. Using standard percentage grading.</p>
+<button class="mt-sm text-primary font-label-caps text-[10px] uppercase hover:underline" type="button">Add Rubric</button>
+</div>
+</div>
+</div>
+<!-- Visual Cue / Preview -->
+<div class="rounded-xl overflow-hidden relative h-48 border border-outline-variant/30 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="An abstract, ultra-modern digital background for a teacher's portal. It features soft, fluid shapes in sky blue and emerald green with a premium glassmorphic texture. The lighting is ethereal and clean, evoking a sense of calm and focused productivity. High-end, high-contrast digital sanctuary aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEre5Xrz8WeyBdyl3b2m4NPK67jUw8VfNtcKEbPVxKk19qhFz6qLuR7wBOd10MIct5fqK2_IIFe-QrAyLWDmdc2e1rGTXaWbY27OTpT21UmSSSZR4lrKT53IO9YrS03iF7YSFf4hHj9X1mElChYTPlrjrKd03ZScrgHTZwB60mRZumeQJ6Mjs1jZW0eI0Of7a7EuO7B0sKCkO15-MqI45QAOdgNoQozkBGXNTSJRdk_16DSEUn-WY-n8A3TnbOyii9S3Anj9ZGEpw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-md">
+<span class="text-white/70 font-label-caps text-[10px] uppercase">Preview Mode</span>
+<h4 class="text-white font-title-md text-title-md">Student View</h4>
+<button class="mt-xs w-fit px-md py-xs bg-white/20 backdrop-blur-md rounded-full text-white text-[10px] font-label-caps hover:bg-white/30 transition-all" type="button">Preview Layout</button>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 backdrop-blur-md dark:bg-surface-dim/90 border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full active:scale-90 duration-150">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-caps text-label-caps">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for form inputs
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('ring-1', 'ring-primary/20');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('ring-1', 'ring-primary/20');
+            });
+        });
+
+        // Simple auto-save simulation
+        let autoSaveTimer;
+        document.querySelector('form').addEventListener('input', () => {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                console.log('Draft auto-saved...');
+                // Visual feedback could be added here
+            }, 2000);
+        });
+    </script>
+</body></html>

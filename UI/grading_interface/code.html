@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Grading Interface</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bfc7d2",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "surface": "#f7f9fb",
+                        "inverse-primary": "#93ccff",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#006194",
+                        "outline": "#707881",
+                        "on-tertiary-fixed": "#002114",
+                        "inverse-surface": "#2d3133",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#3f4850",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#007bb9",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#006948",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-primary-fixed": "#001d31",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#eaddff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#fdfcff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#cce5ff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary": "#712ae2",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#006398",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-secondary-container": "#fffbff",
+                        "secondary-container": "#8a4cfc",
+                        "tertiary-container": "#00855d",
+                        "surface-dim": "#d8dadc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "3xl": "64px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "title-md": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .active-nav-dot::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            width: 4px;
+            height: 4px;
+            background-color: #006194;
+            border-radius: 999px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen selection:bg-primary/10">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary">TeacherHub</span>
+<div class="hidden md:flex items-center ml-xl space-x-lg">
+<nav class="flex gap-lg">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">DASHBOARD</a>
+<a class="font-label-caps text-label-caps text-primary relative flex flex-col items-center" href="#">CLASSROOM <span class="absolute -bottom-2 w-1 h-1 bg-primary rounded-full"></span></a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">RESOURCES</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly female teacher in a modern, bright office environment. Soft natural lighting from a large window illuminates her features. She is wearing a stylish navy blue blazer. The background is slightly blurred, showing a clean, organized bookshelf with colorful educational materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKRVkT5R2NyFwOZgZF9-uFQkRJFMPFAYkxmIdbqTjWFcPh9s3sjvrzeTwoDvEzHcF4bM91bY2s3g-NL5hXTdqtCUhlWLAcVtTbazV2RauFjNMct-ES-VMOjxGcn_FeC6-5tXomLTcc7VGyUDO2nYT83TrE7Xg8RwUywA8rWSIWavMUe73qBV2ZB_UWgwDd6OLO6wdbBamQlKFgdQ1qNqkTmCl89eR37c7E1EoMBQOzSMChCR6ZyRIzfkmS7H1q2fsynoKig9o5WR0"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-[72px] pb-16 md:pb-0 h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Submission Preview (Left/Main Canvas) -->
+<section class="flex-1 overflow-y-auto custom-scrollbar p-md md:p-xl bg-surface-container-lowest">
+<div class="max-w-4xl mx-auto">
+<!-- Header Info -->
+<div class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<div class="flex items-center gap-xs text-primary mb-xs">
+<span class="material-symbols-outlined text-[18px]">assignment</span>
+<span class="font-label-caps text-label-caps">ASSIGNMENT SUBMISSION</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">The Impact of Renaissance Art on Modern Design</h1>
+<p class="text-on-surface-variant mt-xs flex items-center gap-sm">
+                            Submitted by <span class="font-semibold text-on-surface">Alex Rivera</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+                            Oct 24, 2023 at 11:42 AM
+                        </p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-md py-xs rounded-lg border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">download</span> DOWNLOAD
+                        </button>
+<button class="flex items-center gap-xs px-md py-xs rounded-lg border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">print</span> PRINT
+                        </button>
+</div>
+</div>
+<!-- Document Content (Bento-ish Paper Layout) -->
+<article class="glass-panel rounded-xl p-xl shadow-sm mb-xl min-h-[800px] relative overflow-hidden">
+<!-- Subtle background texture -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#006194 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative z-10 font-body-lg text-on-surface leading-relaxed space-y-lg">
+<h2 class="font-title-md text-title-md text-on-background">Introduction</h2>
+<p>
+                            The transition from the medieval period to the Renaissance marked a pivotal shift in human consciousness, one that was most vividly reflected in the visual arts. As we examine modern design principles—symmetry, depth, and human-centric perspective—it becomes clear that the foundations were laid by masters such as Da Vinci and Michelangelo.
+                        </p>
+<p>
+                            During the 14th to 17th centuries, the revival of classical philosophy and the emergence of humanism encouraged artists to observe the world with scientific precision. This led to the development of linear perspective, a technique that transformed a flat two-dimensional surface into a window of three-dimensional reality. In today's digital UI design, we see the echoes of this through "Z-axis" layering and shadow systems that create artificial depth in flat environments.
+                        </p>
+<!-- Embedded Image in Paper -->
+<figure class="my-xl rounded-lg overflow-hidden border border-outline-variant/30">
+<img class="w-full h-64 md:h-96 object-cover" data-alt="A high-resolution close-up of a classical Renaissance fresco painting showing intricate brushwork and rich earthy pigments of terracotta and cerulean blue. The image highlights a central figure's hand reaching out towards a symbolic light source, embodying the theme of humanism. The lighting is dramatic, with soft chiaroscuro effects typical of the 15th-century Italian masters." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnzoSIK8eyYSXG7tbCvYJNiwiVjWlfzfo6bifhda2QbsNQThv6NdZ2ji9cJ-L7ehrDNcUXIjr5499YpAbDRQ2OITOzCEjr8qciLHXbrDg8RVLdCRGqS7PQvwAAt1t4L0-h6A3GNz00TunBy7ScbTMbGQ9Vbt5J-aIs3KF5L06NAG97t6l8cfKEkDA4FIvhk_KXQpUVjpFWAEkSEnftvkuGXTic_HzFJ7bNdGGo8cSjXTEympR0TZv9_yvtg4sIrlxmzwExy9o4VMI"/>
+<figcaption class="p-md bg-surface-container-low text-on-surface-variant text-body-sm italic">
+                                Fig 1. Analysis of humanistic proportions in early 15th-century frescoes.
+                            </figcaption>
+</figure>
+<h2 class="font-title-md text-title-md text-on-background">Proportion and Harmony</h2>
+<p>
+                            The Golden Ratio, while known since antiquity, found its most rigorous application during the Renaissance. It provided a mathematical framework for beauty that modern web grids and typography scales still rely upon. When we look at a contemporary dashboard layout, the balance of "white space" and "focal points" is essentially a digital interpretation of Renaissance composition...
+                        </p>
+<p class="text-on-surface-variant/70 border-l-2 border-primary/20 pl-md italic">
+                            "Simplicity is the ultimate sophistication." — This quote, often attributed to Da Vinci, serves as the unofficial mantra for modern minimalist design movements.
+                        </p>
+<p>
+                            As we progress into the era of AI-generated design, the human touch of the Renaissance reminds us that technology should serve to amplify human creativity, not replace it. The careful balance between technical prowess and emotional resonance remains the gold standard for all creative endeavors.
+                        </p>
+</div>
+</article>
+</div>
+</section>
+<!-- Grading Panel (Right Sidebar) -->
+<aside class="w-full md:w-[400px] glass-panel border-l border-outline-variant/30 flex flex-col shadow-[-4px_0_20px_rgba(0,0,0,0.02)] z-10">
+<div class="p-lg border-b border-outline-variant/20">
+<h3 class="font-title-md text-title-md text-primary mb-xs">Grading Panel</h3>
+<p class="text-body-sm text-on-surface-variant">Evaluate submission and provide constructive feedback.</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-lg space-y-xl">
+<!-- Score Input -->
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant block">SCORE (0-100)</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-xl px-lg text-[32px] font-bold text-primary focus:ring-2 focus:ring-primary/20 transition-all text-center" placeholder="95" type="number"/>
+<span class="absolute right-lg text-outline font-title-md">/ 100</span>
+</div>
+<div class="flex gap-xs">
+<button class="flex-1 py-xs rounded-full border border-outline-variant/30 text-body-sm text-on-surface-variant hover:bg-primary/5 transition-colors">A+</button>
+<button class="flex-1 py-xs rounded-full border border-outline-variant/30 text-body-sm text-on-surface-variant hover:bg-primary/5 transition-colors">A</button>
+<button class="flex-1 py-xs rounded-full border border-outline-variant/30 text-body-sm text-on-surface-variant hover:bg-primary/5 transition-colors">B</button>
+<button class="flex-1 py-xs rounded-full border border-outline-variant/30 text-body-sm text-on-surface-variant hover:bg-primary/5 transition-colors">C</button>
+</div>
+</div>
+<!-- Rubric Status -->
+<div class="p-md rounded-xl bg-primary/5 border border-primary/10">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-caps text-label-caps text-primary">RUBRIC CHECKLIST</span>
+<span class="text-body-sm font-semibold text-primary">3/4 Met</span>
+</div>
+<div class="space-y-xs">
+<label class="flex items-center gap-sm p-xs hover:bg-white/50 rounded cursor-pointer transition-colors">
+<input checked="" class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Historical Accuracy</span>
+</label>
+<label class="flex items-center gap-sm p-xs hover:bg-white/50 rounded cursor-pointer transition-colors">
+<input checked="" class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Modern Context Connection</span>
+</label>
+<label class="flex items-center gap-sm p-xs hover:bg-white/50 rounded cursor-pointer transition-colors">
+<input checked="" class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Grammar &amp; Citations</span>
+</label>
+<label class="flex items-center gap-sm p-xs hover:bg-white/50 rounded cursor-pointer transition-colors">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Visual Analysis (Images)</span>
+</label>
+</div>
+</div>
+<!-- Feedback Textarea -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant block">FEEDBACK</label>
+<button class="text-primary text-body-sm hover:underline flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">magic_button</span> AI Assist
+                        </button>
+</div>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl p-md text-body-lg focus:ring-2 focus:ring-primary/20 transition-all resize-none placeholder:text-outline-variant" placeholder="Great work Alex. Your connection between Renaissance perspective and modern UI 'Z-axis' depth is particularly insightful..." rows="8"></textarea>
+</div>
+<!-- Audio Feedback -->
+<button class="w-full py-md rounded-xl border border-dashed border-outline-variant flex items-center justify-center gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">mic</span>
+<span class="text-body-sm">Add Voice Note (Optional)</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="p-lg bg-surface/50 backdrop-blur-sm border-t border-outline-variant/20 space-y-sm">
+<button class="w-full bg-primary text-white py-md rounded-xl font-semibold shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-[0.98]">
+                    Return to Student
+                </button>
+<button class="w-full py-md rounded-xl font-semibold text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-[0.98]">
+                    Save Draft
+                </button>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 rounded-t-xl h-16 flex justify-around items-center px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">HOME</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-caps text-[10px] mt-1">GRADING</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-[10px] mt-1">COMMUNITY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-1">PROFILE</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the Score input
+        const scoreInput = document.querySelector('input[type="number"]');
+        if(scoreInput) {
+            scoreInput.addEventListener('input', (e) => {
+                let val = parseInt(e.target.value);
+                if (val > 100) e.target.value = 100;
+                if (val < 0) e.target.value = 0;
+            });
+        }
+
+        // Simulating some UI responsiveness
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

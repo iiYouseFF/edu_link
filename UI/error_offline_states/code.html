@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connection Lost - TeacherHub</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "tertiary": "#006948",
+                        "primary-fixed": "#cce5ff",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-fixed-variant": "#004b73",
+                        "outline-variant": "#bfc7d2",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#006398",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed": "#002114",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#f5fff7",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#85f8c4",
+                        "tertiary-container": "#00855d",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3f4850",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "secondary-fixed": "#eaddff",
+                        "outline": "#707881",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "secondary-container": "#8a4cfc",
+                        "on-primary-fixed": "#001d31",
+                        "primary": "#006194",
+                        "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "2xl": "48px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .pulse-soft {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-lg text-on-surface">
+<!-- Top AppBar (From Shared Components JSON) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-xs">
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200 cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden ring-1 ring-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a teacher in a modern, brightly lit office environment. The style is clean and high-key with soft blue and white tones that match the TeacherHub design system. The educator has a welcoming expression, reflecting a premium and approachable academic identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChQCrGsEWhS9UL1Vy7u0LQc4cpssApG6KrZqphehfBRmUtm1_DEyOxJVsgzMJVwm24kwtxWw0HgXJ8vBz4zvISLQGMltjpOp385gg17iEB2Mcg-BcPGlvdciK_XLujTCFfXXgUBlv5YCsP-k-pJW0PGlUhJ1a2ROC3R1UdJBosqG5uwqgLJ9QqNrCSdltRwZm2-LMPURZZp9RT9sdC5C6y2UOIuy1w0fxiyzmaM9ZnORldjgjsTc99rAP5z4aANIakQZxaYXCKPpM"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative h-screen w-full flex items-center justify-center px-lg pt-2xl pb-3xl">
+<!-- Background Atmospheric Element -->
+<div class="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
+
+</div>
+<!-- Error Card (Bento-style asymmetric layout) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg max-w-5xl w-full z-10">
+<!-- Illustration Panel -->
+<div class="md:col-span-7 glass-card rounded-xl p-xl flex flex-col items-center justify-center overflow-hidden min-h-[320px]">
+<div class="relative w-full h-full flex items-center justify-center">
+<!-- Modern Connection Loss Illustration -->
+<div class="relative w-48 h-48 animate-float">
+<div class="absolute inset-0 bg-primary/5 rounded-full pulse-soft scale-150"></div>
+<div class="absolute inset-0 bg-primary/10 rounded-full scale-125"></div>
+<div class="relative bg-surface-container-lowest rounded-full p-lg shadow-xl border border-outline-variant/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-size: 80px; font-variation-settings: 'wght' 200;">wifi_off</span>
+</div>
+<!-- Floating Accents -->
+<div class="absolute -top-4 -right-2 bg-secondary/10 p-sm rounded-lg border border-secondary/20 shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-size: 24px;">signal_disconnected</span>
+</div>
+<div class="absolute -bottom-2 -left-6 bg-tertiary/10 p-sm rounded-lg border border-tertiary/20 shadow-sm">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 24px;">sync_problem</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Panel -->
+<div class="md:col-span-5 flex flex-col gap-lg">
+<div class="glass-card rounded-xl p-xl flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-xs mb-md">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-error">NETWORK ERROR</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface mb-sm">Connection Lost</h2>
+<p class="font-body-lg text-on-surface-variant mb-xl leading-relaxed">
+                        We're having trouble reaching the TeacherHub servers. Please check your internet connection or local network settings.
+                    </p>
+<button class="w-full bg-primary-container text-on-primary-container py-md px-lg rounded-lg font-title-md flex items-center justify-center gap-sm hover:brightness-110 active:scale-[0.98] transition-all group" id="retryBtn">
+<span class="material-symbols-outlined group-active:rotate-180 transition-transform duration-500">refresh</span>
+                        Retry Connection
+                    </button>
+<p class="font-body-sm text-on-surface-variant/60 text-center mt-md">
+                        Error Code: ERR_CONNECTION_TIMEOUT
+                    </p>
+</div>
+<!-- Secondary Info Card -->
+<div class="glass-card rounded-xl p-lg flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed">support_agent</span>
+</div>
+<div class="flex-1">
+<p class="font-label-caps text-label-caps text-on-surface-variant">Still stuck?</p>
+<a class="font-body-sm text-primary font-semibold hover:underline" href="#">Contact System Admin</a>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (From Shared Components JSON) -->
+<!-- Prohibiting Bottom Bar on focused error page per UX Goal guidance ("suppress the navigation shell if the page intent is... Error 404") -->
+<!-- However, to maintain some consistency, I will implement a minimal status footer if needed. Guidelines say suppress. Suppressing. -->
+<script>
+        document.getElementById('retryBtn').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            
+            // Interaction Feedback
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Reconnecting...`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            btn.disabled = true;
+
+            // Simulate reconnect attempt
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                btn.disabled = false;
+                
+                // Show a toast or feedback (optional)
+                console.log('Retry attempt triggered');
+            }, 2000);
+        });
+
+        // Add a subtle parallax to the card based on mouse movement
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            
+            cards.forEach(card => {
+                card.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            });
+        });
+    </script>
+</body></html>

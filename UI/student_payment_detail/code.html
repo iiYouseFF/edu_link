@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Payment Detail - EduLink</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Geist & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f7f9fb",
+                    "primary-container": "#007bb9",
+                    "outline": "#707881",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#fffbff",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-fixed": "#001d31",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-container": "#fdfcff",
+                    "secondary-fixed": "#eaddff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "tertiary-container": "#00855d",
+                    "surface-container": "#eceef0",
+                    "primary-fixed-dim": "#93ccff",
+                    "on-tertiary-container": "#f5fff7",
+                    "on-primary-fixed-variant": "#004b73",
+                    "primary": "#006194",
+                    "tertiary-fixed": "#85f8c4",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#93ccff",
+                    "on-secondary-fixed": "#25005a",
+                    "primary-fixed": "#cce5ff",
+                    "on-background": "#191c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-fixed": "#002114",
+                    "surface-tint": "#006398",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#8a4cfc",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#bfc7d2",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e6e8ea",
+                    "on-surface": "#191c1e",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-bright": "#f7f9fb",
+                    "on-surface-variant": "#3f4850",
+                    "surface-dim": "#d8dadc",
+                    "secondary": "#712ae2",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "tertiary": "#006948"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "3xl": "64px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "title-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Geist"],
+                    "label-caps": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .active-tab-indicator {
+            view-transition-name: tab-indicator;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-surface">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/50 dark:bg-inverse-surface/50 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center px-4 h-16 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="p-2 active:scale-95 transition-transform text-primary" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary">EduLink</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold text-xs border border-white">
+                JS
+            </div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-28 px-4 max-w-md mx-auto space-y-6">
+<!-- Student Header Card -->
+<header class="glass-card p-lg rounded-xl flex items-center gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="relative w-16 h-16 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young college student with a friendly expression. The lighting is soft and high-key, emphasizing a clean and bright educational aesthetic. The background is a soft blue-grey, matching a modern digital sanctuary UI. The style is premium, sharp, and focused, ideal for a high-end educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoolb-7cYVqTooVovSDkMmPPYaEL-MoSQhYwKfsUEAZe3sPqWnbLrl91aDYgK_kVee5XwHeM3oJbZcg4epzud-3BGcjOwDR8xESVOE0lJtC6bT1zek3Hb8_EgTNlIRa-VqG47gevXtRhGz2m5ZSyNc_jGFZ8eTgOFQM_UMXXqRi14Lyp4-3v0rnkB1NLAlNN9BDzUVN3UQ9cj_oLoMAOj2fZ6r8yNem_qM0YwzC8LLhslM0BNfyeo8dgL7VBP1eqx3pzGhVWjnmqk"/>
+</div>
+<div class="flex-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Marcus Chen</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">school</span>
+                    Advanced Physics &amp; Math
+                </p>
+</div>
+<button class="p-2 bg-surface-container rounded-full text-primary hover:bg-surface-container-high transition-colors active:scale-90">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Financial Summary Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card p-md rounded-xl space-y-1">
+<p class="font-label-caps text-label-caps text-outline uppercase">Current Balance</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-error">$145.00</p>
+<div class="flex items-center gap-1 text-[10px] text-error font-semibold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+                    3 Days Overdue
+                </div>
+</div>
+<div class="glass-card p-md rounded-xl space-y-1">
+<p class="font-label-caps text-label-caps text-outline uppercase">Total Paid (MTD)</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-tertiary">$820.00</p>
+<div class="flex items-center gap-1 text-[10px] text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>
+                    +12% vs Last Month
+                </div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-3">
+<button class="flex-1 bg-primary text-on-primary py-3 px-4 rounded-lg font-title-md text-title-md flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined">payments</span>
+                Log Payment
+            </button>
+<button class="flex-1 border border-primary text-primary bg-transparent py-3 px-4 rounded-lg font-title-md text-title-md flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined">send</span>
+                Reminder
+            </button>
+</div>
+<!-- Session & Payment History -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h2 class="font-title-md text-title-md text-on-surface">Payment History</h2>
+<button class="font-label-caps text-label-caps text-primary uppercase">Filter</button>
+</div>
+<!-- List of logs -->
+<div class="space-y-3">
+<!-- Log Entry: Overdue -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-l-error">
+<div class="space-y-1">
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">Thermodynamics Session</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oct 24, 2023 • 2 Hours</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error/10 text-error font-label-caps text-[10px] uppercase tracking-wider">Overdue</span>
+</div>
+<div class="text-right">
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">$120.00</p>
+<button class="text-xs text-primary font-medium underline">Resend Invoice</button>
+</div>
+</div>
+<!-- Log Entry: Pending -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-l-secondary">
+<div class="space-y-1">
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">Calculus II Workshop</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oct 26, 2023 • 1 Hour</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-caps text-[10px] uppercase tracking-wider">Pending</span>
+</div>
+<div class="text-right">
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">$25.00</p>
+<button class="text-xs text-on-surface-variant font-medium">Auto-bill: Oct 30</button>
+</div>
+</div>
+<!-- Log Entry: Paid -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between opacity-80">
+<div class="space-y-1">
+<p class="font-body-lg text-body-lg font-semibold text-on-surface-variant">Quantum Mechanics Basics</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oct 18, 2023 • 1.5 Hours</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-[10px] uppercase tracking-wider">Paid</span>
+</div>
+<div class="text-right">
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface-variant">$90.00</p>
+<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Log Entry: Paid -->
+<div class="glass-card p-4 rounded-xl flex items-center justify-between opacity-80">
+<div class="space-y-1">
+<p class="font-body-lg text-body-lg font-semibold text-on-surface-variant">Weekly Materials Fee</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oct 15, 2023 • Recurring</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-[10px] uppercase tracking-wider">Paid</span>
+</div>
+<div class="text-right">
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface-variant">$15.00</p>
+<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Aesthetic Spacer -->
+<div class="h-4"></div>
+</main>
+<!-- Bottom Navigation Bar (Mandatory Shared Component) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-outline-variant/20 flex justify-around items-center h-20 pb-4 px-2 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<!-- Calendar -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<!-- Community -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps">Community</span>
+</a>
+<!-- Profile (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-container/20 rounded-xl px-3 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<!-- Interactive Layer: Backdrop Animation (Optional high-end feel) -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+
+</div>
+<script>
+        // Simple Micro-interaction for Log Entry Taps
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

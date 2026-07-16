@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edulink | Search Explore</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Geist:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "tertiary": "#006948",
+                        "primary-fixed": "#cce5ff",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-fixed-variant": "#004b73",
+                        "outline-variant": "#bfc7d2",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#006398",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed": "#002114",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#f5fff7",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#85f8c4",
+                        "tertiary-container": "#00855d",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3f4850",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "secondary-fixed": "#eaddff",
+                        "outline": "#707881",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "secondary-container": "#8a4cfc",
+                        "on-primary-fixed": "#001d31",
+                        "primary": "#006194",
+                        "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "2xl": "48px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen pb-24 md:pb-0 md:pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:bg-surface-container-high/50 transition-colors p-base rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-5xl mx-auto px-md py-lg space-y-xl mt-12 md:mt-0">
+<!-- Sticky Search & Filter Section -->
+<section class="space-y-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-3xl pr-md py-md bg-surface-container-lowest rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm outline-none font-body-lg" placeholder="Search for lessons, teachers, or groups..." type="text"/>
+</div>
+<!-- Category Filters -->
+<div class="flex gap-sm overflow-x-auto pb-base custom-scrollbar no-scrollbar">
+<button class="flex items-center gap-xs px-lg py-sm bg-primary text-on-primary rounded-full font-label-caps whitespace-nowrap active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px]">explore</span> All
+                </button>
+<button class="flex items-center gap-xs px-lg py-sm bg-surface-container-high text-on-surface-variant rounded-full font-label-caps whitespace-nowrap hover:bg-surface-container-highest transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px]">school</span> Lessons
+                </button>
+<button class="flex items-center gap-xs px-lg py-sm bg-surface-container-high text-on-surface-variant rounded-full font-label-caps whitespace-nowrap hover:bg-surface-container-highest transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px]">person</span> Teachers
+                </button>
+<button class="flex items-center gap-xs px-lg py-sm bg-surface-container-high text-on-surface-variant rounded-full font-label-caps whitespace-nowrap hover:bg-surface-container-highest transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px]">groups</span> Groups
+                </button>
+</div>
+</section>
+<!-- Discovery Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Recent & Trending (Sidebar) -->
+<aside class="md:col-span-4 space-y-xl">
+<!-- Recent Searches -->
+<div class="glass-card rounded-xl p-lg">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-title-md text-title-md text-on-surface">Recent Searches</h2>
+<button class="text-primary font-label-caps text-[12px] hover:underline">Clear</button>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-center gap-sm p-sm hover:bg-surface-container-high/30 rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">history</span>
+<span class="text-body-sm flex-1">Advanced Calculus</span>
+<span class="material-symbols-outlined text-[16px] text-outline">close</span>
+</li>
+<li class="flex items-center gap-sm p-sm hover:bg-surface-container-high/30 rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">history</span>
+<span class="text-body-sm flex-1">Python for Educators</span>
+<span class="material-symbols-outlined text-[16px] text-outline">close</span>
+</li>
+</ul>
+</div>
+<!-- Trending Topics -->
+<div class="glass-card rounded-xl p-lg">
+<h2 class="font-title-md text-title-md text-on-surface mb-md">Trending Now</h2>
+<div class="flex flex-wrap gap-xs">
+<span class="px-md py-xs bg-tertiary/10 text-tertiary rounded-lg text-body-sm font-medium cursor-pointer hover:bg-tertiary/20 transition-colors">#GenerativeAI</span>
+<span class="px-md py-xs bg-secondary/10 text-secondary rounded-lg text-body-sm font-medium cursor-pointer hover:bg-secondary/20 transition-colors">#STEM</span>
+<span class="px-md py-xs bg-primary/10 text-primary rounded-lg text-body-sm font-medium cursor-pointer hover:bg-primary/20 transition-colors">#SoftSkills</span>
+<span class="px-md py-xs bg-outline-variant/20 text-on-surface-variant rounded-lg text-body-sm font-medium cursor-pointer hover:bg-outline-variant/30 transition-colors">#MathOlympiad</span>
+</div>
+</div>
+</aside>
+<!-- Search Results (Main Area) -->
+<div class="md:col-span-8 space-y-lg">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md">Recommended for you</h2>
+<span class="text-outline text-body-sm">84 results found</span>
+</div>
+<!-- Result Card: Teacher -->
+<div class="glass-card rounded-xl p-lg flex flex-col sm:flex-row gap-lg items-start hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a smiling female educator in a brightly lit, modern classroom office. She is wearing professional attire, with a bookshelf filled with educational literature and colorful geometric decor in the blurred background. The lighting is soft and natural, emphasizing a trustworthy and expert persona in a high-key light mode environment with sky blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABDrytlXaZ1sPP5i4p4won-3LFGryS-kRts30Hj86PchgNBseMzVI4uMM-NaPpr277ws5A-tyVH-jL1AmSHyT36l9TpPWAk4QR9m84765Mb98yKfFbWEJ2qXXKM1aFP9IYCWQCfpqcd3WCKfOAmfQWXIKXKYSZls9mBiBOMkmYoNcvlxyK-RxnDjS3iO_TYqCGEh7l6GiTzVb-T0znt76dC3q0B4oXKUxi9AfN-uEVtw4lfE_T9qAf-W_xVhRujfM1kSztmHOFD1A"/>
+</div>
+<div class="flex-1 space-y-xs">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Dr. Sarah Jenkins</h3>
+<p class="text-primary font-medium">Digital Literacy Expert</p>
+</div>
+<div class="flex items-center gap-xs px-sm py-base bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-on-surface">4.9</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-sm line-clamp-2">Specializing in modern educational frameworks and integrating AI tools into K-12 curriculums to boost student engagement.</p>
+<div class="pt-sm flex gap-sm">
+<span class="flex items-center gap-xs text-outline text-[12px] font-label-caps">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span> 12 yrs exp
+                            </span>
+<span class="flex items-center gap-xs text-outline text-[12px] font-label-caps">
+<span class="material-symbols-outlined text-[16px]">chat</span> 140 Reviews
+                            </span>
+</div>
+</div>
+</div>
+<!-- Result Card: Course/Lesson -->
+<div class="glass-card rounded-xl overflow-hidden hover:shadow-md transition-shadow cursor-pointer flex flex-col">
+<div class="h-48 w-full relative">
+<img class="w-full h-full object-cover" data-alt="A vibrant, abstract digital illustration representing collaborative learning and technology. Stylized human silhouettes are connected by glowing lines and nodes over a clean white background. The color scheme uses gradients of cosmic blue and deep purple. The overall mood is futuristic, clean, and professional, reflecting an advanced digital learning platform environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-xhqsswQzKi4Q8e5jqoEkMO6YofCCQfsi2sd7rugfBlgTFoZOodh_HlSkewtzFcop3Ir15mskIB1jbcF79MrzyV7kRjQTauQ0-pZ2xQSKKfXhxSjHpUO0sL1JCImozVJJ49DSPW7EgE-jGzS8-msm5nJebBzsfSzWqYqUZYI6yWrXJhP5IwGoNCUUQMj8YiZb3iBtCxGdFTyf467ZeVluPwPiycTbvxXsSTUCW2jK9DHMvyP3UIQweFrCGOWtj3pHXy2yYBfXQg0"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur-sm px-md py-sm rounded-lg shadow-sm">
+<span class="text-primary font-bold">$49.99</span>
+</div>
+</div>
+<div class="p-lg space-y-md">
+<div class="flex justify-between items-center">
+<span class="bg-tertiary/10 text-tertiary px-sm py-base rounded-full font-label-caps text-[10px]">COURSE</span>
+<span class="text-outline text-body-sm">4.5 hours • 12 Modules</span>
+</div>
+<h3 class="font-title-md text-title-md leading-tight">Mastering Classroom Management in the Digital Age</h3>
+<div class="flex items-center gap-sm pt-base border-t border-outline-variant/20">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up professional profile photo of a male teacher in his late 30s. He is wearing a minimalist dark polo shirt. The background is a soft-focus studio setting with cool-toned lighting. He has a welcoming and confident expression, perfectly suited for a high-end educational networking platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlmmThK9_4zLHpiM2SR1TnrwSvqrnNLpy3qaCWhk28SLWD5I6tmCwbC41iEMek9eJ_s-utLWYcV7HQQLt2uEGAL3O6FlHI5elLArLzcwYJiN1hXmGIcljuu6Lq57wUdE5umMNzJsQaYiVp8yCsrPqA9scSQTEwl0Jb4JC_hPuDO329nIeYvCE5mcsF_CVmJL6Ri7L_h621VG-p9pqqtNmDgy9e0fJul2wjByCL5uqKKX0pCbtthuTzPIXQjP7bBc4HyupJu1Ptyx8"/>
+</div>
+<span class="text-body-sm text-on-surface-variant">by Mark Stephenson</span>
+</div>
+</div>
+</div>
+<!-- Result Card: Group -->
+<div class="glass-card rounded-xl p-lg flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer border-l-4 border-l-secondary">
+<div class="flex items-center gap-lg">
+<div class="w-14 h-14 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[32px]">science</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface">Secondary Science Educators</h3>
+<p class="text-body-sm text-outline">2,482 active members</p>
+</div>
+</div>
+<button class="bg-surface-container-high text-on-surface-variant font-label-caps px-lg py-sm rounded-lg hover:bg-surface-container-highest transition-colors">
+                        Join
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 backdrop-blur-md dark:bg-surface-dim/90 border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-[10px]">Calendar</span>
+</a>
+<!-- Active: Community/Explore is the closest match for a Search page -->
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-caps text-[10px]">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction logic for filters
+        const filterButtons = document.querySelectorAll('button.font-label-caps');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                btn.classList.remove('bg-surface-container-high', 'text-</script></body></html>

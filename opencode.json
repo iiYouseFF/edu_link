@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "flutter-docs": {
+      "type": "local",
+      "command": [
+        "C:\\Program Files\\nodejs\\npx.cmd", 
+        "-y", 
+        "flutter-mcp", 
+        "start"
+      ],
+      "env": {
+        "PATH": "%PATH%"
+      },
+      "enabled": true
+    },
+    "flutter-agent-skill": {
+      "type": "local",
+      "command": [
+        "cmd.exe", 
+        "/c", 
+        "flutter-skill", 
+        "server"
+      ],
+      "env": {
+        "PATH": "%PATH%"
+      },
+      "enabled": true
+    },
+    "supabase-db": {
+      "type": "local",
+      "command": [
+        "C:\\Program Files\\nodejs\\npx.cmd", 
+        "-y", 
+        "@supabase/mcp", 
+        "start"
+      ],
+      "env": {
+        "PATH": "%PATH%"
+      },
+      "enabled": true
+    }
+  }
+}

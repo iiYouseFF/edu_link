@@ -1,0 +1,361 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TeacherHub - My Groups</title>
+<!-- Google Fonts: Geist for display/titles, Inter for body -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#8a4cfc",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001d31",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#93ccff",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary": "#006948",
+                        "outline": "#707881",
+                        "primary": "#006194",
+                        "surface-dim": "#d8dadc",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#712ae2",
+                        "on-surface-variant": "#3f4850",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#006398",
+                        "primary-fixed": "#cce5ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc7d2",
+                        "tertiary-container": "#00855d",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed-dim": "#68dba9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-chip {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        .archived-chip {
+            background-color: rgba(112, 120, 129, 0.1);
+            color: #707881;
+        }
+        .fab-gradient {
+            background: linear-gradient(135deg, #007bb9 0%, #712ae2 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg text-body-lg selection:bg-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a female teacher with a warm, encouraging expression, set against a softly blurred classroom background. The lighting is high-key and natural, emphasizing a bright, clean, light-mode educational aesthetic. She is wearing professional attire that fits a modern school environment, with the overall image having a crisp, high-resolution digital look with vibrant blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ5A8Voxr8Pox1KufeUVsnf-gp5F54Nz2ylT6rZAGjgsJCwLbiJgG7C3YGnwMLuX0cYpU6KfvJ6yCa_Cc64rlPcNx_ChRyXqsVoEta-5V3EuhfpcTPHFB3MzodgDOuwyDpt96TDTEDfJ9ueyYWwcfmLuYmZiRk3D7rymdQFIEIXhvtQHU0hsm6JzrFNe5A86E7_gT0ZnNg7GdN8qaKZCOh8RcSNNxz8Y6DnOGzxh-F2mQXk4ZiwwfWc-5pjkxedA_izDff90QhV4M">
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg font-bold text-primary">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-md md:px-xl max-w-5xl mx-auto min-h-screen">
+<!-- Search Section -->
+<div class="mb-lg">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-xl pr-md py-md bg-surface-container-lowest border-none rounded-xl shadow-sm focus:ring-2 focus:ring-primary/20 transition-all font-body-lg text-body-lg" placeholder="Search your groups..." type="text">
+</div>
+</div>
+<!-- Groups Header -->
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Your Classes</h2>
+<button class="flex items-center gap-xs text-primary font-label-caps text-label-caps hover:underline">
+                VIEW ALL <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Class Cards Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Card 1: Advanced Physics A -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between h-56 transition-all hover:scale-[1.02] cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<span class="active-chip px-sm py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Active</span>
+<h3 class="font-title-md text-title-md mt-sm group-hover:text-primary transition-colors">Advanced Physics A</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Grade 12 • Room 402</p>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-lg">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A diverse teenage student smiling, high-resolution portrait with bright, modern school library background, light mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsVY-5dtdfvezSk0ubzOha8_oCwb5mGebqNFUVrUZLlf6lIWmby5oy5ZccJbcSyv7idxAwAEolualukhXKJFrgYQ423kUcbVwzS4qpqXFcN4JTnwrjmRxk4eQTsfshmRl2cNxS5MKyw6UFt5HozKm3zM1SxzCvaA-qxJadbSv4PKFrYLh6ksGRu_cHPEkd5S_iQAPDPZtJGIQaIafQV5oOgSeZRIOOKPaHzRvxlnkK-jfvK0XX4M7Sj-_iTKbTZFC8Ar0hg_bY9yU">
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A focused high school student wearing glasses, clean minimalist portrait, light color palette, professional educational photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0aiWU9H1q4zUB6YTv8StxJFpxEaxcrW1ZYvELw6RJ2xuZ9Kf7-yU-MMk9P9LqJQwLggKBdLniGAAmOnvgPVHzm2yQ_X_gfGrRcK5RuBlpXSDjjEqBD0JWSZa857kyt_-9Lm2wY8sf4M0tIuXOIctX4Y5XsvUKfU0hskbvEsv6UYMINrpw372-JiWQN8Ik5iJ04Rn6EWlFGShhc6i8jT3FDYqBEBvhrT-m3BS95VmGlaTSqWQo1Ye_iyzrC4Mv6_3JktRF9btXQeI">
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cheerful young student with curly hair, vibrant educational setting, bright lighting, high-quality digital portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQgOIrRzvsYBfP-lhzStfGfzcClo3f7jY0BDO_Ui3KCaypE_u94BszB1E0USG-L6pnHupB6jCgmuHWdot5bd0Z_8Y3IHDuxlirR0Oj_np168IAhfEBI56ukyFEy0-2di50isPNoDnnlLOLfHl41rXZr1hPcl9PoTeCJdxCPccRFfOpP6qgMTvEC8VDi9uRhr8YB_ra_OaxNZ3Gpu_NbWvTx7Z6w9dxJDQwKCiAEIwn_YtX4OHLsTlUfjzZ7eM7V5MOAOgYmf2kpp0">
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim border-2 border-white flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-primary-fixed-variant">+18</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-outline">TOTAL STUDENTS</p>
+<p class="font-title-md text-title-md text-primary">21</p>
+</div>
+</div>
+</div>
+<!-- Card 2: Calculus BC -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between h-56 transition-all hover:scale-[1.02] cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<span class="active-chip px-sm py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Active</span>
+<h3 class="font-title-md text-title-md mt-sm group-hover:text-primary transition-colors">Calculus BC</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Grade 11 • Room 305</p>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-lg">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A serious but friendly male high school student, digital portrait with soft bokeh classroom lights, light mode UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyepHNl9_BApvRFTEjdJCtjS_UzUCf0IQ_9aTFUPnxPhPhjMDm8YG31_hXVo3tC37kT5N00QOEJ__ODzq7xCrOlaqmGBua2cAnlV9VPOR0dw-0IJRprkPGD7ANcPwLyDWyJPNkqhna8o8mP4VfoSgFCmH5jGH15UZq56Q-XZUzMOq2Jz_a1L69-A8HBp-9_SjpI-tblR9HwTTsjWUeBnBaQcn0UWr1Ygw7wR_eVqgEUC7VR6E7B4TgUCPSCBUji7etL0RbVZNzqGc">
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A young girl student laughing, high-quality commercial education photography, bright and airy colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPlOPHmrPqEwqxw0tS3BjBKPCLEE54O6kSHsPn0WWP7OsTM3R1SH9Hf0VrCWF4dZ5I80iMa3POL3q6ofy8cIrT5MixdGydPFv57G-3xnpwDDBXUG7L8gyaMTBB_Y0rd5sRXgZv85y1yNth-kP65VAnQxzQ5LQenpRq4uLUjhtbsT6S9R-9J_GQgiwAvB_O2HbDls0UEyQMYcBH2RwCikYwReMvcbzA7iUPpLctyuSxapQuY_fL_ddolnty8lQVoYTsodQzw6gOVQs">
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim border-2 border-white flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-primary-fixed-variant">+22</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-outline">TOTAL STUDENTS</p>
+<p class="font-title-md text-title-md text-primary">24</p>
+</div>
+</div>
+</div>
+<!-- Card 3: Intro to AI -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between h-56 transition-all hover:scale-[1.02] cursor-pointer group opacity-80">
+<div class="flex justify-between items-start">
+<div>
+<span class="archived-chip px-sm py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Archived</span>
+<h3 class="font-title-md text-title-md mt-sm group-hover:text-primary transition-colors">Intro to AI</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Grade 10 • Online Lab</p>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">restore_from_trash</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-lg">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A group of diverse teen students working on computers, modern lab environment, futuristic education style, light color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVoUtAiNh3Re7uIt2ewRZX06bsx3U-Xemiyia8n9XotAbuy5VkpIs-ktNDP9dEE5U5Kgqtunw3n8-p4ZxLWASoBG85DRrOjdvgtKuPeDxhkYDzTt9MGLOtfrMJ3x7cvKAo-uOXACDW7ZCXAwYDhtblwlemZ9OumM7IYYcWDa7eSL9SQdWh9YxziDPrcFFQHX4Z-R82mVOXrnLDNG91iT19X5nMqDNYWbAc28-XPZ2EyQbxCp1FihWsWfxOZ0BP3g8ME2HNTgLrW4Q">
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-white flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-surface">+12</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-outline">TOTAL STUDENTS</p>
+<p class="font-title-md text-title-md text-on-surface-variant">13</p>
+</div>
+</div>
+</div>
+<!-- Card 4: Digital Design -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between h-56 transition-all hover:scale-[1.02] cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<span class="active-chip px-sm py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Active</span>
+<h3 class="font-title-md text-title-md mt-sm group-hover:text-primary transition-colors">Digital Design</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Grade 12 • Studio B</p>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-lg">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A creative-looking teen student with headphones, modern digital art studio backdrop, clean high-key lighting, bright UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtS6B4OcL-3QBoCCV_aA2Lh35kLX40luDdwhS95qlNzBSnOO2FYiNMe-4sZrXhNi-AYGUzwlGjYSoo9dL1TPtMgQ395kGmfUSrZoTWGJf9f3fO-YWhRvDFuH66ey8x0gYtaHdLIwwSTMJpSauhYd7TpExSmgoqfOSr7V4HLKqyKSHHwTTsR12lhUaWsmDj5ZpPpk9OXZUbMl7MLG0AV4su-zMfuiuTMP5EXiyqqSmJLjVgVlLN0YTX2xZ7QdEd9gxBW0fLQpwuyxg">
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A young male student drawing on a tablet, artistic educational setting, bright and clean photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2Y48L-A4ip46d7g1aP8BZ_4F9YRh02L3Ho6yh0jCp06g_5zGIEnhbKcUh-eA6GGjbRRJH-irvzMn0TG6S3YXHpea8OxOop9QKkZHapFrSvhLpUGhfUwWkCwBl5O310l9PlXRM0UvGymVqsKIi4HZ-BDgPCIb8qYaEicBSTeSickAZHkhpf4zfSLVh5XXpqL5mV6C4vnyDFpArX43uJ-zrfwNM5R6LN_owK5y5J53hHVV5j86CYjRjyXXiP6jNl3gurLnjbbezRdo">
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim border-2 border-white flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-primary-fixed-variant">+14</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-outline">TOTAL STUDENTS</p>
+<p class="font-title-md text-title-md text-primary">16</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions List -->
+<section class="mt-2xl">
+<h2 class="font-title-md text-title-md mb-md text-on-surface-variant">Pinned Resources</h2>
+<div class="space-y-sm">
+<div class="flex items-center gap-md p-md bg-white/50 rounded-lg border border-outline-variant/20 hover:bg-white transition-colors cursor-pointer shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">folder_shared</span>
+</div>
+<div class="flex-1">
+<p class="font-body-lg font-medium">Curriculum Framework 2024</p>
+<p class="text-body-sm text-outline">Shared with 4 groups</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center gap-md p-md bg-white/50 rounded-lg border border-outline-variant/20 hover:bg-white transition-colors cursor-pointer shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined">event_note</span>
+</div>
+<div class="flex-1">
+<p class="font-body-lg font-medium">Midterm Examination Schedule</p>
+<p class="text-body-sm text-outline">Updated 2 days ago</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fab-gradient fixed bottom-24 right-lg w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform duration-150 z-50">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="bg-surface/90 backdrop-blur-md fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-caps text-label-caps">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Micro-interaction for class cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Subtle lift effect handled by Tailwind classes hover:scale-[1.02]
+            });
+            card.addEventListener('click', () => {
+                // Flash feedback
+                card.style.backgroundColor = 'rgba(0, 97, 148, 0.05)';
+                setTimeout(() => {
+                    card.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+                }, 200);
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('shadow-md');
+        });
+    </script>
+</body></html>

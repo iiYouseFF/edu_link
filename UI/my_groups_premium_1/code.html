@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - My Groups</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Geist & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Shared Components Styles & Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-fixed-variant": "#005137",
+                "inverse-primary": "#93ccff",
+                "surface-bright": "#f7f9fb",
+                "secondary-fixed-dim": "#d2bbff",
+                "tertiary-fixed-dim": "#68dba9",
+                "on-primary-fixed": "#001d31",
+                "inverse-surface": "#2d3133",
+                "on-tertiary-container": "#f5fff7",
+                "on-primary-fixed-variant": "#004b73",
+                "surface-container-low": "#f2f4f6",
+                "on-error-container": "#93000a",
+                "surface-container-lowest": "#ffffff",
+                "on-error": "#ffffff",
+                "on-secondary-fixed-variant": "#5a00c6",
+                "error-container": "#ffdad6",
+                "secondary-container": "#8a4cfc",
+                "on-background": "#191c1e",
+                "surface-container-highest": "#e0e3e5",
+                "outline": "#707881",
+                "surface-container-high": "#e6e8ea",
+                "on-secondary-container": "#fffbff",
+                "primary-fixed-dim": "#93ccff",
+                "on-tertiary": "#ffffff",
+                "surface-container": "#eceef0",
+                "primary-container": "#007bb9",
+                "on-tertiary-fixed": "#002114",
+                "background": "#f7f9fb",
+                "on-surface-variant": "#3f4850",
+                "inverse-on-surface": "#eff1f3",
+                "on-primary": "#ffffff",
+                "secondary": "#712ae2",
+                "outline-variant": "#bfc7d2",
+                "tertiary": "#006948",
+                "on-surface": "#191c1e",
+                "surface": "#f7f9fb",
+                "tertiary-fixed": "#85f8c4",
+                "tertiary-container": "#00855d",
+                "primary-fixed": "#cce5ff",
+                "on-secondary": "#ffffff",
+                "surface-variant": "#e0e3e5",
+                "surface-dim": "#d8dadc",
+                "on-primary-container": "#fdfcff",
+                "error": "#ba1a1a",
+                "surface-tint": "#006398",
+                "primary": "#006194",
+                "on-secondary-fixed": "#25005a",
+                "secondary-fixed": "#eaddff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "lg": "24px",
+                "base": "4px",
+                "3xl": "64px",
+                "xl": "32px",
+                "md": "16px",
+                "xs": "8px",
+                "sm": "12px",
+                "2xl": "48px"
+            },
+            "fontFamily": {
+                "body-lg": ["Inter"],
+                "label-caps": ["Geist"],
+                "headline-lg": ["Geist"],
+                "title-md": ["Geist"],
+                "headline-lg-mobile": ["Geist"],
+                "body-sm": ["Inter"],
+                "display-lg": ["Geist"]
+            },
+            "fontSize": {
+                "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        body {
+            background-color: #f7f9fb;
+            background-image: radial-gradient(at 0% 0%, rgba(0, 97, 148, 0.03) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(113, 42, 226, 0.03) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e0e3e5;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-on-surface antialiased custom-scrollbar">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<h1 class="font-display-lg text-display-lg-mobile font-bold text-primary">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 p-0.5">
+<img class="w-full h-full rounded-full object-cover" data-alt="Close up professional portrait of a smiling middle-aged male teacher with short brown hair and glasses, wearing a light blue oxford shirt. The background is a soft-focus modern classroom with plants and bookshelves, bathed in warm, bright morning sunlight. The aesthetic is crisp, premium, and welcoming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYmEooxbeUMSpd3FJcWzawRPd8n8oK1GkHlhDiWnnlhNMmc7NvvwuiR4RzfOgZCKhGxbvxz75wAZne5mApcgrO-nwoMV_VUIdCoZq7nYCtuPx1wxxWYymcBulezZiSTNl_PmtVjVbvJepOA6s-xKi8VPaGwJzcp8CeNmyjghDw8AyzID8ytIklBw_llZqGgTTxyZSuOMueRsLnIW1KWE-msbzJXJcxsDFfyC0Sg35dv2pZRBNl0zBODPCkrcExKXzjFX3Gm_L8hGo"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-3xl pb-3xl px-md md:px-xl max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mt-lg mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Dashboard</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-base">My Groups</h2>
+<p class="text-on-surface-variant font-body-sm mt-xs">Manage your current academic cohorts and groups.</p>
+</div>
+<div class="hidden md:flex items-center gap-sm">
+<button class="flex items-center gap-xs px-lg py-sm bg-primary text-on-primary rounded-lg font-title-md text-body-lg hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+                    Create New Group
+                </button>
+</div>
+</section>
+<!-- Search and Filter Bar -->
+<div class="glass-card rounded-xl p-md mb-lg flex flex-col sm:flex-row gap-md items-center border border-outline-variant/20">
+<div class="relative w-full sm:flex-1">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-md">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/20 text-body-sm" placeholder="Search by name or subject..." type="text"/>
+</div>
+<div class="flex gap-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-xs px-md py-sm border border-outline-variant/30 rounded-lg text-body-sm font-medium hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-md">filter_list</span>
+                    Filter
+                </button>
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-xs px-md py-sm border border-outline-variant/30 rounded-lg text-body-sm font-medium hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-md">sort</span>
+                    Sort
+                </button>
+</div>
+</div>
+<!-- Groups Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Group Card 1: Physics 101 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col group">
+<div class="h-32 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract cinematic 3D render of floating crystalline structures representing physics concepts like prisms and refractive light. The color palette is composed of cool sky blues and deep indigos with subtle glowing neon accents. The lighting is soft and atmospheric, suggesting a futuristic laboratory environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBxc3M7c8xOvyFPstZNPPFyhPz2XCwPDSkZDqLH9FCPf2Uwalg8MtnOSSGgQv1hgEBdI_EDHfsQFDAZD6_Yw-2FuSfUE8T8W_f2K-pV6qKKuNO-js2iADeSIiKJzgttBEutW0BGOM5TGZGHnczFHoNzu0EjqnlB3SOpaws2D4NFHmHH9OGWMLqPexgaxIU4hoaT3bW8NL-CmwODS4VQgQaRdXgpmBfOrKfk-PxZS1nmndHFFx6y1815qotQ1XQUrmW8fnDwvt9XpBM')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<span class="px-xs py-[2px] bg-primary-container text-on-primary-container text-[10px] font-bold rounded uppercase tracking-wider">Active</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface">Physics 101</h3>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm mt-xs">
+<span class="material-symbols-outlined text-sm">group</span>
+<span>28 Students</span>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Close up face of a diverse teenage student with dark curly hair and a friendly expression, high-end photography, bright clean lighting, minimalist school background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_QwP3Gr_kzQ9D_RXouNXg6pCnPh3tl0h5C0ZBL1GTh_dP_X7pRg6Ry84Aj-wJu_sCxoY_A4ut4pYzK2y8wrXlQ61XSuh7cTyLJVr2x1Y-19PMMLh9Gk3Ph86lMExSOKmYm4vWB0vKV82p9TEk_V4FHOybsvs-WLIJm2yzt1i85zb24_-zdXopR5GbvqEMeBDQZX5ntkLnMinozois7sn_p2SvBx7DH9Zovsoi_QopNB8v3to-nLR40IGjGiOQmk4rgSfN4BCt7jY"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Close up face of a diverse teenage student with a hijab and kind eyes, high-end photography, bright clean lighting, minimalist school background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkoy2sEWDLJ6OcZv_SpvHgB8lqr6kzNmps_QsueSmd3KJawHYE4WLtPefqmQjjw3PF-SsIteXduXlaHq7eq7gTQgh6NO--hnQGpkNHT5x-uPXsuopThBK-SBJoVXXpBYCdSam4w2B8agbAeCYyxfVPQ6HuUAsVc1Q_-bXRJXmI3ggnWY3ruwkD9ZpfOtNcOzxhHNIb7C_qtgrJFqPOMWwYdemUxB7DwrG-4YoJ1esdPAqTVqDzaYqNc5K4J9u6JeNuShobzUn2eNM"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Close up face of a young male student with blonde hair and a thoughtful look, high-end photography, bright clean lighting, minimalist school background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzF02FJLXXjfUIl3V8pTUq-9EXO-BVeMm1XSGvghvx7xShoB1v3R9HGWd6W6rmQkwy2Efqyiihwz2vbs0i6XY5GFjg5fZGemsGJOFhuufR0y-tNI9ujZlmLV6QCuUZqn2CbQD3MdpijLxNoOlDUQ7mstOTGnL1AP1JGVGblTXV3lCIWVsxPqhqzsJ9cs7Na5Zhs6_v42IvdAjMYNsPJnmUsfK-fL_n1ZWnzVSs1Lic_fYfRcfkVFFc3J-VGiiyFwgKHZPT3gqhppo"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+25</div>
+</div>
+<button class="text-primary font-bold text-body-sm hover:underline active:scale-95 transition-all">View Details</button>
+</div>
+</div>
+</div>
+<!-- Group Card 2: Advanced Literature -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col group">
+<div class="h-32 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Artistic macro photography of old leather-bound books and ink quills on a clean white marble surface. The lighting is bright and ethereal with golden sunbeams filtering through a window, creating a serene and intellectual atmosphere. The colors are warm browns, soft creams, and hints of royal purple." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_L5QqL0jv7iDugVU2uWIq42CirEnk1o41NeKAHb4CA-KcgzZdIBL8xJTJMPPzgLVKgNrU3A3PMaltEoWMXizfpB5jgSffxpOvCNJaSH1CWkh88xz4T8L0e2f9MI1dMoRrM0rk4umrLbW6O9bi1Rh2Mnzi8hNDwQOEiJLPk5nib42LlhGON1GOaE4shy4w_RXeS6a0NaXjAVwEr9UsTkOjazr4gWWs0Ds2li-6rAr3B3tTv951eEJqCSzybYKdyxEALb0MFzcruf8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<span class="px-xs py-[2px] bg-tertiary-container text-on-tertiary-container text-[10px] font-bold rounded uppercase tracking-wider">Advanced</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface">Advanced Literature</h3>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm mt-xs">
+<span class="material-symbols-outlined text-sm">group</span>
+<span>18 Students</span>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Close up face of a smiling teenage girl with glasses and red hair, cinematic lighting, modern educational setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgxsz6Jg4lB_ONTmI-JG53_g0BHcms3AB-LgL8oVZxR63yPkFeubXDl-l_qgeYzm3r7Z9Iay3vesspF6n8RfCcsR3SZaEuuviwUm1g0BgSKA0h_d8TMTFIClQ1s9nAlwhr21ODJcN8AN0GgXtQozohLjExOEClEBSjMg5ApbmvKq5T1AKmBdiT0EPQm_y0E4iKG08pvuzgWJfz-4Gr5L5P9iOwu6mYj2sQ_murwKfcMaOTm-kqJpqNvIyO0yCWDaPqEh5YnXW_i6Y"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Close up face of a focused young man with dark skin and short hair, cinematic lighting, modern educational setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiAS1DZwCbfZ4DDFkVx9AYz0VyqSHkw9qLGKbgv6q5gscXg63f8YNXIVS94B2I4zr5Td3QSAcGbrUvBO1QO6XMmU8H6YVD8gzNRq4SWxcFRKCSxxf0bPaSLqdnqHQ93s2x41_M-Yw4Ib7f4XyjIFrkRsWucmIhx3--lHZnTaNQ3a4JkjC0Gqv3CsNrUN0pyK_c3wJ-avfMl_iKIe7UoBrYuDMyrl0pM0_zPtPoatEsm1anrsbsFHQ-6HlaWOzSX0MS__pRPlRqmb8"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+16</div>
+</div>
+<button class="text-primary font-bold text-body-sm hover:underline active:scale-95 transition-all">View Details</button>
+</div>
+</div>
+</div>
+<!-- Group Card 3: Macroeconomics B -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col group">
+<div class="h-32 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist 3D rendering of rising stock market charts and glowing abstract data points against a soft light-gray background. The design is sleek and professional, using vibrant emerald greens and sky blues for data visualization. The aesthetic is corporate yet modern, embodying financial growth." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBs-LtMWFj9XcS9UpkQLyzLv9j2tElD0dk5gi2wlEX0ExtddZz6qM3c0AWHRt7LbSq_F0j_0Ds0VH9DKiEl9nv2EbiyJhnzxi8wsyXqPjgctoB6OetOPHorpnhkEjLM8NGxHHEbdDF6QTPUo7VT-UGOIfNxhtkxfwXWANlb9Bjw0vOtsg9WWnDPqBdMPchYvkLNnXsZQsiuZFoMWZl7-8In2PcyBiqZ_-tuTWc6fyt8V0Y4LgQy3G5JQFWjxiPd1lkT9P3DRtmmGFk')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<span class="px-xs py-[2px] bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase tracking-wider">Term 2</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface">Macroeconomics B</h3>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm mt-xs">
+<span class="material-symbols-outlined text-sm">group</span>
+<span>32 Students</span>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Portrait of a diverse student in a bright studio, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUjHz7zGbBMsTiNvszTJTb-vas0YN_xMPPGx34GE7qyAAIKrhtdReuKrQMh88DjJktkdmlweCfMe_9tsiOSh5RhpdIpGVT3YVV-zj0ygzSTLMrb-423N8fsLBLlNAbJolX3M4XQ4W92pifH-uR0Blt6UjAyxYCg216ujoMCM4-_YXaOWwbZ8_JQF0VWeoqCB2NnjrvJTznlu1Iiy3fFDGsAek_BgfnsZbSxEJ2sJdWEaa1ezUGPCb7c9ZSOt81-s9SWNQsRFu7eIA"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Portrait of a diverse student in a bright studio, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvJ1GV5Q6ZnTRmUtb6PefKTFZiObwMZHBLjvzClT6PkUy858LYqQj1pRFlPMT8d-Q7wVBf8fty497tBWWRqtfWkaO65fcaA076uFL8zZsjH0_sW6D8bhyzHPHuVFGVt1NfFAy737mpVS35VmnvLVAl3shbjs9h36YPhIMlA2poTVbIwyFtmLuxK2DvPc-hDi6avKEwNtCKXGYsBJAtD7W2uB4zdYgOL_Xp99y37J33P53_yytT_KaznbrAN6-_yL4kAGlUcPEzI00"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Portrait of a diverse student in a bright studio, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0kwK7GwbdKXZqm9m3jOfZtx2BxOk0mmc6wkWBForBcamkKNBCdoHWwgGogrn4073boa7EYj-eFecAutUUwQTMqAB01J6VQskLiSs0h9L4213okp4GSTS8oCljARyAfMJTWSmwQcBgEolQ0Kvw3mlPml8i0O8KSRFX2QiRJHFDDvjluK1wDD6fYAAw6xgSVDMy4QZ_kQvMnBM8gp9W0JQwdLG4LLupT5EMZ23DTO3gSI6rSU8055YuXwTwkfR0UUnzKvGySDwNcBs"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+29</div>
+</div>
+<button class="text-primary font-bold text-body-sm hover:underline active:scale-95 transition-all">View Details</button>
+</div>
+</div>
+</div>
+<!-- Group Card 4: Modern History -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col group">
+<div class="h-32 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Sophisticated flat-lay of vintage compasses, old maps with sepia tones, and modern architectural sketches. The composition is balanced and elegant, featuring a professional light-mode lighting setup. The color palette includes aged paper yellows, deep ocean blues, and charcoal grays." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZq7TSb4fo9GTrxLT71mjCK0gG83UfUPJA1ReAsBwYBMmvbISTB97MVKq8DD_FK3nrlKmh01U-AkAeItMopRZ9ispE5rNKXbTe4Oc4EBP05z9E7vd2Cjl3pEdgXAHjrcBnhXWkq8XeBbRtHAY9q3hCjsO3__2eoBz3o0BY5H4K3KmRpm9D3gKo0-z1vSnO1c0NhT0ALMelwCtoWVCfBW2e5L-G347QQvgZbBW0R0KSKfn6tD8V02heOP5vgx9eqSO-w1pSfc1hfS4')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<span class="px-xs py-[2px] bg-surface-container-highest text-on-surface text-[10px] font-bold rounded uppercase tracking-wider">History Dept</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface">Modern History</h3>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm mt-xs">
+<span class="material-symbols-outlined text-sm">group</span>
+<span>24 Students</span>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Portrait of a diverse student in a bright studio, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz2KrUd43ikWlz9lBSZ0mfHt_THNF-EWfi6rWY7EU8wlE4XqWPqL8Tqodh4HOpTKiKZYAkPI_y0UmSdihJkQ6zz9sITIve_CsV7HZ8oCc6zlIgNlLi-1rw7-1Vtnoo4F5fiB03aGzgEMvgnixwCBmaXsQYUhbrUECCVXllcnkFoDHBz4Guf47SXtbDa-Uy_LIPnGSrYq2AwRoxG4v651QwTX5dp2YlvIS8OC3qwXe0NhXEyxDY1rk6qRT5T_JrC0mD9jFpWB0sAlo"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Portrait of a diverse student in a bright studio, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANRelCz7y1gEH2rnYRBDbmDN54jEuDzASv0xv0rmaOdxFtpGR6swMJhSJn56UTbDmS23BdVHLV6nYIXJU23bzSIwUfxrMjGvS7hsMoLklazC6G3SxzN2g6ZlVcj44L-8bS7WMhItS2vExQKmiM60QYiSr_EWo3GbwYgMQtNye-c4-QV4qdj3zUCkvVk7Heudg7XsE2FTmP_ZhNiAEKHLwdTwY1DB_WOuls4nBx4T-oDmaPUJTceDnhfdA5vdaHTxZfTS21crnnkSc"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+22</div>
+</div>
+<button class="text-primary font-bold text-body-sm hover:underline active:scale-95 transition-all">View Details</button>
+</div>
+</div>
+</div>
+<!-- Create New Card (Interactive Empty State) -->
+<button class="border-2 border-dashed border-outline-variant/40 rounded-xl p-lg flex flex-col items-center justify-center gap-sm bg-surface-container-low/30 hover:bg-surface-container-low hover:border-primary/40 transition-all group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-4xl">group_add</span>
+</div>
+<div class="text-center">
+<p class="font-title-md text-title-md text-on-surface">Add New Group</p>
+<p class="text-on-surface-variant font-body-sm mt-xs">Create a new class roster</p>
+</div>
+</button>
+</div>
+</main>
+<!-- Floating Action Button (Mobile Only) -->
+<button class="md:hidden fixed right-lg bottom-24 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center z-50 active:scale-90 transition-all">
+<span class="material-symbols-outlined !text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all cursor-pointer active:scale-90 duration-150">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-base">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all cursor-pointer active:scale-90 duration-150">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-base">Calendar</span>
+</div>
+<!-- Active Tab: Community / Groups -->
+<div class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-caps text-label-caps mt-base">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all cursor-pointer active:scale-90 duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-base">Profile</span>
+</div>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed top-20 right-0 -z-10 opacity-20 pointer-events-none">
+<svg fill="none" height="400" viewbox="0 0 400 400" width="400" xmlns="http://www.w3.org/2000/svg">
+<circle cx="200" cy="200" r="150" stroke="url(#paint0_linear)" stroke-width="2"></circle>
+<circle cx="200" cy="200" r="100" stroke="url(#paint1_linear)" stroke-width="1"></circle>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="paint0_linear" x1="50" x2="350" y1="50" y2="350">
+<stop stop-color="#006194"></stop>
+<stop offset="1" stop-color="#712ae2"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="paint1_linear" x1="100" x2="300" y1="100" y2="300">
+<stop stop-color="#712ae2"></stop>
+<stop offset="1" stop-color="#006194"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'translateY(-4px) scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body></html>

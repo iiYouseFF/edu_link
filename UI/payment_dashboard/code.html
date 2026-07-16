@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduLink | Teacher Payment Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "outline": "#707881",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#001d31",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#fdfcff",
+                        "secondary-fixed": "#eaddff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary-container": "#00855d",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary-fixed-variant": "#004b73",
+                        "primary": "#006194",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary-fixed": "#25005a",
+                        "primary-fixed": "#cce5ff",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-tint": "#006398",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#8a4cfc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc7d2",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#3f4850",
+                        "surface-dim": "#d8dadc",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "tertiary": "#006948"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8fafc;
+            color: #191c1e;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-body-lg">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/50 dark:bg-inverse-surface/50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly educator in a bright, modern office setting. The lighting is soft and natural, emphasizing a high-performance and premium atmosphere. The style is ultra-clean with a subtle depth of field that keeps the focus on the subject while hinting at a futuristic educational workspace in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcwkf6eKxUzD-f9B_bp_vqYiZWvUcrDSnlyULfaAGBxNxygwj0LQrG7TALg_Hs4wyOlO860gWPPCEKZ_hop6_XJ1OB5WMmxnqrgLippIrNhmxZy7jIo7SteyK6RVMgnmAn9ZEqzMo5zbywjb6fe3drBxCErkXXABPGU6XSXq7Wr_RrtFhDS0zhqlRhfDOtktcMK4qWETm83_5GYLdLN5ETDcBaB5wQGyDCfA4Dng_Vum-sHfmFxuPHn55eoteYCMOV5S1PYLepp4Y"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary">EduLink</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">notifications</button>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">settings</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-7xl mx-auto space-y-8">
+<!-- Welcome Header -->
+<section class="space-y-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Payment Dashboard</h1>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Overview of your academic earnings and student balances.</p>
+</section>
+<!-- Bento Grid: Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Earnings -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+<div class="z-10">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Total Earnings</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">$12,450</span>
+<span class="text-tertiary font-body-sm text-body-sm">+12%</span>
+</div>
+</div>
+<div class="mt-4 z-10">
+<span class="text-on-surface-variant font-body-sm text-body-sm italic">Updated 2h ago</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px] text-primary">payments</span>
+</div>
+</div>
+<!-- Pending Payments -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Pending Approval</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">$1,820</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-high"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-highest"></div>
+</div>
+<span class="text-on-surface-variant font-body-sm text-body-sm">From 8 students</span>
+</div>
+</div>
+<!-- Next Payout -->
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.04)] bg-primary-container/5 border-primary/10">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider">Next Payout</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-headline-lg text-headline-lg text-primary">Oct 15, 2023</span>
+</div>
+</div>
+<div class="mt-4">
+<button class="w-full bg-primary text-white py-2 rounded-lg font-label-caps text-label-caps hover:opacity-90 transition-opacity active:scale-[0.98]">VIEW PAYOUT DETAILS</button>
+</div>
+</div>
+</div>
+<!-- Charts and Outstanding Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Revenue Chart -->
+<div class="lg:col-span-2 glass-card rounded-xl p-lg shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="font-title-md text-title-md">Revenue Analysis</h3>
+<select class="bg-surface-container-low border-none rounded-lg text-body-sm font-body-sm focus:ring-primary/20">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2">
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/20 w-full rounded-t-lg chart-bar" style="height: 45%;"></div>
+<span class="font-label-caps text-label-caps text-outline">MAY</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/40 w-full rounded-t-lg chart-bar" style="height: 60%;"></div>
+<span class="font-label-caps text-label-caps text-outline">JUN</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/30 w-full rounded-t-lg chart-bar" style="height: 55%;"></div>
+<span class="font-label-caps text-label-caps text-outline">JUL</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/70 w-full rounded-t-lg chart-bar" style="height: 85%;"></div>
+<span class="font-label-caps text-label-caps text-outline">AUG</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary w-full rounded-t-lg chart-bar" style="height: 100%;"></div>
+<span class="font-label-caps text-label-caps text-outline">SEP</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/60 w-full rounded-t-lg chart-bar" style="height: 70%;"></div>
+<span class="font-label-caps text-label-caps text-outline">OCT</span>
+</div>
+</div>
+</div>
+<!-- Outstanding Balances -->
+<div class="glass-card rounded-xl p-lg shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col">
+<h3 class="font-title-md text-title-md mb-lg">Outstanding Balances</h3>
+<div class="space-y-4 flex-grow">
+<!-- Student Row 1 -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary font-bold">JD</div>
+<div>
+<p class="font-body-lg text-body-lg font-medium">Julianne Doe</p>
+<p class="text-error font-body-sm text-body-sm">15 Days Overdue</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface">$240</span>
+</div>
+<!-- Student Row 2 -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary font-bold">MK</div>
+<div>
+<p class="font-body-lg text-body-lg font-medium">Marcus Knight</p>
+<p class="text-outline font-body-sm text-body-sm">3 Days Overdue</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface">$180</span>
+</div>
+<!-- Student Row 3 -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary font-bold">LL</div>
+<div>
+<p class="font-body-lg text-body-lg font-medium">Lydia Lane</p>
+<p class="text-error font-body-sm text-body-sm">32 Days Overdue</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface">$560</span>
+</div>
+</div>
+<button class="mt-lg text-primary font-label-caps text-label-caps flex items-center justify-center gap-2 hover:underline">
+                    SEND ALL REMINDERS <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+<!-- Recent Transactions -->
+<section class="glass-card rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-lg border-b border-outline-variant/20 flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Recent Transactions</h3>
+<button class="text-primary font-label-caps text-label-caps">DOWNLOAD CSV</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-lg py-md font-label-caps text-label-caps text-outline">TRANSACTION ID</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-outline">STUDENT</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-outline">DATE</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-outline">STATUS</th>
+<th class="px-lg py-md font-label-caps text-label-caps text-outline text-right">AMOUNT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-lg font-body-sm text-body-sm text-outline">#TR-89210</td>
+<td class="px-lg py-lg">
+<div class="font-body-lg text-body-lg font-medium">Alice Henderson</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Advanced Calculus</div>
+</td>
+<td class="px-lg py-lg text-on-surface-variant font-body-sm text-body-sm">Oct 12, 2023</td>
+<td class="px-lg py-lg">
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-tertiary text-[12px] font-bold">COMPLETED</span>
+</td>
+<td class="px-lg py-lg text-right font-title-md text-title-md text-primary">$120.00</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-lg font-body-sm text-body-sm text-outline">#TR-89209</td>
+<td class="px-lg py-lg">
+<div class="font-body-lg text-body-lg font-medium">Bob Smith</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Intro to Design</div>
+</td>
+<td class="px-lg py-lg text-on-surface-variant font-body-sm text-body-sm">Oct 11, 2023</td>
+<td class="px-lg py-lg">
+<span class="px-3 py-1 rounded-full bg-secondary/10 text-secondary text-[12px] font-bold">PROCESSING</span>
+</td>
+<td class="px-lg py-lg text-right font-title-md text-title-md text-primary">$85.50</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-lg font-body-sm text-body-sm text-outline">#TR-89208</td>
+<td class="px-lg py-lg">
+<div class="font-body-lg text-body-lg font-medium">Charlie Puth</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Music Theory</div>
+</td>
+<td class="px-lg py-lg text-on-surface-variant font-body-sm text-body-sm">Oct 10, 2023</td>
+<td class="px-lg py-lg">
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-tertiary text-[12px] font-bold">COMPLETED</span>
+</td>
+<td class="px-lg py-lg text-right font-title-md text-title-md text-primary">$200.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md flex justify-center border-t border-outline-variant/10">
+<button class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors">VIEW ALL TRANSACTIONS</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-20 pb-4 px-2">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps">Community</span>
+</a>
+<!-- ACTIVE TAB: Profile/Account logically fits dashboard view -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-container/20 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Chart growth animation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0px';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

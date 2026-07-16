@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Community Post</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface-variant": "#3f4850",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#002114",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "primary-container": "#007bb9",
+                    "tertiary-container": "#00855d",
+                    "surface-tint": "#006398",
+                    "surface-container": "#eceef0",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#93ccff",
+                    "on-primary-fixed": "#001d31",
+                    "background": "#f7f9fb",
+                    "secondary": "#712ae2",
+                    "on-primary-container": "#fdfcff",
+                    "tertiary-fixed": "#85f8c4",
+                    "surface-dim": "#d8dadc",
+                    "outline": "#707881",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed": "#cce5ff",
+                    "tertiary": "#006948",
+                    "surface": "#f7f9fb",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-container": "#f5fff7",
+                    "secondary-container": "#8a4cfc",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-primary": "#93ccff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "base": "4px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "3xl": "64px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "title-md": ["Geist"],
+                    "label-caps": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-body-lg">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high/50 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">TeacherHub</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high/50 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface">share</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A clean, professional portrait of a smiling female educator in a bright, modern studio. The lighting is soft and high-key, emphasizing a friendly and approachable persona. She is wearing a neutral-toned professional blouse against a soft blue backdrop that matches the TeacherHub sky blue brand identity. The overall image has a crisp, high-resolution digital photography aesthetic with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdkcXs3Qg9-gqsiI5rN_G3_htonpEzT8g8zQlbQ-QMdC-8on5c4FI8MjNZxnwn8tLfvcZ-lehvZw9zvSBVRRnERC2n7HgsViAIB0gBZxAzBUBltZ914HMLIrFQvlUV0DW-hypJipxjgdVIfIO4QPfw4eFu7uzUrPacIRUfs4FoZt7ZzXruRikkLlQy_eM0pR1HBlQMEoJTG0LhFFQOTEU7B-XItX1kJRNXnIZiEzTmqFUSe45qBDQcSkd37u1Znhsq9qgFEwfMmvI"/>
+</div>
+</div>
+</header>
+<main class="pt-[72px] pb-[100px] max-w-3xl mx-auto px-md">
+<!-- Main Post Content -->
+<article class="mt-lg">
+<!-- Author Header -->
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A detailed close-up portrait of a male teacher in his late 30s with a kind expression and modern glasses. He is in a brightly lit, contemporary classroom setting with soft bokeh blurring the educational posters in the background. The lighting is natural and vibrant, reflecting a professional yet warm personality. The aesthetic is clean and futuristic, aligned with the TeacherHub brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD99v-czrqRHCDHnN_DVZLY4MTO1MTLkXV8pDaCE1jO-shmysU4J2ZL9g6gkJ_eM-RueK2luMS5cnnOK5l3P0hkShh9aGt0PoJBHGJBkLSnHZ9jCOEuWdqSNW64Lq9QGp34TUXZamRfcuHj0BMm1RryUC0dT76mn_j3HctFmpnxdHbsAvrs2iOTimHnkMLSauEYcejd34iFTGB6oY4WLJxozSe1Od2mVvwD8IqsMzCnEDJYAoFi3yVdsf9u8nxdypRQbb-qgYSjEhk"/>
+</div>
+<div>
+<p class="font-title-md text-on-surface font-bold">Marcus Sterling</p>
+<p class="font-label-caps text-on-surface-variant">Mathematics • 2h ago</p>
+</div>
+</div>
+<button class="px-md py-xs bg-primary text-on-primary rounded-lg font-label-caps hover:opacity-90 active:scale-95 transition-all">Follow</button>
+</div>
+<!-- Post Body -->
+<div class="space-y-md">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">Innovative ways to teach Pythagorean Theorem using Augmented Reality</h2>
+<p class="text-on-surface-variant font-body-lg">
+                    Today I experimented with a new AR toolkit that allows students to visualize 3D geometry in real-time. The engagement levels were off the charts! By projecting the triangles directly onto their desks, they could manipulate the variables and see the relationship between 'a', 'b', and 'c' instantly. 
+                </p>
+<!-- Hero Image -->
+<div class="relative w-full aspect-video rounded-xl overflow-hidden glass-card shadow-sm mt-lg">
+<img class="w-full h-full object-cover" data-alt="A high-tech classroom scene where students are using tablets to view augmented reality geometric shapes floating above their wooden desks. Glowing blue and cyan neon lines form a 3D Pythagorean theorem visualization. The room is filled with bright, natural morning light from large windows. The overall mood is futuristic, educational, and clean, using a palette of white, sky blue, and light gray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD05foxQN735LDfMCuXKTDhAKnZfulkFfRyzW0HyUogy8n4mGfMw2vLIZzjH1JmmELBDtJhie7_NUYa61Q2EKACTce8DmWBJ5OGNFQJFGNllqBQlXQcJ8Fmht-BIzpjzXNoo-ou9sbc1hnAjLekX_E_RzpFSyNRxyCxx-DF_i55a5eefvj8lyvvCNc6hp9bLeIkyREwNFLeikTvdC5Z-5Jo-wdCE8OcGSpAm4ZFcXk1hnxfy1QZmF5_RpjIyhsYH3ddVqMqTZhKFcA"/>
+<div class="absolute bottom-4 right-4 px-sm py-xs bg-black/40 backdrop-blur-md rounded-lg text-white font-label-caps">
+                        AR Sandbox v2.0
+                    </div>
+</div>
+<p class="text-on-surface-variant font-body-lg mt-md">
+                    The most surprising part was how students who usually struggle with abstract concepts were the first to grasp the spatial logic. Has anyone else tried integrating AR in their STEM curriculum? I'd love to hear your thoughts on hardware limitations.
+                </p>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-xs mt-lg pb-xl border-b border-outline-variant/20">
+<span class="px-sm py-1 bg-surface-container-high/50 text-primary font-label-caps rounded-full border border-outline-variant/30">#STEM</span>
+<span class="px-sm py-1 bg-surface-container-high/50 text-primary font-label-caps rounded-full border border-outline-variant/30">#EdTech</span>
+<span class="px-sm py-1 bg-surface-container-high/50 text-primary font-label-caps rounded-full border border-outline-variant/30">#MathTeacher</span>
+</div>
+</article>
+<!-- Comments Section -->
+<section class="mt-xl">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-title-md text-on-surface font-bold">Comments (24)</h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="font-label-caps">Sort by: Best</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<!-- Comment List (Nested Pattern) -->
+<div class="space-y-lg">
+<!-- Comment 1 -->
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-secondary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A profile photo of a female science teacher with bright energy, wearing a white lab coat in a clean, modern laboratory. She has a professional and enthusiastic look. The lighting is clinical yet warm, with subtle cyan accents from laboratory glassware in the background. High-quality digital portrait with a soft-focus background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI1qj7LhOEel7GIIFUPK8fxBYkE1Glsz2s-gKvyG2y5H84Do7fsd9Lw838JSfYXiUmEtCGl5tQZRdNoeiyrPkl0FLASpqd4KDZQ0REyNR9T18VT6XOD8nOOzF1bG2WTtdVhtCB0O9sg2226OYYOS-ZNn671hz7P-LQtVOccJi95Iddo54EAroPbowt6tJoG6faia83N4H9Nm6YcV7Okx9bI7VTI5j13ClBrVWhdcQSOtMPO7x5IkR6rrn8LifW-lU88ww293dhDo8"/>
+</div>
+<div class="flex-1">
+<div class="glass-card p-md rounded-xl rounded-tl-none">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-primary">Dr. Elena Rossi</span>
+<span class="font-label-caps text-on-surface-variant/60">1h ago</span>
+</div>
+<p class="text-on-surface-variant font-body-sm">This is exactly what the district needs. I tried something similar for molecular structures last semester. The depth perception really helps with spatial understanding.</p>
+</div>
+<div class="flex items-center gap-md mt-xs ml-sm text-on-surface-variant font-label-caps">
+<button class="flex items-center gap-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">thumb_up</span> 12</button>
+<button class="hover:text-primary transition-colors">Reply</button>
+</div>
+<!-- Nested Comment -->
+<div class="mt-lg flex gap-md pl-md border-l-2 border-outline-variant/20">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-tertiary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young male educator, looking curious and engaged. He is wearing a modern casual sweater and is in a creative office space with minimalist wooden furniture and green plants. Soft, diffused indoor lighting. The style is professional and clean, matching the TeacherHub minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpDCFjPVgLbSu1NYKDweeO1D9L8Ymv8w3vHPnqhyH8uOO6IqXbicnchj-XPUPuTr2skHqesp94KAgC56wJ1DCQNssjkout_M2_my1KkINHwcNp-syfRQ08s9qk8h3n4ye1Uu_WQaRgHuRkz7F1XoywIfRYp9nCI4wptZHWEvdPxRNLZqL64zOwcrplxW2VoMXOciZypOr4hKQhW-NX3DlFf27POyjP88nL6CrxZFobm8QZIghj9swFFIWE23wbtsXCz2-KR5LR6cY"/>
+</div>
+<div class="flex-1">
+<div class="glass-card p-md rounded-xl rounded-tl-none">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-primary">Jamie Cho</span>
+<span class="font-label-caps text-on-surface-variant/60">45m ago</span>
+</div>
+<p class="text-on-surface-variant font-body-sm">@Dr. Elena Rossi which specific app did you use? I'm worried about the battery drain on older iPads.</p>
+</div>
+<div class="flex items-center gap-md mt-xs ml-sm text-on-surface-variant font-label-caps">
+<button class="flex items-center gap-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">thumb_up</span> 3</button>
+<button class="hover:text-primary transition-colors">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Comment 2 -->
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A mature female teacher with a warm, encouraging smile, sitting in a library full of books. She is wearing a colorful scarf that adds a touch of personality to her professional attire. The library has warm, golden lighting creating a cozy and intellectual atmosphere. Clean lines and high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgQZZck3qe35t6u8-nmOpK1U2mia0WwUsRXWCbwBBNI5pMGPlQeqfXy0qFiPOk-eFHlCWfhpfr5I1UkQ-LzeuqY17L1kJsKx4WR-umC88R2qd39Vu3Xg6Pe8D5sOCk9H8ZLCTVdjCwRAaCVYLJVmOKfAyE27zxrwIi4MLsgD2oKDI8Jnr406GzWjT_d5By8Ls-tizBtO3DmelnQcl0nQeoagbalFq3lO-Nz7THh7Epd4hhX554zQmKBk0PkoBCBQn0dJhiq5z3IOE"/>
+</div>
+<div class="flex-1">
+<div class="glass-card p-md rounded-xl rounded-tl-none">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-primary">Sarah Miller</span>
+<span class="font-label-caps text-on-surface-variant/60">2h ago</span>
+</div>
+<p class="text-on-surface-variant font-body-sm">I've been advocating for this in our department meetings! It's great to see a real-world application that works.</p>
+</div>
+<div class="flex items-center gap-md mt-xs ml-sm text-on-surface-variant font-label-caps">
+<button class="flex items-center gap-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">thumb_up</span> 8</button>
+<button class="hover:text-primary transition-colors">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Interactive Engagement Bar (Sticky Bottom) -->
+<div class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] px-lg py-sm pb-safe">
+<div class="max-w-3xl mx-auto flex items-center justify-between gap-md">
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-low border-none rounded-full px-lg py-sm font-body-sm focus:ring-2 focus:ring-primary transition-all" placeholder="Add a comment..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<div class="flex items-center gap-lg">
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-caps text-[10px]">124</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-caps text-[10px]">Save</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Hidden Bottom Nav (Only for top-level, suppressed here for Post Detail per mandate) -->
+<!-- The prompt asks for a Post Detail screen, which is a sub-page with a "Back" action. 
+         Therefore, the BottomNavBar is suppressed to prioritize content focused journey. -->
+<script>
+        // Micro-interactions for engagement buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon && icon.innerText === 'favorite') {
+                    this.classList.toggle('text-error');
+                    icon.style.fontVariationSettings = this.classList.contains('text-error') ? "'FILL' 1" : "'FILL' 0";
+                }
+                if (icon && icon.innerText === 'bookmark') {
+                    this.classList.toggle('text-primary');
+                    icon.style.fontVariationSettings = this.classList.contains('text-primary') ? "'FILL' 1" : "'FILL' 0";
+                }
+            });
+        });
+    </script>
+</body></html>

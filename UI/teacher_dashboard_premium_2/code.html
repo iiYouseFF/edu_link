@@ -1,0 +1,173 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TeacherHub - Professional Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#8a4cfc",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#712ae2",
+                        "on-surface-variant": "#3f4850",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#006398",
+                        "primary-fixed": "#cce5ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc7d2",
+                        "tertiary-container": "#00855d",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "primary": "#006194",
+                        "primary-container": "#007bb9",
+                        "surface": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Geist"],
+                        "label-caps": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-dot::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #006194;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="font-body-lg text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm h-16">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a university professor in his late 40s, wearing a modern navy blazer and glasses. The lighting is soft and directional, typical of a high-end educational platform profile. The background is a clean, blurred academic office with minimalist white bookshelves and subtle sky blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_SvboQ1td7Df0Nx7jzYJffUlBxVgEH3fKkZOQffQp8jPGY_vaiGDEEeTRic2-5qyHrKraZ9F6hpnsez0fAHXeJB18KNQdq7ON3IrA9WIZCvhfTA1J3MDWXQfha_RqnaGorEfyrCxO3ReqV7BMenCXwAcYP0y__vWzgiRyv61AhUF5aacKkU2bdc0VCEJc2kDPo-mFf0I75tpJdLHi5oM7iHDGSq65C4AlVCzPHaA3HSXZE8qRaEOR8Qk_xgHvcRBNYmiiXuHlFk4">
+</div>
+<div class="h-8">https://lh3.googleusercontent.com/aida-public/AB6AXuATqdxXIs1gCWioUCpN162wTfb421SOmNF0A_D4BRWQxk8iAZHgSNG1DuiqQqRWh4qIAaLkS-VRrNAzCXf1YuYJu6yzzn6xNRyx4BDrqZnV7fKUHa70GEyMfIqCaZP41zPwUmrG9YMO_2pGur_v-kvvvzVZLucqbQVCLuVASxJpdZBQeaAuEvWXcEwAWzSNanC1l3bjZE3nvreAVEMEj1ohVeyQ9qv5DXNshpkPFT6Pq38TyrAFXqjxdY_mVrnSB1noM0KgEOW7RW0</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-md md:px-xl max-w-7xl mx-auto">
+<!-- Welcome Header -->
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Good Morning, Professor</h2>
+<p class="font-body-lg text-on-surface-variant opacity-70">Here's what's happening with your classes today.</p>
+</div>
+<!-- Stat Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+<!-- Active Students -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between h-40 group hover:translate-y-[-2px] transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="groups">groups</span>
+</div>
+<span class="font-label-caps text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        12%
+                    </span>
+</div>
+<div>
+<div class="font-display-lg text-[32px] font-bold text-on-surface">48</div>
+<div class="font-label-caps text-on-surface-variant uppercase tracking-widest text-[10px]">Active Students</div>
+</div>
+</div>
+<!-- Pending Payments -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between h-40 group hover:translate-y-[-2px] transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="payments">payments</span>
+</div>
+<span class="font-label-caps text-on-surface-variant opacity-60">Pending</span>
+</div>
+<div>
+<div class="font-display-lg text-[32px] font-bold text-on-surface">$1,240</div>
+<div class="font-label-caps text-on-surface-variant uppercase tracking-widest text-[10px]">Expected Revenue</div>
+</div>
+</div>
+<!-- Upcoming Classes -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between h-40 group hover:translate-y-[-2px] transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-tertiary/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="calendar_today">calendar_today</span>
+</div>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-300"></div>
+</div></div></div></div></main>
+
+</body></html>

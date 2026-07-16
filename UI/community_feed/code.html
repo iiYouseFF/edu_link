@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub Community</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface-variant": "#3f4850",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#002114",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "primary-container": "#007bb9",
+                    "tertiary-container": "#00855d",
+                    "surface-tint": "#006398",
+                    "surface-container": "#eceef0",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#93ccff",
+                    "on-primary-fixed": "#001d31",
+                    "background": "#f7f9fb",
+                    "secondary": "#712ae2",
+                    "on-primary-container": "#fdfcff",
+                    "tertiary-fixed": "#85f8c4",
+                    "surface-dim": "#d8dadc",
+                    "outline": "#707881",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed": "#cce5ff",
+                    "tertiary": "#006948",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#eaddff",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary-fixed-variant": "#004b73",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#bfc7d2",
+                    "inverse-surface": "#2d3133",
+                    "primary": "#006194",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-container": "#f5fff7",
+                    "secondary-container": "#8a4cfc",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-primary": "#93ccff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "base": "4px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "3xl": "64px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "title-md": ["Geist"],
+                    "label-caps": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional, warm portrait of a friendly female educator with a soft-focus background of a modern classroom. The lighting is natural and bright, emphasizing a light-mode aesthetic. The color palette consists of soft blues and whites, consistent with a clean and futuristic design system for a premium educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTyVI5ru6YR3JiNNp6e12sxbknZ_jNkfi5mtHZBP1uHHb9omRlGjZW-582vTXm7wLt9EL4azpF9lYnKcTx_3vSd4FXYXWfDmAdss1FadB4zsF8rbCCqns8oAWG9UH6bgNbBlNlXRsHyF20RAYcAjxoWT4qxHD77fk0_cYW5kZH4_vbFJgDryVxWnyOQ-b7Jnu2e1vVl_-YsFlRnGr_LRzhWMvt68vHeR6AISKma3RcigiRA4AP6FV9ayJ7As66oPDhkXRR92oCs34"/>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">TeacherHub</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-md max-w-2xl mx-auto space-y-lg">
+<!-- Search & Categories Shell -->
+<section class="space-y-md">
+<!-- Search Bar -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-md flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full pl-11 pr-md py-sm bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary/20 shadow-sm transition-all duration-300 font-body-lg placeholder:text-outline-variant" placeholder="Search the community..." type="text"/>
+</div>
+<!-- Categories Horizontal Scroll -->
+<div class="flex overflow-x-auto no-scrollbar gap-sm -mx-md px-md py-base">
+<button class="px-lg py-sm bg-primary text-on-primary rounded-full font-label-caps whitespace-nowrap shadow-md shadow-primary/20 transition-all active:scale-95">
+                    Trending
+                </button>
+<button class="px-lg py-sm bg-surface-container-highest text-on-surface-variant rounded-full font-label-caps whitespace-nowrap hover:bg-surface-container-high transition-all active:scale-95">
+                    Following
+                </button>
+<button class="px-lg py-sm bg-surface-container-highest text-on-surface-variant rounded-full font-label-caps whitespace-nowrap hover:bg-surface-container-high transition-all active:scale-95">
+                    Help Wanted
+                </button>
+<button class="px-lg py-sm bg-surface-container-highest text-on-surface-variant rounded-full font-label-caps whitespace-nowrap hover:bg-surface-container-high transition-all active:scale-95">
+                    Resources
+                </button>
+</div>
+</section>
+<!-- Feed List -->
+<div class="space-y-lg">
+<!-- Post 1 (With Image) -->
+<article class="glass-card border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm transition-transform duration-300 hover:shadow-md">
+<div class="p-md space-y-md">
+<!-- User Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A diverse young male teacher smiling confidently in a futuristic school corridor. Soft lighting highlights his professional attire against a clean, minimalist architectural background. The image has a calm, high-end feel with a blue and white color palette, perfectly matching the ultra-modern clean design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNeq0xmNP2CUH0J9tCTOZbvruaBKUhxHORT5jDH0AiGbW_KCTUOqoLKDVI8vvqY8YXpoymaFx7chkkI1HjGD1_wt4blHEKOmpJiKD8czG-TKtMRKpSruSlXaMcYoLxkpfQPrUITpZTLA4KAvqj_DswSkeMT1e70RIewbIDv-jNnGsl8XBkgI_RRumKQ0lFoyE5hHTSTdAVrxuv4MrzZzFysvsKK2tKubbwDoeGBnBe2TM53khoNU8jdCZqRbjRnDjsgOyhwMScxIs"/>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface font-semibold">David Chen</h3>
+<p class="font-label-caps text-on-surface-variant text-[10px]">12m ago • STEM Academy</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-high rounded-full p-xs">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Post Content -->
+<p class="font-body-lg text-on-surface-variant">
+                        Just finished our first module on Quantum Mechanics for 10th graders! The level of engagement was incredible using the new Edulink interactive lab. 🚀
+                    </p>
+<!-- Image Attachment -->
+<div class="rounded-lg overflow-hidden border border-outline-variant/20 aspect-video">
+<img class="w-full h-full object-cover" data-alt="A group of diverse high school students in a futuristic, brightly lit laboratory setting, using large holographic touchscreens to study complex scientific models. The atmosphere is vibrant and collaborative, filled with soft blue and emerald green accents. The visual style is crisp, high-fidelity, and technologically advanced, echoing a digital sanctuary for learning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeRDj-LosmQoTQiFgULAgpkfatoLeu_h1wELg9HeBVppLUHv3YjihmbT-if2clu_B6ofrMjRrlkG6fn7OgynTkp-rsotoQXcCroTntkp7fMvV3NjBr7CDCZRmvz3kYPPzzS_OICz4ISsdICzHKw2A09iulECNZeK1z2pldMYTxMVHjgIkAWWS7lSuDHQndsrLH-cVg2Q-znZBJyKDR8w96s_HpHwAtJLok2v5x2envsPMIBoQ1RO64XWAy-T_KNLeKomgPdHy7au4"/>
+</div>
+<!-- Engagement Stats -->
+<div class="flex items-center justify-between pt-sm border-t border-outline-variant/10">
+<div class="flex items-center gap-lg">
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-active:scale-125 transition-transform">favorite</span>
+<span class="font-label-caps">124</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-caps">18</span>
+</button>
+</div>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Post 2 (Text Only) -->
+<article class="glass-card border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm transition-transform duration-300 hover:shadow-md">
+<div class="p-md space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A portrait of an experienced senior female teacher with grey hair, exuding wisdom and kindness. She is set against a brightly lit home office with a minimalist aesthetic. High-key lighting and a palette of whites and soft teals create a calm, professional atmosphere consistent with the TeacherHub brand's modern and clean vision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr3kirIzSW0xiDs72lnEkmps1tftiuLMhuVSlwSQGavgpXJj0QuP9ur0JriWAYuNT5WSu_xM_GaDNB0CD7yyUJSJhTdbLPNLWKkPfFX_aTsmrGEAM_joP5FzJZO7EeiW1FmBOvU2IdGKiXrU_GedurenqWUBH-nh1z6m7mOO5_LcOxl6Kpv6eQ-vAOnfw7yGCbZaxoXodGXANk9nwP0qRrQPSfVsqJi07y4jRls6rqiM6FWq7vWKPv2Dkrm9tg4txYJ5z2MCBaLvM"/>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface font-semibold">Sarah Jenkins</h3>
+<p class="font-label-caps text-on-surface-variant text-[10px]">1h ago • Literature Department</p>
+</div>
+</div>
+<span class="px-sm py-1 bg-tertiary/10 text-tertiary rounded-full font-label-caps text-[10px]">Resource</span>
+</div>
+<p class="font-body-lg text-on-surface-variant leading-relaxed">
+                        I've uploaded a new syllabus for Contemporary Literature focused on digital-age storytelling. It's in the shared folder if anyone wants to collaborate on the peer review section! 📚✨
+                    </p>
+<div class="flex items-center justify-between pt-sm border-t border-outline-variant/10">
+<div class="flex items-center gap-lg">
+<button class="flex items-center gap-xs text-primary font-medium">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-caps">342</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-caps">56</span>
+</button>
+</div>
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Post 3 (Question Style) -->
+<article class="glass-card border-l-4 border-l-secondary bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm p-md">
+<div class="space-y-sm">
+<div class="flex items-center gap-xs text-secondary mb-xs">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span class="font-label-caps">QUESTION</span>
+</div>
+<h2 class="font-title-md text-on-background font-bold">Best practices for student device management during exams?</h2>
+<p class="font-body-sm text-on-surface-variant">We're struggling with students using unauthorized AI tools during mid-terms. Any specific Edulink lock-down settings you recommend?</p>
+<div class="flex items-center justify-between pt-md">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-primary-fixed"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-tertiary-fixed"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest flex items-center justify-center bg-surface-container-high text-[10px] font-bold">+12</div>
+</div>
+<button class="bg-secondary text-on-secondary px-lg py-xs rounded-lg font-label-caps shadow-sm active:scale-95 transition-all">
+                            Answer
+                        </button>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed right-lg bottom-24 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg shadow-primary/30 flex items-center justify-center z-40 hover:scale-110 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[32px]">edit</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</a>
+<!-- Active Tab: Community -->
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-caps text-label-caps mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction logic for Micro-animations
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.querySelector('.material-symbols-outlined')) {
+                    const icon = this.querySelector('.material-symbols-outlined');
+                    icon.classList.add('scale-125');
+                    setTimeout(() => icon.classList.remove('scale-125'), 200);
+                }
+            });
+        });
+
+        // Search Input Glow Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

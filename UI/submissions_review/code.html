@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeacherHub - Submissions Review</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bfc7d2",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "surface": "#f7f9fb",
+                        "inverse-primary": "#93ccff",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#006194",
+                        "outline": "#707881",
+                        "on-tertiary-fixed": "#002114",
+                        "inverse-surface": "#2d3133",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#3f4850",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#007bb9",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#006948",
+                        "primary-fixed-dim": "#93ccff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-primary-fixed": "#001d31",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#f5fff7",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#eaddff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#fdfcff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#cce5ff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary": "#712ae2",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#006398",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004b73",
+                        "on-secondary-container": "#fffbff",
+                        "secondary-container": "#8a4cfc",
+                        "tertiary-container": "#00855d",
+                        "surface-dim": "#d8dadc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "3xl": "64px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "title-md": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 1);
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .premium-blur {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-surface-dim/80 border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-lg-mobile md:text-display-lg font-bold text-primary dark:text-primary-fixed-dim tracking-tight">TeacherHub</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high/50 transition-colors p-xs rounded-full active:scale-95 duration-200">notifications</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged teacher with a warm smile, wearing modern glasses and a navy blue blazer. The background is a brightly lit, high-end educational environment with soft bokeh effects. The lighting is clean and cinematic, matching a premium light-mode digital sanctuary aesthetic with crisp clarity and professional polish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgYlRCWiN9U1F8w_WQYo2NflgX8bGFF7-0KS0_SM2JxNjV1oeX-I4SA7pbaANWBJ22mrjcpyHaeUKKcZMeWCemrdx87YMjJykoQRaljk91W3UI2xZL63SaCWmNmDH0MWOHp5U8eLPwoio_X9WDANygxPe5y6xGxawDuNwx-NATlIILVis_eB2VrKz7TDCHaWl2_1d3rW-zTWPXbxVohoKKj3Bsc71pSar8SjyrlFy8v945g09w4IlDMa3T0NUO-YM24aBQ-qOGoxE"/>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="pt-24 px-md md:px-xl max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant mb-base">
+<span class="font-label-caps text-label-caps uppercase">Assignments</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-label-caps text-label-caps uppercase text-primary">Advanced Calculus - Week 4</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background tracking-tight">Submissions Review</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">24 of 30 students have submitted their work.</p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative flex-grow md:w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search students..." type="text"/>
+</div>
+<button class="bg-surface-container-lowest border border-outline-variant/50 p-sm rounded-xl hover:bg-surface-container-high/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</section>
+<!-- Bento Submission Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg mb-2xl">
+<!-- Submission Card: Needs Grading -->
+<div class="glass-card rounded-xl p-lg group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A close-up portrait of a teenage student with curly dark hair and bright eyes, smiling subtly. The portrait is set in a studio with soft, diffused high-key lighting, maintaining a clean and modern professional look for a student profile. The colors are natural and vibrant against a subtle grey-blue gradient background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbmYt_VWPGjdzCTeBtRLxYOoNJwezkK5doFqX2cPC_MCm9vJeoEsSzvF8O8IFtBUn0MI5aEWM74P22Tc2bDYlUU8DfCLjFm1nnIpclM_7LhdES5leoe-YBuNd9nazc7vaIMVBD9Mwxpe3DfppT3-tks-5MaW9J5pslVfOlQPAxqm1XJxbtJl1eKV_fLAwyZOBno4mCDKZRCsFVdnH8jt4wEYpgMe0qUvKA84L-a3bF1JhQ_280JI8pvRe5znDw01vqsk1-p3YPPyo"/>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Alex Rivera</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Submitted 2h ago</p>
+</div>
+</div>
+<span class="bg-secondary-container/10 text-secondary-container font-label-caps text-[10px] px-sm py-xs rounded-full border border-secondary-container/20">NEEDS GRADING</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md mb-md border border-outline-variant/20">
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-body-sm text-body-sm truncate">calculus_hw4_final.pdf</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">comment</span>
+<span class="font-body-sm text-body-sm italic">"Struggled with problem 3..."</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors active:scale-[0.98]">REVIEW SUBMISSION</button>
+</div>
+<!-- Submission Card: Graded -->
+<div class="glass-card rounded-xl p-lg group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a focused student with straight blonde hair and a confident expression. The lighting is bright and airy, typical of a high-end educational platform design. The background is a clean white with soft shadows, creating a minimalist and professional look for a digital gradebook interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjnnx23PMjLa55305HjRzOG1xt_qKzpGSrpbHMQxRjNnZdciRY6wWJSPpbwOrQb-nYB5osG5c-HIzhBnJnxci8-Yir88wb2OClA69CT3MbYF_NT5HppHdrow3XQDwH6lekwfSZ56UqHx3vFaMY3RTXWN-Q3CSN1oo76Y0PayHMkICDn5X22iSP1oEBMGA_P9tfhGThxLrVffcOb6xtuhakHw5WIiuyNNGn7wcDJoO5N3tCNLuJr5pibaG3eDH0WxbhdBqD3C-lgEo"/>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Sarah Chen</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Graded 5h ago</p>
+</div>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary-container font-label-caps text-[10px] px-sm py-xs rounded-full border border-tertiary-container/20 uppercase">Graded</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md mb-md border border-outline-variant/20 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">FINAL GRADE</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">98/100</span>
+</div>
+<div class="w-10 h-10 rounded-full border-4 border-tertiary border-r-outline-variant/20 rotate-45 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary -rotate-45 text-[20px]" data-weight="fill">verified</span>
+</div>
+</div>
+<button class="w-full bg-surface-container-high text-on-surface-variant py-sm rounded-lg font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors active:scale-[0.98]">EDIT GRADE</button>
+</div>
+<!-- Submission Card: Needs Grading (Late) -->
+<div class="glass-card rounded-xl p-lg group border-error/20 hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional student profile picture featuring a young man with glasses and a friendly, intelligent gaze. The setting is a library with soft blurred bookshelves in the distance, bathed in cool natural morning light. The overall aesthetic is calm, scholarly, and digitally refined for a premium educational dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdoPdFw_kfAEkjU8XZPLFxO8djrj-ScU3nOcSzQJMbQS3vYQMWkcHICWITNMJaRiFE-BOj_ZZcObaVD-71p6UA88ZAMbZksYmBhcS8Td9fIaPp3GCOGo973htIrLMIs5JKOfkex56yf2KvsW1NeVL7hoZuagwn7LCC9Jnvhr_j-kH852Setby9NePlP5uikwa_6Wn9DtFwVBvOCVAZxuZqNBqHRsTCWql4CASMSM0T85NnYMgDAXX7ILfnXJv0yCGXR24CbFbGlYc"/>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Jordan Smyth</h3>
+<p class="font-body-sm text-body-sm text-error">Submitted Late (12h)</p>
+</div>
+</div>
+<span class="bg-secondary-container/10 text-secondary-container font-label-caps text-[10px] px-sm py-xs rounded-full border border-secondary-container/20">NEEDS GRADING</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md mb-md border border-outline-variant/20">
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="material-symbols-outlined text-[20px]">link</span>
+<span class="font-body-sm text-body-sm truncate text-primary underline">github.com/jsmyth/calc-hw4</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">"Apologies for the delay, I had technical issues with the compiler..."</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors active:scale-[0.98]">REVIEW SUBMISSION</button>
+</div>
+<!-- Additional Cards to demonstrate layout -->
+<!-- Submission Card: Graded -->
+<div class="glass-card rounded-xl p-lg group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A bright and optimistic portrait of a young woman student with long brown hair, wearing a white sweater. High-key lighting fills the frame, creating a clean and pristine look. The background is minimal and slightly textured, following a high-end, clean futuristic design aesthetic. Perfect for an educational user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuKSH7j3fn1KI3Xm6vfkWgh7qz9CofFFT1gTLGKSKh_fvab5aCP9KfSRWh_W8QmmqXcmQPVL7EnI2CoyhqpPo_s6fYoVcr7GIy2t2t0een5hgxd1WQ4mNCF0Bxf-9ZRHnfOr0IZRpNzWy1NlcaEti-mStzog_aFLhnrSJU3o8zP3qPQAkNPoIkiw3yzGZ0xySQy0dSCw5G6Xv65aAQwUpObPYJ54YSW-ZS2JXt7iN34BAEVzXrRoIJQTguhmx4n8dr8hTk4wSo1oU"/>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Elena Rodriguez</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Graded Yesterday</p>
+</div>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary-container font-label-caps text-[10px] px-sm py-xs rounded-full border border-tertiary-container/20 uppercase">Graded</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md mb-md border border-outline-variant/20 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">FINAL GRADE</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">85/100</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="font-label-caps text-[10px]">Archived</span>
+</div>
+</div>
+<button class="w-full bg-surface-container-high text-on-surface-variant py-sm rounded-lg font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors active:scale-[0.98]">VIEW FEEDBACK</button>
+</div>
+<!-- Submission Card: Missing -->
+<div class="glass-card rounded-xl p-lg opacity-80 group hover:translate-y-[-4px] transition-all duration-300 bg-surface-container-low/30 border-dashed">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-outline-variant/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">person_off</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Marcus Thorne</h3>
+<p class="font-body-sm text-body-sm text-error">Missing Submission</p>
+</div>
+</div>
+<span class="bg-error/10 text-error font-label-caps text-[10px] px-sm py-xs rounded-full border border-error/20">NOT SUBMITTED</span>
+</div>
+<div class="h-[84px] mb-md flex items-center justify-center border border-dashed border-outline-variant/40 rounded-lg">
+<span class="font-label-caps text-label-caps text-on-surface-variant/50 uppercase">No file detected</span>
+</div>
+<button class="w-full bg-outline-variant/20 text-on-surface-variant py-sm rounded-lg font-label-caps text-label-caps hover:bg-outline-variant/30 transition-colors active:scale-[0.98]">SEND REMINDER</button>
+</div>
+<!-- Submission Card: Needs Grading -->
+<div class="glass-card rounded-xl p-lg group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a cheerful student with short dark hair and a creative style, wearing a mustard yellow hoodie. The lighting is warm and natural, suggesting a friendly and approachable personality. The background is a soft-focus modern classroom interior with clean lines and high-end digital displays. Professional and high-contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwhY36FmwWbrJCci0fSbsiJfNhxFo-34IxUS8CUeSziOBWRe4qXoydauvsd3HKN6gDXZ-A9MrNTzQwYnmYqAVDSDgIfPHe790qh9bUsLqRssd8PukHXQYbt9MUFwzHCHbHllFzCOUlaDd2B7CtHLWMaBDEd1befGN69PKfSaCkKXnEtcJkzSHYKL63w4gxjE7gLC6JAkjM1r3wJANMBqPSU1bsZuX0P6UFyD77MLxyzf5cSOiDnOxtQJF3z6YXQVwk2J-l5z5AjhY"/>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Lila Vance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Submitted 1h ago</p>
+</div>
+</div>
+<span class="bg-secondary-container/10 text-secondary-container font-label-caps text-[10px] px-sm py-xs rounded-full border border-secondary-container/20">NEEDS GRADING</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md mb-md border border-outline-variant/20">
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="material-symbols-outlined text-[20px]">image</span>
+<span class="font-body-sm text-body-sm truncate">diagram_hw4_final.png</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">attachment</span>
+<span class="font-body-sm text-body-sm">+ 2 other files</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors active:scale-[0.98]">REVIEW SUBMISSION</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 backdrop-blur-md dark:bg-surface-dim/90 border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-caps text-label-caps mt-1">Reviews</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button Contextual Logic -->
+<button class="fixed right-6 bottom-24 md:bottom-12 bg-primary-container text-on-primary-container p-lg rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95 z-40 flex items-center gap-md group">
+<span class="material-symbols-outlined">publish</span>
+<span class="hidden group-hover:block font-label-caps text-label-caps">POST GRADES</span>
+</button>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(0, 97, 148, 0.3)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'rgba(226, 232, 240, 1)';
+            });
+        });
+    </script>
+</body></html>

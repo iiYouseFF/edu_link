@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edulink | Notification Center</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "tertiary": "#006948",
+                        "primary-fixed": "#cce5ff",
+                        "on-primary-container": "#fdfcff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#25005a",
+                        "on-primary-fixed-variant": "#004b73",
+                        "outline-variant": "#bfc7d2",
+                        "primary-fixed-dim": "#93ccff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#006398",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed": "#002114",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#f5fff7",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#85f8c4",
+                        "tertiary-container": "#00855d",
+                        "on-background": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "primary-container": "#007bb9",
+                        "inverse-primary": "#93ccff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3f4850",
+                        "secondary": "#712ae2",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "secondary-fixed": "#eaddff",
+                        "outline": "#707881",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "secondary-container": "#8a4cfc",
+                        "on-primary-fixed": "#001d31",
+                        "primary": "#006194",
+                        "surface-container": "#eceef0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "2xl": "48px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        .indicator-line {
+            width: 4px;
+            height: 24px;
+            background: #006194;
+            border-radius: 0 4px 4px 0;
+            position: absolute;
+            left: 0;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-lg">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-outline-variant/30 flex items-center justify-between px-md py-sm">
+<div class="flex items-center gap-md">
+<img alt="Edulink Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgJVvh5u-dJxL_NWK8KVkjvvycU6M7Jf0i2bGx2YZ1VdgQWg_3ZkI5Iu4lTskoCy8Ztl2GMLCzDG3FmwGQ86FDEp9V5PhGubHOEForEF6NYxKXu6oTmV8NM2LAr7Z0SUPDQ_9ZJYY3yp8rdSpwT3HTt4W05WiOxlUenJ92IiljoHstSnQV-Fxpam2ySiaK4WldMSD-EgCDXgV0tpuYquFTZZWkqO1Iqm2jCZLasb33bu6JvA3yrCYho95Ru6osgxknLJeiQgC7yMk"/>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-headline-lg font-extrabold text-primary tracking-tight">Notification Center</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-xs rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200 text-on-surface-variant">search</button>
+<div class="relative">
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly educator in a bright, modern school environment. The background features clean glass partitions and soft natural lighting. The educator is smiling, dressed in smart casual attire, reflecting a clean and premium aesthetic in sync with the sky blue and white brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDIpAqGiQbpwHZ-ePSwuGTCvwWYNBn6XZUZMZGFLfXOdcOq_NxNw6KGXXyPgcU0gMGGWIb6_vmRUhQAt8ft9F7d0Bdn-a4seX1tPnTqf3TeTfgxcH0WdfTpzxvJoV2D1vLZ75nTSYI7refO3s-Agnvk1YHVh86DC5U5zcvzooScb1M9sX1rnOp_vLkDM4gBaFpYHyOUV0EdgrIhNh8gTVGUyKlIXUMtF8rujoybmfnPQ0x9A_YLyoUVr1sjF7qNsoW1TWqDotI-rE"/>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary-container border-2 border-surface rounded-full"></span>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 px-md max-w-4xl mx-auto space-y-lg">
+<!-- Filter Tabs -->
+<div class="flex gap-xs overflow-x-auto hide-scrollbar pb-xs">
+<button class="px-md py-xs bg-primary text-on-primary-container rounded-full font-label-caps text-label-caps whitespace-nowrap active:scale-95 transition-all">All Notifications</button>
+<button class="px-md py-xs glass-card text-on-surface-variant hover:bg-surface-container-high/50 rounded-full font-label-caps text-label-caps whitespace-nowrap active:scale-95 transition-all">Assignments</button>
+<button class="px-md py-xs glass-card text-on-surface-variant hover:bg-surface-container-high/50 rounded-full font-label-caps text-label-caps whitespace-nowrap active:scale-95 transition-all">Community</button>
+<button class="px-md py-xs glass-card text-on-surface-variant hover:bg-surface-container-high/50 rounded-full font-label-caps text-label-caps whitespace-nowrap active:scale-95 transition-all">Payments</button>
+<button class="px-md py-xs glass-card text-on-surface-variant hover:bg-surface-container-high/50 rounded-full font-label-caps text-label-caps whitespace-nowrap active:scale-95 transition-all">System</button>
+</div>
+<!-- Notification Feed: Today -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-primary font-bold">Today</h2>
+<button class="text-primary font-label-caps text-label-caps hover:underline">Mark all as read</button>
+</div>
+<!-- Unread: Assignment -->
+<div class="glass-card rounded-xl p-md flex gap-md relative overflow-hidden group hover:shadow-md transition-shadow cursor-pointer">
+<div class="indicator-line top-1/2 -translate-y-1/2"></div>
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-body-lg font-semibold text-on-surface">New Physics Assignment</h3>
+<span class="text-body-sm text-outline font-medium">10:42 AM</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-xs leading-relaxed">Mr. Henderson posted a new assignment: "Quantum Dynamics - Lab Report". Due in 3 days.</p>
+<div class="flex gap-xs mt-sm">
+<span class="px-xs py-1 bg-primary/10 text-primary rounded text-[11px] font-bold tracking-wider">ASSIGNMENT</span>
+<span class="px-xs py-1 bg-tertiary/10 text-tertiary rounded text-[11px] font-bold tracking-wider">URGENT</span>
+</div>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary rounded-full"></div>
+</div>
+</div>
+<!-- Read: Community -->
+<div class="glass-card rounded-xl p-md flex gap-md opacity-80 group hover:shadow-md transition-all cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-body-lg font-semibold text-on-surface">Community Discussion</h3>
+<span class="text-body-sm text-outline font-medium">9:15 AM</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-xs leading-relaxed">Sarah Jenkins mentioned you in "Math Olympiad Prep 2024".</p>
+<div class="mt-sm flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young student, Sarah Jenkins, looking thoughtful and engaged in a clean digital classroom. She has a bright, tech-savvy aura with soft studio lighting that enhances her professional yet friendly appearance in the Edulink ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2deTS16T7BAOqhJ6PE4fO_LWRu7VTie8lZflKSP70RNK9s9IkSQ9HOBgf5hhS4AuIIvLI2sBNn2ksWmCozu67eP3-BupOe9winvHuwthsKZ7V8s33BP_DfQVscWOrGB4DY9g3XQLvOnfZdTpglhSsJkXEFK8VMq3QHNNj5EZyQ3zVuuSvx2L_IjHzajLaCDxs6N_OjxM8gdzlLNI6DK7Vr4vtYd7R36Q_CExwNW8xbqChY5DnNlGq4xaWun3SAZAVMxJpYyCW79g"/>
+</div>
+<span class="text-[12px] text-outline italic">"Can anyone help with problem set 4?"</span>
+</div>
+</div>
+</div>
+<!-- Unread: Payment -->
+<div class="glass-card rounded-xl p-md flex gap-md relative overflow-hidden group hover:shadow-md transition-shadow cursor-pointer">
+<div class="indicator-line top-1/2 -translate-y-1/2"></div>
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-body-lg font-semibold text-on-surface">Tuition Receipt Available</h3>
+<span class="text-body-sm text-outline font-medium">Yesterday</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-xs leading-relaxed">Your payment for "Advanced Calculus Q2" has been processed successfully. View your receipt now.</p>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Notification Feed: Earlier -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-outline font-bold">Earlier this week</h2>
+</div>
+<!-- Read: System -->
+<div class="glass-card rounded-xl p-md flex gap-md opacity-80 hover:shadow-md transition-all cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-body-lg font-semibold text-on-surface">Security Update</h3>
+<span class="text-body-sm text-outline font-medium">Oct 24</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-xs leading-relaxed">You logged in from a new Chrome browser on macOS at 14:32 PST. If this wasn't you, please secure your account.</p>
+</div>
+</div>
+<!-- Read: Community -->
+<div class="glass-card rounded-xl p-md flex gap-md opacity-80 hover:shadow-md transition-all cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-body-lg font-semibold text-on-surface">Grade Published</h3>
+<span class="text-body-sm text-outline font-medium">Oct 23</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-xs leading-relaxed">Your final grade for "Modern Literature: The Gatsby Era" is now available on your portal.</p>
+<div class="mt-xs inline-flex items-center gap-base px-sm py-1 bg-tertiary/10 text-tertiary rounded-full font-label-caps text-label-caps">
+                        Grade: A+
+                    </div>
+</div>
+</div>
+</section>
+<!-- Empty State Logic (Hidden by default) -->
+<div class="hidden flex flex-col items-center justify-center py-20 space-y-md text-center" id="empty-state">
+<div class="w-32 h-32 glass-card rounded-full flex items-center justify-center border-dashed border-2 border-outline-variant">
+<span class="material-symbols-outlined text-outline text-6xl">notifications_off</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface font-bold">All caught up!</p>
+<p class="text-on-surface-variant text-body-sm">No new notifications at the moment.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile View) -->
+<nav class="md:hidden bg-surface/90 backdrop-blur-md fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps mt-1">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simulating "Mark all as read"
+        const markAllBtn = document.querySelector('button.text-primary.font-label-caps');
+        markAllBtn.addEventListener('click', () => {
+            const unreadIndicators = document.querySelectorAll('.indicator-line, .w-2\\.5.h-2\\.5.bg-primary');
+            unreadIndicators.forEach(el => el.remove());
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.classList.add('opacity-80');
+            });
+            markAllBtn.innerText = 'Read';
+            markAllBtn.classList.remove('text-primary');
+            markAllBtn.classList.add('text-outline');
+        });
+    </script>
+</body></html>
