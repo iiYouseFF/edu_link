@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:edu_link/core/theme/app_theme.dart';
 import 'package:edu_link/shared/widgets/glass_card.dart';
 import 'package:edu_link/shared/widgets/user_avatar.dart';
@@ -127,7 +128,7 @@ class _SettingsTile extends StatelessWidget {
         onTap: onTap,
         leading: Icon(icon, color: effectiveColor, size: 22),
         title: Text(title,
-            style: TextStyle(color: effectiveColor, fontFamily: 'Geist', fontWeight: FontWeight.w500)),
+            style: TextStyle(color: effectiveColor, fontFamily: 'NunitoSans', fontWeight: FontWeight.w500)),
         subtitle: subtitle != null
             ? Text(subtitle!, style: Theme.of(context).textTheme.bodySmall)
             : null,

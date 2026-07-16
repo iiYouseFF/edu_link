@@ -31,10 +31,10 @@ dependencies:
   image_picker: ^1.0.7
   file_picker: ^6.1.1
 
-  # Push notifications
-  firebase_core: ^2.27.0
-  firebase_messaging: ^14.7.19
-  flutter_local_notifications: ^17.0.0
+  # Push notifications (mobile only — add back when Firebase is configured)
+  # firebase_core: ^2.27.0
+  # firebase_messaging: ^14.7.19
+  # flutter_local_notifications: ^17.0.0
 
   # Video
   video_player: ^2.8.2
@@ -63,13 +63,14 @@ dependencies:
   flutter_staggered_animations: ^1.1.1
 
 dev_dependencies:
+  sentry_dart_plugin: ^3.4.0
   flutter_test:
     sdk: flutter
   build_runner: ^2.4.8
   riverpod_generator: ^2.3.9
   drift_dev: ^2.15.0
   flutter_lints: ^3.0.1
-  mocktail: ^1.0.15
+  mocktail: ^1.0.5
 
 flutter:
   uses-material-design: true
@@ -78,13 +79,8 @@ flutter:
     - assets/images/
     - assets/icons/
 
-  fonts:
-    - family: Geist
-      fonts:
-        - asset: assets/fonts/Geist-Regular.ttf
-        - asset: assets/fonts/Geist-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Geist-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Geist-Bold.ttf
-          weight: 700
+sentry:
+  upload_debug_symbols: true
+  upload_source_maps: true
+  project: flutter
+  org: edu-link

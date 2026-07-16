@@ -25,7 +25,7 @@ class UserAvatar extends StatelessWidget {
         child: Text(
           displayInitials,
           style: TextStyle(
-            fontFamily: 'Geist',
+            fontFamily: 'NunitoSans',
             fontSize: radius * 0.7,
             fontWeight: FontWeight.w600,
             color: AppColors.primary,
@@ -49,7 +49,7 @@ class UserAvatar extends StatelessWidget {
           errorWidget: (_, __, ___) => Text(
             displayInitials,
             style: TextStyle(
-              fontFamily: 'Geist',
+              fontFamily: 'NunitoSans',
               fontSize: radius * 0.7,
               fontWeight: FontWeight.w600,
               color: AppColors.primary,

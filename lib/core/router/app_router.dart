@@ -1,3 +1,4 @@
+import 'package:edu_link/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -244,7 +245,7 @@ class _QuickAction extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Geist',
+                  fontFamily: 'NunitoSans',
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: color,

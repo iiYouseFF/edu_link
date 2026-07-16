@@ -36,7 +36,7 @@ class GradientButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           textStyle: const TextStyle(
-            fontFamily: 'Geist',
+            fontFamily: 'NunitoSans',
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),

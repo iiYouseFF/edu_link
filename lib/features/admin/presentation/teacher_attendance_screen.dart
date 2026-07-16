@@ -9,7 +9,7 @@ import 'package:edu_link/shared/widgets/status_chip.dart';
 import 'package:edu_link/shared/widgets/user_avatar.dart';
 import 'package:edu_link/shared/widgets/empty_state.dart';
 import 'package:edu_link/features/auth/presentation/auth_provider.dart';
-import '../presentation/qr_scanner_screen.dart';
+import 'package:edu_link/features/student/presentation/qr_scanner_screen.dart';
 
 final teacherSessionsProvider =
     FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) async {
@@ -31,10 +31,10 @@ Future<List<Map<String, dynamic>>> _fetchTeacherSessions(String teacherId) async
   return supabase
       .from('class_sessions')
       .select('*, class_groups(name, subject), attendance_records(*, profiles!student_id(full_name, avatar_url))')
-      .in_('group_id', groupIds)
+      .inFilter('group_id', groupIds)
       .order('session_date', ascending: false)
       .limit(30);
-});
+}
 
 class TeacherAttendanceScreen extends ConsumerWidget {
   const TeacherAttendanceScreen({super.key});

@@ -28,7 +28,7 @@ class QrScannerFab extends StatelessWidget {
       label: const Text(
         'Scan QR',
         style: TextStyle(
-          fontFamily: 'Geist',
+          fontFamily: 'NunitoSans',
           fontWeight: FontWeight.w600,
           fontSize: 14,
         ),
@@ -156,7 +156,7 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
 
       if (mounted) {
         _showPaymentDialog(
-          studentData: studentData,
+          student: studentData,
           sessionId: activeSession,
           groupName: sessionDetails['class_groups']['name'],
           alreadyMarked: existing != null,
@@ -405,7 +405,7 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
                   _isProcessing ? 'Processing...' : 'Point camera at student QR code',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontFamily: 'Geist',
+                    fontFamily: 'NunitoSans',
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -428,7 +428,7 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
                       'Looking up student...',
                       style: TextStyle(
                         color: Colors.white,
-                        fontFamily: 'Geist',
+                        fontFamily: 'NunitoSans',
                         fontSize: 16,
                       ),
                     ),
@@ -588,7 +588,7 @@ class _PaymentOption extends StatelessWidget {
                   Text(
                     label,
                     style: TextStyle(
-                      fontFamily: 'Geist',
+                      fontFamily: 'NunitoSans',
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: isSelected ? color : AppColors.onSurface,

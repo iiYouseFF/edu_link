@@ -69,14 +69,14 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontFamily: 'Geist',
+          fontFamily: 'NunitoSans',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: AppColors.onSurface,
         ),
         iconTheme: IconThemeData(color: AppColors.onSurface),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: AppColors.surfaceLight.withOpacity(0.7),
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -97,7 +97,7 @@ class AppTheme {
             borderRadius: BorderRadius.circular(12),
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Geist',
+            fontFamily: 'NunitoSans',
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
@@ -112,7 +112,7 @@ class AppTheme {
             borderRadius: BorderRadius.circular(12),
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Geist',
+            fontFamily: 'NunitoSans',
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
@@ -160,7 +160,7 @@ class AppTheme {
         backgroundColor: AppColors.surfaceLight,
         selectedColor: AppColors.primary.withOpacity(0.2),
         labelStyle: const TextStyle(
-          fontFamily: 'Geist',
+          fontFamily: 'NunitoSans',
           fontSize: 13,
           fontWeight: FontWeight.w500,
         ),
@@ -191,34 +191,34 @@ class AppTheme {
 
   static TextTheme _buildTextTheme(TextTheme base) {
     return base.copyWith(
-      displayLarge: GoogleFonts.geist(
+      displayLarge: GoogleFonts.nunitoSans(
         fontSize: 40,
         fontWeight: FontWeight.w700,
         color: AppColors.onSurface,
         letterSpacing: -0.02,
       ),
-      displayMedium: GoogleFonts.geist(
+      displayMedium: GoogleFonts.nunitoSans(
         fontSize: 32,
         fontWeight: FontWeight.w600,
         color: AppColors.onSurface,
         letterSpacing: -0.01,
       ),
-      displaySmall: GoogleFonts.geist(
+      displaySmall: GoogleFonts.nunitoSans(
         fontSize: 28,
         fontWeight: FontWeight.w600,
         color: AppColors.onSurface,
       ),
-      headlineMedium: GoogleFonts.geist(
+      headlineMedium: GoogleFonts.nunitoSans(
         fontSize: 24,
         fontWeight: FontWeight.w600,
         color: AppColors.onSurface,
       ),
-      titleLarge: GoogleFonts.geist(
+      titleLarge: GoogleFonts.nunitoSans(
         fontSize: 20,
         fontWeight: FontWeight.w500,
         color: AppColors.onSurface,
       ),
-      titleMedium: GoogleFonts.geist(
+      titleMedium: GoogleFonts.nunitoSans(
         fontSize: 18,
         fontWeight: FontWeight.w500,
         color: AppColors.onSurface,
@@ -240,18 +240,18 @@ class AppTheme {
         fontWeight: FontWeight.w400,
         color: AppColors.onSurfaceVariant,
       ),
-      labelLarge: GoogleFonts.geist(
+      labelLarge: GoogleFonts.nunitoSans(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: AppColors.onSurface,
         letterSpacing: 0.05,
       ),
-      labelMedium: GoogleFonts.geist(
+      labelMedium: GoogleFonts.nunitoSans(
         fontSize: 12,
         fontWeight: FontWeight.w500,
         color: AppColors.onSurfaceVariant,
       ),
-      labelSmall: GoogleFonts.geist(
+      labelSmall: GoogleFonts.nunitoSans(
         fontSize: 11,
         fontWeight: FontWeight.w500,
         color: AppColors.onSurfaceVariant,

@@ -274,11 +274,11 @@ class _QrCodeCard extends StatelessWidget {
               size: 200,
               backgroundColor: Colors.white,
               eyeStyle: const QrEyeStyle(
-                eyeShape: QrEyeShape.roundedOuter,
+                eyeShape: QrEyeShape.circle,
                 color: AppColors.surface,
               ),
               dataModuleStyle: const QrDataModuleStyle(
-                dataModuleShape: QrDataModuleShape.roundedOuter,
+                dataModuleShape: QrDataModuleShape.circle,
                 color: AppColors.surface,
               ),
             ),

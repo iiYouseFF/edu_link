@@ -76,7 +76,7 @@ class AttendanceCalendarScreen extends ConsumerWidget {
                       child: Text(
                         isCurrentMonth ? '$day' : '',
                         style: TextStyle(
-                          fontFamily: 'Geist',
+                          fontFamily: 'NunitoSans',
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: isToday

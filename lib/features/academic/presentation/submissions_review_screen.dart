@@ -23,7 +23,7 @@ class SubmissionsReviewScreen extends ConsumerWidget {
                   gradient: AppColors.primaryGradient,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Icon(Icons.how_to_submit_rounded, color: AppColors.surface, size: 36),
+                child: const Icon(Icons.how_to_reg_rounded, color: AppColors.surface, size: 36),
               ),
               const SizedBox(height: 20),
               Text(

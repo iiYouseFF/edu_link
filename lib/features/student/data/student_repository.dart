@@ -24,7 +24,7 @@ class StudentRepository {
     return supabase
         .from('assignments')
         .select('*, class_groups(name), assignment_attachments(*)')
-        .in_('group_id', groupIds)
+        .inFilter('group_id', groupIds)
         .gte('due_at', DateTime.now().toIso8601String())
         .order('due_at', ascending: true)
         .limit(10);
@@ -56,7 +56,7 @@ class StudentRepository {
     final sessions = await supabase
         .from('class_sessions')
         .select('*, class_groups(name)')
-        .in_('group_id', groupIds)
+        .inFilter('group_id', groupIds)
         .eq('session_date', todayStr)
         .limit(1);
 

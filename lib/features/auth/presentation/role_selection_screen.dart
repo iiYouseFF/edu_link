@@ -66,7 +66,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   'I already have an account',
                   style: TextStyle(
                     color: AppColors.primary,
-                    fontFamily: 'Geist',
+                    fontFamily: 'NunitoSans',
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),

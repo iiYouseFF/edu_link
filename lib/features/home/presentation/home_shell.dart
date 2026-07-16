@@ -92,7 +92,7 @@ class HomeShell extends ConsumerWidget {
                         Text(
                           nav.label,
                           style: TextStyle(
-                            fontFamily: 'Geist',
+                            fontFamily: 'NunitoSans',
                             fontSize: 10,
                             fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
                             color: isActive ? AppColors.primary : AppColors.onSurfaceVariant,

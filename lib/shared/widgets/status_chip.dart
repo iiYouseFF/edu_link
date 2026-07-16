@@ -56,7 +56,7 @@ class StatusChip extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: 'Geist',
+          fontFamily: 'NunitoSans',
           fontSize: small ? 10 : 12,
           fontWeight: FontWeight.w600,
           color: _color,

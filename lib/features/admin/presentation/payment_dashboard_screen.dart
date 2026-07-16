@@ -88,7 +88,7 @@ class _PaymentDashboardScreenState extends ConsumerState<PaymentDashboardScreen>
             label,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Geist',
+              fontFamily: 'NunitoSans',
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: isSelected ? AppColors.surface : AppColors.onSurfaceVariant,

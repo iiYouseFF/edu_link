@@ -109,7 +109,7 @@ class _StudentJoinScreenState extends ConsumerState<StudentJoinScreen> {
                         textAlign: TextAlign.center,
                         textCapitalization: TextCapitalization.characters,
                         style: const TextStyle(
-                          fontFamily: 'Geist',
+                          fontFamily: 'NunitoSans',
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 8,
