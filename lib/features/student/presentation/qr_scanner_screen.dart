@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:edu_link/core/theme/app_theme.dart';
-import 'package:edu_link/shared/widgets/glass_card.dart';
 import 'package:edu_link/shared/widgets/user_avatar.dart';
 import 'package:edu_link/shared/widgets/gradient_button.dart';
 import 'package:edu_link/shared/widgets/status_chip.dart';
@@ -52,7 +51,6 @@ class QrScannerScreen extends ConsumerStatefulWidget {
 class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
   MobileScannerController? _cameraController;
   bool _isProcessing = false;
-  bool _hasPermission = true;
 
   @override
   void initState() {
@@ -184,7 +182,7 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.warning.withOpacity(0.1),
+                color: AppColors.warning.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.event_busy_rounded,
@@ -450,7 +448,7 @@ class _ScanOverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.black.withOpacity(0.6)
+      ..color = Colors.black.withValues(alpha: 0.6)
       ..style = PaintingStyle.fill;
 
     final scanAreaSize = size.width * 0.7;
@@ -570,7 +568,7 @@ class _PaymentOption extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: isSelected ? color.withOpacity(0.1) : AppColors.surface,
+          color: isSelected ? color.withValues(alpha: 0.1) : AppColors.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? color : AppColors.outlineVariant,
@@ -609,3 +607,4 @@ class _PaymentOption extends StatelessWidget {
     );
   }
 }
+

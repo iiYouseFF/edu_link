@@ -77,7 +77,7 @@ class AppTheme {
         iconTheme: IconThemeData(color: AppColors.onSurface),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surfaceLight.withOpacity(0.7),
+        color: AppColors.surfaceLight.withValues(alpha: 0.7),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -158,7 +158,7 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceLight,
-        selectedColor: AppColors.primary.withOpacity(0.2),
+        selectedColor: AppColors.primary.withValues(alpha: 0.2),
         labelStyle: const TextStyle(
           fontFamily: 'NunitoSans',
           fontSize: 13,

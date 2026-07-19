@@ -137,7 +137,7 @@ class _SettingsTile extends StatelessWidget {
             : Icon(Icons.arrow_forward_ios_rounded,
                 size: 14, color: AppColors.onSurfaceVariant),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        tileColor: AppColors.surfaceLight.withOpacity(0.3),
+        tileColor: AppColors.surfaceLight.withValues(alpha: 0.3),
       ),
     );
   }

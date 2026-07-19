@@ -37,7 +37,7 @@ class StatusChip extends StatelessWidget {
       case StatusType.warning:
         return AppColors.warningDim;
       case StatusType.info:
-        return AppColors.primary.withOpacity(0.1);
+        return AppColors.primary.withValues(alpha: 0.1);
     }
   }
 
@@ -51,7 +51,7 @@ class StatusChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: _bgColor,
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: _color.withOpacity(0.4)),
+        border: Border.all(color: _color.withValues(alpha: 0.4)),
       ),
       child: Text(
         label,
@@ -65,3 +65,4 @@ class StatusChip extends StatelessWidget {
     );
   }
 }
+

@@ -25,7 +25,7 @@ class GlassCard extends StatelessWidget {
           gradient: AppColors.cardGradient,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: AppColors.outlineVariant.withOpacity(0.5),
+            color: AppColors.outlineVariant.withValues(alpha: 0.5),
             width: 1,
           ),
         ),

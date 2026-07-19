@@ -42,7 +42,7 @@ class LogPaymentScreen extends ConsumerWidget {
                     label: Text(m),
                     selected: m == 'Cash',
                     onSelected: (_) {},
-                    selectedColor: AppColors.primary.withOpacity(0.2),
+                    selectedColor: AppColors.primary.withValues(alpha: 0.2),
                     labelStyle: TextStyle(
                       color: m == 'Cash'
                           ? AppColors.primary

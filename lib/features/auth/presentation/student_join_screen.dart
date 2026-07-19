@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:edu_link/core/theme/app_theme.dart';
 import 'package:edu_link/core/supabase/supabase_client.dart';
 import 'package:edu_link/shared/widgets/gradient_button.dart';
-import 'auth_provider.dart';
 
 class StudentJoinScreen extends ConsumerStatefulWidget {
   const StudentJoinScreen({super.key});
@@ -88,16 +87,16 @@ class _StudentJoinScreenState extends ConsumerState<StudentJoinScreen> {
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceLight.withOpacity(0.5),
+                    color: AppColors.surfaceLight.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.outlineVariant.withOpacity(0.3)),
+                    border: Border.all(color: AppColors.outlineVariant.withValues(alpha: 0.3)),
                   ),
                   child: Column(
                     children: [
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.1),
+                          color: AppColors.primary.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.vpn_key_rounded,

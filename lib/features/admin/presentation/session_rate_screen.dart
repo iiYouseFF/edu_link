@@ -78,7 +78,7 @@ class SessionRateScreen extends ConsumerWidget {
                     label: Text(t),
                     selected: t == 'Per Session',
                     onSelected: (_) {},
-                    selectedColor: AppColors.primary.withOpacity(0.2),
+                    selectedColor: AppColors.primary.withValues(alpha: 0.2),
                     labelStyle: TextStyle(
                       color: t == 'Per Session'
                           ? AppColors.primary

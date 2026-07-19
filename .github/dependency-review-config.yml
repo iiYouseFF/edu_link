@@ -1,0 +1,11 @@
+# Dependency Review Configuration
+# Blocks PRs with high-severity vulnerabilities or license issues
+
+allow-ghsas: []  # Allow specific GHSA IDs if false positive
+
+deny-licenses:
+  - "GPL-3.0"
+  - "AGPL-3.0"
+  - "SSPL-1.0"
+
+severity-threshold: high

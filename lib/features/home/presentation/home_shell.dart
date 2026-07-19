@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:edu_link/core/theme/app_theme.dart';
-import 'package:edu_link/core/supabase/supabase_client.dart';
 import 'package:edu_link/features/auth/presentation/auth_provider.dart';
 
 class HomeShell extends ConsumerWidget {
@@ -33,7 +32,6 @@ class HomeShell extends ConsumerWidget {
     final tabs = isTeacher ? teacherTabs : studentTabs;
 
     final currentIndex = tabs.indexWhere((t) => location.startsWith(t.route));
-    final effectiveIndex = currentIndex == -1 ? 0 : currentIndex;
 
     return Scaffold(
       body: child,

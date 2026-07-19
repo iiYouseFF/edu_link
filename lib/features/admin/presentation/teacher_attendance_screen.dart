@@ -57,18 +57,6 @@ class TeacherAttendanceScreen extends ConsumerWidget {
                   child: Row(
                     children: [
                       Text('Attendance', style: Theme.of(context).textTheme.displaySmall),
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceLight,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: IconButton(
-                          onPressed: () => context.push('/attendance'),
-                          icon: const Icon(Icons.calendar_month_rounded, size: 22),
-                        ),
-                      ),
                     ],
                   ),
                 ),
@@ -199,7 +187,6 @@ class _SessionCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: GlassCard(
-        onTap: () => context.push('/mark-attendance/${session['id']}'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -208,7 +195,7 @@ class _SessionCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.tertiary.withOpacity(0.1),
+                    color: AppColors.tertiary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(Icons.class_rounded,

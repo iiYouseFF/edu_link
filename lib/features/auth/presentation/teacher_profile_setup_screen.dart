@@ -121,7 +121,7 @@ class _TeacherProfileSetupScreenState
                     label: Text(s),
                     selected: selected,
                     onSelected: (_) => setState(() => _subjectCtrl.text = s),
-                    selectedColor: AppColors.primary.withOpacity(0.2),
+                    selectedColor: AppColors.primary.withValues(alpha: 0.2),
                     side: BorderSide(
                       color: selected ? AppColors.primary : AppColors.outlineVariant,
                     ),

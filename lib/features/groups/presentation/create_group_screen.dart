@@ -45,7 +45,7 @@ class CreateGroupScreen extends ConsumerWidget {
                     label: Text(s),
                     selected: selected,
                     onSelected: (_) {},
-                    selectedColor: AppColors.primary.withOpacity(0.2),
+                    selectedColor: AppColors.primary.withValues(alpha: 0.2),
                     labelStyle: TextStyle(
                       color: selected ? AppColors.primary : AppColors.onSurfaceVariant,
                     ),
@@ -96,3 +96,4 @@ class CreateGroupScreen extends ConsumerWidget {
     );
   }
 }
+

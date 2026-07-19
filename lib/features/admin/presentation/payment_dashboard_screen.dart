@@ -30,9 +30,9 @@ class _PaymentDashboardScreenState extends ConsumerState<PaymentDashboardScreen>
                 padding: const EdgeInsets.all(4),
                 child: Row(
                   children: [
-                    _SegmentTab(label: 'All', index: 0),
-                    _SegmentTab(label: 'Pending', index: 1),
-                    _SegmentTab(label: 'Paid', index: 2),
+                    _segmentTab(label: 'All', index: 0),
+                    _segmentTab(label: 'Pending', index: 1),
+                    _segmentTab(label: 'Paid', index: 2),
                   ],
                 ),
               ),
@@ -73,7 +73,7 @@ class _PaymentDashboardScreenState extends ConsumerState<PaymentDashboardScreen>
     );
   }
 
-  Widget _SegmentTab({required String label, required int index}) {
+  Widget _segmentTab({required String label, required int index}) {
     final isSelected = _selectedTab == index;
     return Expanded(
       child: GestureDetector(

@@ -21,7 +21,7 @@ class UserAvatar extends StatelessWidget {
     if (url == null || url!.isEmpty) {
       return CircleAvatar(
         radius: radius,
-        backgroundColor: AppColors.primary.withOpacity(0.2),
+        backgroundColor: AppColors.primary.withValues(alpha: 0.2),
         child: Text(
           displayInitials,
           style: TextStyle(
@@ -60,3 +60,4 @@ class UserAvatar extends StatelessWidget {
     );
   }
 }
+

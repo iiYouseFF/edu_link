@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:edu_link/core/theme/app_theme.dart';
 import 'package:edu_link/shared/widgets/gradient_button.dart';
 
 class CreateAssignmentScreen extends ConsumerWidget {

@@ -14,8 +14,6 @@ import '../../features/student/presentation/qr_scanner_screen.dart';
 import '../../features/admin/presentation/teacher_attendance_screen.dart';
 import '../../features/admin/presentation/payment_dashboard_screen.dart';
 import '../../features/admin/presentation/log_payment_screen.dart';
-import '../../features/admin/presentation/attendance_calendar_screen.dart';
-import '../../features/admin/presentation/mark_attendance_screen.dart';
 import '../../features/admin/presentation/session_rate_screen.dart';
 import '../../features/academic/presentation/assignments_list_screen.dart';
 import '../../features/academic/presentation/create_assignment_screen.dart';
@@ -24,6 +22,7 @@ import '../../features/academic/presentation/submissions_review_screen.dart';
 import '../../features/academic/presentation/grading_screen.dart';
 import '../../features/academic/presentation/submit_assignment_screen.dart';
 import '../../features/academic/presentation/grade_view_screen.dart';
+import '../../features/community/presentation/community_coming_soon_screen.dart';
 import '../../features/community/presentation/feed_screen.dart';
 import '../../features/community/presentation/create_post_screen.dart';
 import '../../features/community/presentation/post_detail_screen.dart';
@@ -78,8 +77,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/group/:id/rates', builder: (c, s) => SessionRateScreen(groupId: s.pathParameters['id']!)),
       GoRoute(path: '/payments', builder: (c, s) => const PaymentDashboardScreen()),
       GoRoute(path: '/log-payment', builder: (c, s) => const LogPaymentScreen()),
-      GoRoute(path: '/attendance', builder: (c, s) => const AttendanceCalendarScreen()),
-      GoRoute(path: '/mark-attendance/:sessionId', builder: (c, s) => MarkAttendanceScreen(sessionId: s.pathParameters['sessionId']!)),
       GoRoute(path: '/qr-scanner', builder: (c, s) => const QrScannerScreen()),
       GoRoute(path: '/assignments', builder: (c, s) => const AssignmentsListScreen()),
       GoRoute(path: '/create-assignment', builder: (c, s) => const CreateAssignmentScreen()),
@@ -97,7 +94,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(path: '/home', builder: (c, s) => const _HomePlaceholder()),
           GoRoute(path: '/attendance-tab', builder: (c, s) => const TeacherAttendanceScreen()),
-          GoRoute(path: '/community', builder: (c, s) => const FeedScreen()),
+          GoRoute(path: '/community', builder: (c, s) => const CommunityComingSoonScreen()),
           GoRoute(path: '/profile', builder: (c, s) => const ProfileSettingsScreen()),
         ],
       ),
@@ -234,9 +231,9 @@ class _QuickAction extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: color.withOpacity(0.2)),
+            border: Border.all(color: color.withValues(alpha: 0.2)),
           ),
           child: Column(
             children: [
